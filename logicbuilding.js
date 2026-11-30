@@ -2660,6 +2660,282 @@ function has finished executing.
 
 Closures are useful for maintaining state, data privacy,
 callbacks, and event handling.
+*/
 
+/*
+DAY 5 - JAVASCRIPT LOGIC BUILDING
+TOPIC: ARRAYS, LOOPS, CONDITIONS & PATTERN RECOGNITION
+
+1. ARRAY ITERATION
+Arrays store multiple values in a single variable.
+
+const numbers = [10, 20, 30, 40, 50];
+
+for (let i = 0; i < numbers.length; i++) {
+    console.log(numbers[i]);
+}
+
+LOGIC:
+- Array indexing starts from 0.
+- numbers.length gives the total number of elements.
+- numbers[i] accesses the current element.
+- i++ moves to the next index.
+
+
+2. ACCUMULATOR PATTERN - SUM OF ARRAY
+
+const numbers = [5, 10, 15, 20, 25];
+let sum = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+    sum += numbers[i];
+}
+
+console.log(sum); // 75
+
+LOGIC:
+- Initialize sum with 0.
+- Add each array element to sum.
+- Maintain the updated value during every iteration.
+
+sum += numbers[i] is equivalent to:
+sum = sum + numbers[i];
+
+
+3. COUNT POSITIVE NUMBERS
+
+const numbers = [-5, 10, -2, 15, 0, 20, -8];
+let positive = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] > 0) {
+        positive++;
+    }
+}
+
+console.log(positive); // 3
+
+LOGIC:
+- Check each number.
+- If the number is greater than zero, increment count.
+- Zero is neither positive nor negative.
+
+IMPORTANT:
+n > 0          // Positive
+n < 0          // Negative
+n === 0        // Zero
+n % 2 === 0    // Even
+n % 2 !== 0    // Odd
+
+
+4. FIND THE LARGEST NUMBER
+
+const numbers = [12, 45, 7, 89, 23, 56];
+let max = numbers[0];
+
+for (let i = 1; i < numbers.length; i++) {
+    if (numbers[i] > max) {
+        max = numbers[i];
+    }
+}
+
+console.log(max); // 89
+
+LOGIC:
+- Assume the first element is the largest.
+- Compare every remaining element.
+- If a bigger number appears, update max.
+- Continue until the loop finishes.
+
+IMPORTANT:
+We start from i = 1 because index 0 is
+already stored in max.
+
+
+5. COUNT EVEN AND ODD NUMBERS
+
+const numbers = [2, 7, 10, 13, 16, 19, 22, 25];
+
+let even = 0;
+let odd = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] % 2 === 0) {
+        even++;
+    } else {
+        odd++;
+    }
+}
+
+console.log(even); // 4
+console.log(odd);  // 4
+
+LOGIC:
+- Modulus (%) returns the remainder.
+- Even numbers have remainder 0 when divided by 2.
+- Otherwise, the number is odd.
+- if/else avoids writing two separate conditions.
+
+
+6. REVERSE ARRAY USING A LOOP
+
+const numbers = [10, 20, 30, 40, 50];
+
+for (let i = numbers.length - 1; i >= 0; i--) {
+    console.log(numbers[i]);
+}
+
+OUTPUT:
+50
+40
+30
+20
+10
+
+LOGIC:
+- numbers.length - 1 gives the last index.
+- i >= 0 ensures the loop reaches index 0.
+- i-- moves backward.
+- Only one loop is required.
+
+IMPORTANT:
+Forward iteration: i++
+Reverse iteration: i--
+
+
+7. FIND SECOND-LARGEST DISTINCT NUMBER
+
+const numbers = [10, 50, 30, 80, 20, 60];
+
+let largest = -Infinity;
+let secondLargest = -Infinity;
+
+for (let i = 0; i < numbers.length; i++) {
+
+    const current = numbers[i];
+
+    if (current > largest) {
+
+        // Preserve the previous largest value.
+        secondLargest = largest;
+
+        // Update the largest value.
+        largest = current;
+
+    } else if (
+        current < largest &&
+        current > secondLargest
+    ) {
+
+        // Update second-largest value.
+        secondLargest = current;
+    }
+}
+
+console.log("Largest:", largest);         // 80
+console.log("Second largest:", secondLargest); // 60
+
+LOGIC:
+- Maintain two variables simultaneously.
+- largest stores the highest number.
+- secondLargest stores the second-highest distinct number.
+
+FIRST CONDITION:
+If current > largest:
+1. Move previous largest into secondLargest.
+2. Update largest with current.
+
+SECOND CONDITION:
+If current < largest AND current > secondLargest:
+- Update secondLargest with current.
+
+WHY UPDATE secondLargest FIRST?
+
+Because updating largest first would overwrite
+the previous largest value.
+
+WHY USE -Infinity?
+
+It allows even negative array values to be
+compared correctly.
+
+DUPLICATE HANDLING:
+If current === largest, both conditions fail
+and the duplicate is ignored.
+
+This solution finds the second-largest DISTINCT
+number, not the second element after sorting.
+
+
+8. IMPORTANT JAVASCRIPT OPERATORS
+
+i++       // Increment by 1
+i--       // Decrement by 1
+%         // Modulus / remainder
+&&        // Both conditions must be true
+||        // At least one condition must be true
+===       // Strict equality
+!==       // Strict inequality
+>         // Greater than
+<         // Less than
+>=        // Greater than or equal to
+<=        // Less than or equal to
+continue  // Skip current iteration
+
+
+9. IMPORTANT LOGIC-BUILDING PATTERNS
+
+ACCUMULATOR:
+let sum = 0;
+sum += value;
+
+COUNTER:
+let count = 0;
+count++;
+
+MAXIMUM:
+let max = numbers[0];
+if (current > max) {
+    max = current;
+}
+
+MINIMUM:
+let min = numbers[0];
+if (current < min) {
+    min = current;
+}
+
+TRACKING TWO VALUES:
+Maintain largest and secondLargest separately.
+
+REVERSE ITERATION:
+Start from the last index and decrement.
+
+
+10. INTERVIEW TAKEAWAYS
+
+Q1. Why do arrays start from index 0?
+A. JavaScript uses zero-based indexing.
+
+Q2. Why initialize sum with 0?
+A. Zero is the neutral starting value for addition.
+
+Q3. Why initialize max with the first element?
+A. We need an actual array value for comparison.
+
+Q4. What is the difference between i++ and i--?
+A. i++ moves forward; i-- moves backward.
+
+Q5. Why use two variables for second-largest?
+A. We need to track two different values simultaneously.
+
+Q6. Why update secondLargest before largest?
+A. To preserve the previous largest value.
+
+Q7. What does && mean?
+A. Both conditions must be true.
+
+Q8. What is an accumulator?
+A. A variable that maintains and updates a running result.
 
 */
