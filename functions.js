@@ -1,3 +1,22 @@
+// Function: A reusable set of statements that performs a specific task or calculates a value.
+// Block: The code enclosed inside curly braces { ... }. It groups statements together and defines the body (scope) of the function.
+// Parameter: A placeholder variable listed inside the parentheses ( ... ) when you define a function.
+// Argument: The actual value you pass into the function when you call (invoke) it.
+
+// 1. FUNCTION: Declared using the 'function' keyword, followed by its name 'calculateTotal'
+// 2. PARAMETERS: 'price' and 'gstRate' are placeholders waiting for real data
+function calculateTotal(price, gstRate) {
+  
+  // 3. BLOCK: Everything inside these curly braces { } belongs to the function's body
+  const tax = price * (gstRate / 100);
+  const total = price + tax;
+  
+  return total; // Sends the final result back
+}
+// 4. ARGUMENTS: '1000' and '18' are the actual values passed when calling the function
+const finalAmount = calculateTotal(1000, 18);
+console.log(finalAmount); // Output: 1180
+
 function add2num(num1,num2){
   return num1 + num2
 }
