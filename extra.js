@@ -1,3 +1,9 @@
+// Type Coercion (automatic type conversion).
+console.log("100" + 50);  // Output: "10050" (Joins as text because of +)
+console.log("100" - 50);  // Output: 50      (Does math because - only does math)
+console.log("100" * 2);   // Output: 200     (Does math)
+console.log("100" / 2);   // Output: 50      (Does math)
+
 let day = 2;
 
 switch (day) {
