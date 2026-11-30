@@ -13,9 +13,16 @@ function calculateTotal(price, gstRate) {
   
   return total; // Sends the final result back
 }
-// 4. ARGUMENTS: '1000' and '18' are the actual values passed when calling the function
+// 4. EXECUTION (With parentheses): Runs the function immediately with arguments 1000 and 18
 const finalAmount = calculateTotal(1000, 18);
-console.log(finalAmount); // Output: 1180
+console.log(finalAmount); // Output: 1180 (Stores the returned number)
+
+// 5. REFERENCE (Without parentheses): Points to the function itself without running it
+const billingHelper = calculateTotal; 
+console.log(billingHelper); // Output: [Function: calculateTotal] (Stores the function itself)
+
+// Now you can execute it later using the new reference name:
+console.log(billingHelper(2000, 18)); // Output: 2360
 
 function add2num(num1,num2){
   return num1 + num2
