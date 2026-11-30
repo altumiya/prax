@@ -77,6 +77,25 @@ function getvalue(getarray) {
 console.log(getvalue(myarray)); // Output: 30
 console.log(getvalue([10, 20, 30, 40, 50])); // Output: 30 this way can also be used
 
+// 1. FUNCTION DECLARATION (Hoisted)
+// Calling this BEFORE it is written works because JS loads the entire function into memory first
+console.log(addNumbers(5, 10)); // Output: 15
+
+function addNumbers(a, b) {
+  return a + b;
+}
+
+// 2. FUNCTION EXPRESSION (Not hoisted the same way)
+// Calling a function stored in 'const' or 'let' before its line throws a ReferenceError
+// console.log(multiplyNumbers(5, 10)); // ❌ Error: Cannot access 'multiplyNumbers' before initialization
+
+const multiplyNumbers = function(a, b) {
+  return a * b;
+};
+
+// Works only AFTER the variable is initialized
+console.log(multiplyNumbers(5, 10)); // Output: 50
+
 const add= (num1, num2)=>{
     return num1 + num2
     
