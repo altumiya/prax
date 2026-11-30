@@ -27,7 +27,7 @@ console.log(billingHelper(2000, 18)); // Output: 2360
 function add2num(num1,num2){
   return num1 + num2
 }
-const result = add2num(5,4)
+const result = add2num(5,4) // if arguement is not given it will console NaN
 console.log(result)
 
 (function (name){
