@@ -63,6 +63,20 @@ const one= ()=>{
 }
 one()
 
+const myarray = [10, 20, 30, 40, 50];
+
+// 2. FUNCTION & PARAMETER: 'getarray' is a placeholder waiting to receive an array
+function getvalue(getarray) {
+  
+  // 3. BLOCK: Accesses the element at index 2 of whatever array is passed in, and sends it back
+  return getarray[2]; 
+}
+
+// 4. EXECUTION & ARGUMENT: Passes 'myarray' (by reference) into 'getvalue'
+// Inside the function, 'getarray' now points to 'myarray', so getarray[2] evaluates to 30
+console.log(getvalue(myarray)); // Output: 30
+console.log(getvalue([10, 20, 30, 40, 50])); // Output: 30 this way can also be used
+
 const add= (num1, num2)=>{
     return num1 + num2
     
