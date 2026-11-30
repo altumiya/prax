@@ -39,6 +39,15 @@ function calculateprice(val1, val2, ...num1){
 }
 console.log(calculateprice(200,300,500,700)) // [500,700] as 200 and 300 are assigned to val1 and val2 respectively
 
+// another way in object
+function handleobj(anyobj){
+console.log(`username is ${anyobj.username} and price is ${anyobj.price}`)
+}
+handleobj({
+    username: "altaf",
+    price : 500
+})
+
 const user={
     username:"altaf",
     price:999,
