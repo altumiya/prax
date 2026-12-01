@@ -86,3 +86,25 @@ for (let i = 0; i < numbers.length; i++) {
 }
 
 console.log(unique);
+
+const numbers = [100, 25, 100, 75, 90, 75, 60, 90, 90];
+
+let maxcount = 0;
+let mostrep = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+    let count = 0;
+
+    for (let j = 0; j < numbers.length; j++) {
+        if (numbers[i] === numbers[j]) {
+            count++;
+        }
+    }
+
+    if (count > maxcount) {
+        maxcount = count;
+        mostrep = numbers[i];
+    }
+}
+
+console.log(`the most repeated number is given array is ${mostrep}`);
