@@ -2939,3 +2939,835 @@ Q8. What is an accumulator?
 A. A variable that maintains and updates a running result.
 
 */
+/*
+=========================================================
+DAY 6 — LOGIC BUILDING
+=========================================================
+
+TODAY'S TOPICS:
+1. Counting occurrences
+2. Frequency counting
+3. Finding duplicates
+4. Finding unique numbers
+5. Finding the most repeated number
+6. Nested loops (outer loop + inner loop)
+7. Conditions and variable tracking
+
+
+=========================================================
+1. COUNTING OCCURRENCES
+=========================================================
+
+const numbers = [10, 20, 10, 30, 20, 10, 40];
+
+let count = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] === numbers[0]) {
+        count++;
+    }
+}
+
+console.log(count); // 3
+
+
+HOW IT WORKS:
+
+Imagine the array is a row of boxes:
+
+Index:   0    1    2    3    4    5    6
+Value:  10   20   10   30   20   10   40
+
+We want to count how many times 10 appears.
+
+STEP 1:
+let count = 0;
+
+We start with an empty counting machine.
+
+count = 0 means:
+"I haven't found any 10 yet."
+
+STEP 2:
+The loop starts with i = 0.
+
+numbers[i] means:
+"Give me the value inside the box at position i."
+
+STEP 3:
+The IF condition checks:
+
+numbers[i] === numbers[0]
+
+It asks:
+"Is the current number equal to 10?"
+
+STEP 4:
+If the condition is TRUE:
+
+count++;
+
+Means:
+"Add 1 to my counter."
+
+If the condition is FALSE:
+Do nothing.
+
+
+LOOP PROCESS:
+
+i = 0
+numbers[0] = 10
+10 === 10 → TRUE
+count = 1
+
+i = 1
+numbers[1] = 20
+20 === 10 → FALSE
+count = 1
+
+i = 2
+numbers[2] = 10
+10 === 10 → TRUE
+count = 2
+
+i = 3
+numbers[3] = 30
+30 === 10 → FALSE
+count = 2
+
+i = 4
+numbers[4] = 20
+20 === 10 → FALSE
+count = 2
+
+i = 5
+numbers[5] = 10
+10 === 10 → TRUE
+count = 3
+
+i = 6
+numbers[6] = 40
+40 === 10 → FALSE
+count = 3
+
+LOOP ENDS.
+
+FINAL COUNT = 3
+
+
+IMPORTANT:
+The loop is like a person walking past every box.
+The IF condition is like asking the person:
+"Is this box holding the number I'm looking for?"
+
+If YES → increase the count.
+If NO → keep walking.
+
+
+
+=========================================================
+2. FREQUENCY COUNTING
+=========================================================
+
+const numbers = [10, 20, 10, 30, 20, 10, 40];
+
+let count10 = 0;
+let count20 = 0;
+let count30 = 0;
+let count40 = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+
+    if (numbers[i] === 10) {
+        count10++;
+    }
+    else if (numbers[i] === 20) {
+        count20++;
+    }
+    else if (numbers[i] === 30) {
+        count30++;
+    }
+    else if (numbers[i] === 40) {
+        count40++;
+    }
+}
+
+console.log(count10); // 3
+console.log(count20); // 2
+console.log(count30); // 1
+console.log(count40); // 1
+
+
+HOW IT WORKS:
+
+Imagine you have 4 separate baskets:
+
+Basket 10 → count10
+Basket 20 → count20
+Basket 30 → count30
+Basket 40 → count40
+
+The loop picks one number at a time.
+
+IF the number is 10:
+Put one count into basket 10.
+
+ELSE IF the number is 20:
+Put one count into basket 20.
+
+ELSE IF the number is 30:
+Put one count into basket 30.
+
+ELSE IF the number is 40:
+Put one count into basket 40.
+
+
+WHY ELSE IF?
+
+Imagine the current number is 20.
+
+JavaScript checks:
+
+Is it 10? → NO
+Is it 20? → YES
+
+count20 increases.
+
+Because an else-if chain has found its matching condition,
+the remaining else-if conditions are skipped for that iteration.
+
+The loop then moves to the next array element.
+
+
+LIMITATION:
+
+This works when we know the possible numbers beforehand.
+
+If we have 10,000 different numbers, creating 10,000
+variables would be impractical.
+
+Later, we will use objects to store frequency dynamically.
+
+
+
+=========================================================
+3. FINDING DUPLICATES — NESTED LOOPS
+=========================================================
+
+const numbers = [5, 10, 20, 5, 30, 10, 40, 5];
+
+let duplicates = [];
+
+for (let i = 0; i < numbers.length; i++) {
+
+    let count = 0;
+
+    for (let j = 0; j < numbers.length; j++) {
+
+        if (numbers[i] === numbers[j]) {
+            count++;
+        }
+    }
+
+    if (count > 1 && !duplicates.includes(numbers[i])) {
+        duplicates.push(numbers[i]);
+    }
+}
+
+console.log(duplicates); // [5, 10]
+
+
+=========================================================
+UNDERSTANDING NESTED LOOPS LIKE A CHILD
+=========================================================
+
+Imagine:
+
+OUTER LOOP = Teacher selecting one student.
+INNER LOOP = Teacher checking that student against
+              every student in the classroom.
+
+The outer loop says:
+"Let's investigate the number 5."
+
+The inner loop says:
+"Now let's compare this 5 with every number in the array."
+
+
+ARRAY:
+
+Index:   0    1    2    3    4    5    6    7
+Value:   5   10   20    5   30   10   40    5
+
+
+=========================================================
+OUTER LOOP — i
+=========================================================
+
+The outer loop selects a number.
+
+i = 0 → selects 5
+i = 1 → selects 10
+i = 2 → selects 20
+i = 3 → selects 5
+i = 4 → selects 30
+i = 5 → selects 10
+i = 6 → selects 40
+i = 7 → selects 5
+
+The outer loop does not count duplicates itself.
+
+It only says:
+"Which number are we investigating now?"
+
+
+=========================================================
+INNER LOOP — j
+=========================================================
+
+The inner loop compares the selected number with EVERY
+number in the array.
+
+When i = 0:
+
+numbers[i] = 5
+
+The inner loop starts:
+
+j = 0 → 5 === 5  → TRUE  → count = 1
+j = 1 → 5 === 10 → FALSE → count = 1
+j = 2 → 5 === 20 → FALSE → count = 1
+j = 3 → 5 === 5  → TRUE  → count = 2
+j = 4 → 5 === 30 → FALSE → count = 2
+j = 5 → 5 === 10 → FALSE → count = 2
+j = 6 → 5 === 40 → FALSE → count = 2
+j = 7 → 5 === 5  → TRUE  → count = 3
+
+INNER LOOP FINISHED.
+
+count = 3
+
+
+=========================================================
+WHY DOES count RESET TO ZERO?
+=========================================================
+
+let count = 0;
+
+This is placed INSIDE the outer loop.
+
+That means:
+
+Every time the outer loop selects a new number,
+we start a brand-new counting process.
+
+When i = 0 → count 5 → count = 3
+
+Outer loop moves to i = 1.
+
+let count = 0;
+
+The old count is no longer needed.
+
+We reset it because now we are counting the occurrences
+of 10, not 5.
+
+If we didn't reset count, the previous number's count
+would contaminate the next number's result.
+
+
+=========================================================
+WHAT HAPPENS AFTER THE INNER LOOP?
+=========================================================
+
+if (count > 1 && !duplicates.includes(numbers[i]))
+
+This is a gate with TWO locks.
+
+LOCK 1:
+count > 1
+
+Question:
+"Did this number appear more than once?"
+
+If count = 1 → NO
+If count = 2 → YES
+If count = 3 → YES
+
+LOCK 2:
+!duplicates.includes(numbers[i])
+
+Question:
+"Have I already stored this duplicate?"
+
+! means NOT.
+
+If duplicates already contains 5:
+
+duplicates.includes(5) → TRUE
+!true → FALSE
+
+So 5 won't be added again.
+
+If duplicates doesn't contain 10:
+
+duplicates.includes(10) → FALSE
+!false → TRUE
+
+So 10 can be added.
+
+
+&& MEANS BOTH CONDITIONS MUST BE TRUE.
+
+Condition 1: Is it a duplicate?
+Condition 2: Have I not stored it yet?
+
+BOTH YES → Store it.
+
+Otherwise → Ignore it.
+
+
+FINAL RESULT:
+
+duplicates = [5, 10]
+
+
+
+=========================================================
+4. FINDING UNIQUE NUMBERS
+=========================================================
+
+const numbers = [5, 10, 20, 5, 30, 10, 40];
+
+let unique = [];
+let nonunique = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+
+    let count = 0;
+
+    for (let j = 0; j < numbers.length; j++) {
+
+        if (numbers[i] === numbers[j]) {
+            count++;
+        }
+    }
+
+    if (count === 1) {
+        unique[nonunique] = numbers[i];
+        nonunique++;
+    }
+}
+
+console.log(unique); // [20, 30, 40]
+
+
+LOGIC:
+
+Outer loop:
+Select one number.
+
+Inner loop:
+Compare the selected number with every number.
+
+Count:
+Record how many matches were found.
+
+IF count === 1:
+The number appeared exactly once.
+
+Store it in the unique array.
+
+
+=========================================================
+HOW DOES nonunique WORK?
+=========================================================
+
+let nonunique = 0;
+
+Think of it as the empty seat number in your result array.
+
+Initially:
+
+unique = []
+nonunique = 0
+
+First unique number found = 20
+
+unique[0] = 20
+
+nonunique++;
+
+Now nonunique = 1
+
+
+Next unique number found = 30
+
+unique[1] = 30
+
+nonunique++;
+
+Now nonunique = 2
+
+
+Next unique number found = 40
+
+unique[2] = 40
+
+nonunique++;
+
+Now nonunique = 3
+
+
+FINAL ARRAY:
+
+Index:  0   1   2
+Value: 20  30  40
+
+
+WHY NOT USE i?
+
+Because i represents the position in the ORIGINAL array.
+
+nonunique represents the position in the NEW array.
+
+They have different jobs.
+
+
+
+=========================================================
+5. FINDING THE MOST FREQUENT NUMBER
+=========================================================
+
+const numbers = [100, 25, 100, 75, 90, 75, 60, 90, 90];
+
+let maxcount = 0;
+let mostrep = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+
+    let count = 0;
+
+    for (let j = 0; j < numbers.length; j++) {
+
+        if (numbers[i] === numbers[j]) {
+            count++;
+        }
+    }
+
+    if (count > maxcount) {
+        maxcount = count;
+        mostrep = numbers[i];
+    }
+}
+
+console.log(mostrep); // 90
+
+
+=========================================================
+HOW DOES maxcount WORK?
+=========================================================
+
+Imagine a competition.
+
+Every number gets a chance to show how many times
+it appears in the array.
+
+maxcount = the current winning score.
+
+mostrep = the current winner.
+
+
+INITIAL STATE:
+
+maxcount = 0
+mostrep = 0
+
+
+OUTER LOOP SELECTS 100:
+
+Inner loop counts 100 → 2 occurrences.
+
+Is 2 > 0?
+
+YES!
+
+Update:
+
+maxcount = 2
+mostrep = 100
+
+100 is currently the winner.
+
+
+OUTER LOOP SELECTS 25:
+
+Inner loop counts 25 → 1 occurrence.
+
+Is 1 > 2?
+
+NO!
+
+The winner stays 100.
+
+
+OUTER LOOP SELECTS 75:
+
+Inner loop counts 75 → 2 occurrences.
+
+Is 2 > 2?
+
+NO!
+
+The winner stays 100.
+
+IMPORTANT:
+We used > and not >=.
+
+If we used >=, a number with the same frequency
+could replace the current winner.
+
+
+OUTER LOOP SELECTS 90:
+
+Inner loop counts 90 → 3 occurrences.
+
+Is 3 > 2?
+
+YES!
+
+Update:
+
+maxcount = 3
+mostrep = 90
+
+90 becomes the new winner.
+
+
+REMAINING NUMBERS:
+
+60 → 1 occurrence → doesn't beat 3
+90 → 3 occurrences → doesn't beat 3
+90 → 3 occurrences → doesn't beat 3
+
+
+FINAL STATE:
+
+maxcount = 3
+mostrep = 90
+
+The winner is 90 because it appeared 3 times.
+
+
+=========================================================
+6. HOW NESTED LOOPS ACTUALLY RUN
+=========================================================
+
+IMPORTANT RULE:
+
+THE INNER LOOP COMPLETES ALL ITS ITERATIONS
+BEFORE THE OUTER LOOP MOVES TO THE NEXT ITERATION.
+
+
+Imagine:
+
+for (let i = 0; i < 3; i++) {
+
+    for (let j = 0; j < 3; j++) {
+
+        console.log(i, j);
+
+    }
+
+}
+
+
+EXECUTION:
+
+i = 0
+    j = 0 → print 0, 0
+    j = 1 → print 0, 1
+    j = 2 → print 0, 2
+
+Inner loop FINISHED.
+
+i = 1
+    j = 0 → print 1, 0
+    j = 1 → print 1, 1
+    j = 2 → print 1, 2
+
+Inner loop FINISHED.
+
+i = 2
+    j = 0 → print 2, 0
+    j = 1 → print 2, 1
+    j = 2 → print 2, 2
+
+Inner loop FINISHED.
+
+OUTPUT:
+
+0 0
+0 1
+0 2
+1 0
+1 1
+1 2
+2 0
+2 1
+2 2
+
+
+THINK OF IT LIKE THIS:
+
+Outer loop = 3 floors of a building.
+
+Inner loop = 3 rooms on each floor.
+
+You cannot finish floor 1 by visiting only one room.
+
+You visit:
+Floor 1 → Room 1 → Room 2 → Room 3
+Floor 2 → Room 1 → Room 2 → Room 3
+Floor 3 → Room 1 → Room 2 → Room 3
+
+
+=========================================================
+7. IMPORTANT VARIABLES AND THEIR JOBS
+=========================================================
+
+i:
+Selects the current element in the outer loop.
+
+j:
+Selects the element being compared in the inner loop.
+
+count:
+Counts how many matches the selected element has.
+
+maxcount:
+Stores the highest frequency found so far.
+
+mostrep:
+Stores the number that currently has the highest frequency.
+
+duplicates:
+Stores numbers that appear more than once.
+
+unique:
+Stores numbers that appear exactly once.
+
+nonunique:
+Tracks the next available position in the unique array.
+
+
+=========================================================
+8. THE LOGIC-BUILDING PROCESS
+=========================================================
+
+BEFORE WRITING CODE, ASK YOURSELF:
+
+STEP 1:
+What am I looking for?
+
+Example:
+Duplicates.
+
+
+STEP 2:
+What information do I need to track?
+
+Example:
+The number of times a number appears.
+
+
+STEP 3:
+Do I need one loop or two?
+
+One loop:
+When I only need to visit every element.
+
+Two loops:
+When I need to compare the current element
+with every other element.
+
+
+STEP 4:
+Where should the variable be declared?
+
+Outside the loop:
+When the value must survive across iterations.
+
+Inside the outer loop:
+When the value must reset for every new element.
+
+
+STEP 5:
+What condition decides the result?
+
+Example:
+count > 1 → duplicate.
+
+count === 1 → unique.
+
+count > maxcount → new frequency winner.
+
+
+STEP 6:
+What should happen if the condition is TRUE?
+
+Example:
+Increase count.
+Store a number.
+Update the winner.
+
+STEP 7:
+What happens if the condition is FALSE?
+
+Usually:
+Do nothing.
+Continue the loop.
+
+
+=========================================================
+9. BIGGEST LESSON FROM DAY 6
+=========================================================
+
+A LOOP DOES NOT THINK.
+
+A LOOP JUST REPEATS.
+
+A CONDITION DOES NOT REPEAT.
+
+A CONDITION MAKES A DECISION.
+
+A VARIABLE REMEMBERS.
+
+For example:
+
+Loop:
+"Check the next number."
+
+Condition:
+"Is it equal to 10?"
+
+Variable:
+"Remember how many 10s I have found."
+
+
+When we combine:
+
+LOOP + CONDITION + VARIABLE
+
+We can solve problems such as:
+
+- Counting numbers
+- Finding duplicates
+- Finding unique elements
+- Finding maximum frequency
+- Searching for values
+- Comparing elements
+- Tracking results
+
+*/
