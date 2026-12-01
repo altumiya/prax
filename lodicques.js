@@ -64,3 +64,25 @@ for (let i = 0; i < numbers.length; i++) {
 }
 
 console.log(`the duplicate numbers are ${duplicates}`);
+
+const numbers = [5, 10, 20, 5, 30, 10, 40];
+
+let unique = [];
+let nonunique = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+    let count = 0;
+
+    for (let j = 0; j < numbers.length; j++) {
+        if (numbers[i] === numbers[j]) {
+            count++;
+        }
+    }
+
+    if (count === 1) {
+        unique[nonunique] = numbers[i];
+        nonunique++;
+    }
+}
+
+console.log(unique);
