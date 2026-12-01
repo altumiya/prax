@@ -1,228 +1,124 @@
-// Function: A reusable set of statements that performs a specific task or calculates a value.
-// Block: The code enclosed inside curly braces { ... }. It groups statements together and defines the body (scope) of the function.
-// Parameter: A placeholder variable listed inside the parentheses ( ... ) when you define a function.
-// Argument: The actual value you pass into the function when you call (invoke) it.
+// Function: reusable statements for a task or calculation.
+// A block is a group of statements enclosed in { ... }.
+// A parameter is a named input; an argument is the value passed at a call.
 
-// 1. FUNCTION: Declared using the 'function' keyword, followed by its name 'calculateTotal'
-// 2. PARAMETERS: 'price' and 'gstRate' are placeholders waiting for real data
 function calculateTotal(price, gstRate) {
-  
-  // 3. BLOCK: Everything inside these curly braces { } belongs to the function's body
   const tax = price * (gstRate / 100);
-  const total = price + tax;
-  
-  return total; // Sends the final result back
+  return price + tax;
 }
-// 4. EXECUTION (With parentheses): Runs the function immediately with arguments 1000 and 18
 const finalAmount = calculateTotal(1000, 18);
-console.log(finalAmount); // Output: 1180 (Stores the returned number)
+console.log(finalAmount); // 1180
 
-// 5. REFERENCE (Without parentheses): Points to the function itself without running it
-const billingHelper = calculateTotal; 
-console.log(billingHelper); // Output: [Function: calculateTotal] (Stores the function itself)
+// A reference points to the function without invoking it.
+const billingHelper = calculateTotal;
+console.log(billingHelper(2000, 18)); // 2360
 
-// Now you can execute it later using the new reference name:
-console.log(billingHelper(2000, 18)); // Output: 2360
-
-function add2num(num1,num2){
-  return num1 + num2
+function addTwoNumbers(first, second) {
+  return first + second;
 }
-const result = add2num(5,4) // if arguement is not given it will console NaN
-console.log(result)
+console.log(addTwoNumbers(5, 4));
 
-(function (name){
-  console.log(`Hello , ${name}`);
+// IIFE (Immediately Invoked Function Expression).
+(function (name) {
+  console.log(`Hello, ${name}`);
 })("Altaf");
 
-function calculateprice(val1, val2, ...num1){
-    return num1
+function collectPrices(first, second, ...remaining) {
+  return remaining;
 }
-console.log(calculateprice(200,300,500,700)) // [500,700] as 200 and 300 are assigned to val1 and val2 respectively
+console.log(collectPrices(200, 300, 500, 700)); // [500, 700]
 
-// another way in object
-function handleobj(anyobj){
-console.log(`username is ${anyobj.username} and price is ${anyobj.price}`)
+function handleObject(anyObject) {
+  console.log(`username is ${anyObject.username} and price is ${anyObject.price}`);
 }
-handleobj({
-    username: "altaf",
-    price : 500
-})
+handleObject({ username: "altaf", price: 500 });
 
-const user={
-    username:"altaf",
-    price:999,
-    welcomemsg : function(){
-        console.log(`${this.username}, welcome to world`) //altaf, welcome to world // 'this' refers to the current context (the object currently executing the function).
-    }
-}
-user.welcomemsg()
-console.log(this) // {}
-
-const one= ()=>{
-    console.log(this) //{}
-}
-one()
+const user = {
+  username: "altaf",
+  price: 999,
+  welcomeMessage() {
+    console.log(`${this.username}, welcome to the world`);
+  }
+};
+user.welcomeMessage();
 
 const person = {
   name: "Aarav",
-
-  // 1. REGULAR FUNCTION
-  regularSayHi: function () {
-    // Has its own 'this' because regular functions look at WHO called them ('person')
-    console.log(this.name); // Output: "Aarav"
+  regularSayHi() {
+    console.log(this.name); // method call: this is person
   },
-
-  // 2. ARROW FUNCTION
   arrowSayHi: () => {
-    // WHY NO 'this'? Arrow functions were designed to borrow 'this' from their parent function.
-    // Since 'person' is an object (NOT a function), there is no parent function here—so it goes to the empty global scope.
-    console.log(this.name); // Output: undefined
+    // Arrow functions capture this lexically; an object does not set their this.
+    console.log(this.name);
   },
-
-  // 3. WHERE ARROW FUNCTION ACTUALLY SHINES (Inside a parent function)
-  delayedHi: function () {
-    // Here, 'delayedHi' IS a parent function whose 'this' is 'person'
+  delayedHi() {
     setTimeout(() => {
-      // Arrow function borrows 'this' from 'delayedHi'—which is why it was created!
-      console.log(this.name); // Output: "Aarav"
+      console.log(this.name); // arrow captures this from delayedHi
     }, 500);
   }
 };
+person.regularSayHi();
+person.arrowSayHi();
+person.delayedHi();
 
-person.regularSayHi(); // "Aarav"
-person.arrowSayHi();   // undefined (no parent function to borrow from)
-person.delayedHi();    // "Aarav" (borrows 'this' from delayedHi)
+const myArray = [10, 20, 30, 40, 50];
+function getValue(array) {
+  return array[2];
+}
+console.log(getValue(myArray)); // 30
 
-const myarray = [10, 20, 30, 40, 50];
-
-// 2. FUNCTION & PARAMETER: 'getarray' is a placeholder waiting to receive an array
-function getvalue(getarray) {
-  
-  // 3. BLOCK: Accesses the element at index 2 of whatever array is passed in, and sends it back
-  return getarray[2]; 
+// Function declarations are hoisted within their scope.
+console.log(addNumbers(5, 10)); // 15
+function addNumbers(first, second) {
+  return first + second;
 }
 
-// 4. EXECUTION & ARGUMENT: Passes 'myarray' (by reference) into 'getvalue'
-// Inside the function, 'getarray' now points to 'myarray', so getarray[2] evaluates to 30
-console.log(getvalue(myarray)); // Output: 30
-console.log(getvalue([10, 20, 30, 40, 50])); // Output: 30 this way can also be used
-
-// 1. FUNCTION DECLARATION (Hoisted)
-// Calling this BEFORE it is written works because JS loads the entire function into memory first
-console.log(addNumbers(5, 10)); // Output: 15
-
-function addNumbers(a, b) {
-  return a + b;
-}
-
-// 2. FUNCTION EXPRESSION (Not hoisted the same way)
-// Calling a function stored in 'const' or 'let' before its line throws a ReferenceError
-// console.log(multiplyNumbers(5, 10)); // ❌ Error: Cannot access 'multiplyNumbers' before initialization
-
-const multiplyNumbers = function(a, b) {
-  return a * b;
+// Function expressions and arrow functions follow their variable's
+// initialization rules; they cannot be called before initialization.
+const multiplyNumbers = function (first, second) {
+  return first * second;
 };
+console.log(multiplyNumbers(5, 10)); // 50
 
-// Works only AFTER the variable is initialized
-console.log(multiplyNumbers(5, 10)); // Output: 50
+// Concise arrow body: implicit expression return.
+const addArrow = (first, second) => first + second;
+// Block body: use an explicit return to return a value.
+const multiplyArrow = (first, second) => {
+  const product = first * second;
+  return product;
+};
+// Parentheses make an object literal an expression body.
+const createUserObject = () => ({ username: "altaf" });
+console.log(addArrow(2, 4), multiplyArrow(3, 4), createUserObject());
 
-const add= (num1, num2)=>{
-    return num1 + num2
-    
+// Lexical scope: an inner function can access names in its enclosing scope.
+function lexicalScopeExample() {
+  const username = "altaf";
+  function inner() {
+    console.log("inner", username);
+  }
+  inner();
 }
-console.log(add(2,4)) //6
+lexicalScopeExample();
 
-const add1= (num1, num2)=> num1 + num2
-    
-console.log(add1(3,4)) //7
-
-const add3= (num1, num2)=> ({username:"altaf"})
-    
-console.log(add3(3,4))   //{ username: 'altaf' } The parentheses around { username: "altaf" } tell JavaScript to treat it as an object literal and return it from the arrow function:
-
-function  multipleby5(num){
-    return num*5
+// Closure: returned function continues to access its enclosing variables.
+function makeNameLogger() {
+  const username = "altaf";
+  return function () {
+    console.log(username);
+  };
 }
-multipleby5.power =2
-console.log(multipleby5(5)) //25
-console.log(multipleby5.power) //2
-console.log(multipleby5.prototype) //{}
+const logRememberedName = makeNameLogger();
+logRememberedName();
 
-
-// lexical scope eg
-function outer(){
-    let username ="altaf";
-    function inner(){
-        console.log("inner", username) //inner altaf
-    }
-    inner()
-    console.log("outer", username) //outer altaf
-}
-outer()
-
-//closure eg 
-function outer(){
-    let username ="altaf"
-    let secret = "mysec"
-    function inner(){
-        
-        console.log("inner", username) // inner altaf
-    }
-    function inner2(){
-        console.log("inner2", username) // inner2 altaf
-        console.log(secret) // mysec
-    }
-    inner()
-    inner2()
-    console.log("outer", username) // outer altaf
-}
-outer()
-  
-// IIFE (Immediately Invoked Function Expression)
-// WHAT IS IT?
-// A function that executes automatically the moment it is created—no need to call it later.
-// WHY USE IT?
-// 1. Keeps variables private so they don't pollute/overwrite global variables.
-// 2. Runs setup/config code immediately once when the file loads.
-
-// 1. NAMED IIFE (Standard Function)
-// First () wraps the function as an expression | Second () executes it immediately
-(function connectDB() {
-  const dbSecret = "xyz123"; // Private to this block—cannot be accessed outside! this is named IFFE
-  console.log("Database connected immediately!");
-})(); // <--- ALWAYS put a semicolon ';' after an IIFE so JS knows where it ends!
-
-// 2. UNNAMED / ARROW IIFE (With Parameters & Arguments)
-// Parameters go in the function definition; arguments go inside the execution ()
-((userName) => {
-  console.log(`Welcome, ${userName}!`); // Output: Welcome, Rohan!
-})("Rohan");
-
-// 3. PROOF OF PRIVACY (No Global Pollution)
-// console.log(dbSecret); // ❌ ReferenceError: dbSecret is not defined (stays safely hidden!)
-
-// ARROW IIFE & WHY THE SEMICOLON (;) IS NEEDED
-// 1. ARROW IIFE SYNTAX
-// First () wraps the arrow function | Second () executes it right away
-(() => {
-  const status = "Server Ready"; // Private variable
-  console.log(status);           // Output: Server Ready
-})(); // <--- CRITICAL SEMICOLON!
-
-// 2. WHY IS THE SEMICOLON (;) NEEDED?
-// JavaScript engines don't know where an IIFE ends unless you put ';'.
-// Without ';', JS tries to merge two back-to-back IIFEs into one broken call!
-
-// ❌ WITHOUT ';' (Throws TypeError: (...) is not a function):
-// (() => { console.log("First") })()
-// (() => { console.log("Second") })()
-// JS reads this as: (() => {})()(() => {})() — trying to call the result of the 1st as a function!
-
-// ✅ WITH ';' (Works cleanly):
-(() => {
-  console.log("First Arrow IIFE");
+// IIFE keeps setup values inside its function scope and runs immediately.
+(function connectDatabase() {
+  const privateSetupValue = "hidden";
+  console.log("Database setup complete", privateSetupValue);
 })();
 
-((name) => {
-  console.log(`Second Arrow IIFE for ${name}`); // Second Arrow IIFE for Altaf
-})("Altaf");
+// Scope and return reminder:
+// Braces after if/for/while/function create statement blocks. let/const
+// declarations are block-scoped. A single-statement if without braces does
+// not create a new lexical scope. Arrow functions with expression bodies
+// return implicitly; block-bodied arrows need `return` when returning a value.
