@@ -52,7 +52,7 @@ const user={
     username:"altaf",
     price:999,
     welcomemsg : function(){
-        console.log(`${this.username}, welcome to world`) //altaf, welcome to world
+        console.log(`${this.username}, welcome to world`) //altaf, welcome to world // 'this' refers to the current context (the object currently executing the function).
     }
 }
 user.welcomemsg()
@@ -62,6 +62,36 @@ const one= ()=>{
     console.log(this) //{}
 }
 one()
+
+const person = {
+  name: "Aarav",
+
+  // 1. REGULAR FUNCTION
+  regularSayHi: function () {
+    // Has its own 'this' because regular functions look at WHO called them ('person')
+    console.log(this.name); // Output: "Aarav"
+  },
+
+  // 2. ARROW FUNCTION
+  arrowSayHi: () => {
+    // WHY NO 'this'? Arrow functions were designed to borrow 'this' from their parent function.
+    // Since 'person' is an object (NOT a function), there is no parent function here—so it goes to the empty global scope.
+    console.log(this.name); // Output: undefined
+  },
+
+  // 3. WHERE ARROW FUNCTION ACTUALLY SHINES (Inside a parent function)
+  delayedHi: function () {
+    // Here, 'delayedHi' IS a parent function whose 'this' is 'person'
+    setTimeout(() => {
+      // Arrow function borrows 'this' from 'delayedHi'—which is why it was created!
+      console.log(this.name); // Output: "Aarav"
+    }, 500);
+  }
+};
+
+person.regularSayHi(); // "Aarav"
+person.arrowSayHi();   // undefined (no parent function to borrow from)
+person.delayedHi();    // "Aarav" (borrows 'this' from delayedHi)
 
 const myarray = [10, 20, 30, 40, 50];
 
