@@ -177,3 +177,26 @@ function outer(){
     console.log("outer", username) // outer altaf
 }
 outer()
+  
+// IIFE (Immediately Invoked Function Expression)
+// WHAT IS IT?
+// A function that executes automatically the moment it is created—no need to call it later.
+// WHY USE IT?
+// 1. Keeps variables private so they don't pollute/overwrite global variables.
+// 2. Runs setup/config code immediately once when the file loads.
+
+// 1. NAMED IIFE (Standard Function)
+// First () wraps the function as an expression | Second () executes it immediately
+(function connectDB() {
+  const dbSecret = "xyz123"; // Private to this block—cannot be accessed outside!
+  console.log("Database connected immediately!");
+})(); // <--- ALWAYS put a semicolon ';' after an IIFE so JS knows where it ends!
+
+// 2. UNNAMED / ARROW IIFE (With Parameters & Arguments)
+// Parameters go in the function definition; arguments go inside the execution ()
+((userName) => {
+  console.log(`Welcome, ${userName}!`); // Output: Welcome, Rohan!
+})("Rohan");
+
+// 3. PROOF OF PRIVACY (No Global Pollution)
+// console.log(dbSecret); // ❌ ReferenceError: dbSecret is not defined (stays safely hidden!)
