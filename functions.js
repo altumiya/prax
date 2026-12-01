@@ -188,7 +188,7 @@ outer()
 // 1. NAMED IIFE (Standard Function)
 // First () wraps the function as an expression | Second () executes it immediately
 (function connectDB() {
-  const dbSecret = "xyz123"; // Private to this block—cannot be accessed outside!
+  const dbSecret = "xyz123"; // Private to this block—cannot be accessed outside! this is named IFFE
   console.log("Database connected immediately!");
 })(); // <--- ALWAYS put a semicolon ';' after an IIFE so JS knows where it ends!
 
@@ -200,3 +200,29 @@ outer()
 
 // 3. PROOF OF PRIVACY (No Global Pollution)
 // console.log(dbSecret); // ❌ ReferenceError: dbSecret is not defined (stays safely hidden!)
+
+// ARROW IIFE & WHY THE SEMICOLON (;) IS NEEDED
+// 1. ARROW IIFE SYNTAX
+// First () wraps the arrow function | Second () executes it right away
+(() => {
+  const status = "Server Ready"; // Private variable
+  console.log(status);           // Output: Server Ready
+})(); // <--- CRITICAL SEMICOLON!
+
+// 2. WHY IS THE SEMICOLON (;) NEEDED?
+// JavaScript engines don't know where an IIFE ends unless you put ';'.
+// Without ';', JS tries to merge two back-to-back IIFEs into one broken call!
+
+// ❌ WITHOUT ';' (Throws TypeError: (...) is not a function):
+// (() => { console.log("First") })()
+// (() => { console.log("Second") })()
+// JS reads this as: (() => {})()(() => {})() — trying to call the result of the 1st as a function!
+
+// ✅ WITH ';' (Works cleanly):
+(() => {
+  console.log("First Arrow IIFE");
+})();
+
+((name) => {
+  console.log(`Second Arrow IIFE for ${name}`); // Second Arrow IIFE for Altaf
+})("Altaf");
