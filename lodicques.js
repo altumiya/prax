@@ -45,3 +45,22 @@ console.log(`the number 40 appears ${count40} times in a row`);
 // for (const key in counts) {
 //   console.log(`the number ${key} appears ${counts[key]} times`);
 // } 
+
+const numbers = [5, 10, 20, 5, 30, 10, 40, 5];
+let duplicates = [];
+
+for (let i = 0; i < numbers.length; i++) {
+    let count = 0;
+
+    for (let j = 0; j < numbers.length; j++) {
+        if (numbers[i] === numbers[j]) {
+            count++;
+        }
+    }
+
+    if (count > 1 && !duplicates.includes(numbers[i])) {
+        duplicates.push(numbers[i]);
+    }
+}
+
+console.log(`the duplicate numbers are ${duplicates}`);
