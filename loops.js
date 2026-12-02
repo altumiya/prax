@@ -46,6 +46,16 @@ for (let i = fruits.length - 1; i >= 0; i--) {
 // - Use `i < arr.length` (not `<=`), because the last valid index is `length - 1`.
 // - Never write a condition that stays true forever (e.g., `i >= 0` with `i++`) -> Infinite Loop!
 
+for (let i = 0; i <= 10; i++) {
+  let element = i
+  if(i===5){
+    console.log("5 is best number")
+  }else{
+    console.log(i)
+  }
+  //console.log(element) give 2 fives and one without string
+}
+
 // Nested loops: the inner loop completes for each outer-loop iteration.
 for (let outer = 1; outer <= 10; outer++) {
   console.log(`outer value: ${outer}`);
