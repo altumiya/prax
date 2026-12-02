@@ -13,6 +13,106 @@ const newnums = mynum.filter((num)=>{
 })
 console.log(newnums)
 
+// BASIC STRUCTURE OF JAVASCRIPT MAP (KEY-VALUE DATA STRUCTURE)
+
+// WHAT IS A MAP?
+// A built-in JavaScript collection that stores key-value pairs where:
+// 1. KEYS CAN BE ANY DATA TYPE (numbers, strings, booleans, objects, arrays—unlike `{}` which turns all keys into strings!).
+// 2. INSERTION ORDER IS STRICTLY PRESERVED (never auto-sorts numeric keys like `{}`).
+// 3. FAST O(1) AVERAGE TIME for lookup, insertion, and deletion.
+
+// 1. CREATING A MAP
+// Empty Map
+const userScores = new Map();
+// Or initialized directly with an array of [key, value] pairs
+const config = new Map([
+  ["theme", "dark"],
+  ["retries", 3]
+]);
+
+// 2. CORE MAP METHODS (CRUD OPERATIONS)
+// A. .set(key, value) -> Add or update a key-value pair (returns the Map)
+userScores.set(10, 3);        // Number key 10 -> value 3
+userScores.set("10", 99);     // String key "10" -> kept SEPARATE from number 10!
+userScores.set(true, "Active");
+
+// B. .get(key) -> Retrieve value by key (returns `undefined` if key doesn't exist)
+console.log(userScores.get(10));     // Output: 3
+console.log(userScores.get("10"));   // Output: 99
+console.log(userScores.get(500));    // Output: undefined
+
+// C. .has(key) -> Check if a key exists (returns boolean `true` or `false`)
+console.log(userScores.has(10));     // Output: true
+console.log(userScores.has(999));    // Output: false
+
+// D. .size -> Property (NOT a method!) that returns total number of entries
+console.log(userScores.size);        // Output: 3
+
+// E. .delete(key) -> Remove a single entry by key (returns true if deleted)
+userScores.delete(true);
+
+// F. .clear() -> Wipe out all entries from the Map
+// userScores.clear();
+
+// 3. LOOPING THROUGH A MAP
+const freqMap = new Map([
+  [10, 3],
+  [20, 2],
+  [40, 1]
+]);
+
+// Method 1: Destructure [key, value] directly with `for...of` (Most common in DSA)
+for (const [key, value] of freqMap) {
+  console.log(`${key} appears ${value} times`);
+}
+
+// Method 2: Loop over ONLY keys or ONLY values
+for (const key of freqMap.keys()) {
+  console.log("Key:", key);
+}
+
+for (const value of freqMap.values()) {
+  console.log("Value:", value);
+}
+
+// 4. PRACTICAL DSA EXAMPLE: FREQUENCY COUNTER USING MAP
+const numbers = [40, 10, 20, 10, 40, 10];
+const counts = new Map();
+
+for (let i = 0; i < numbers.length; i++) {
+  const num = numbers[i];
+  // Get existing count (or 0 if not present yet) and add 1
+  counts.set(num, (counts.get(num) ?? 0) + 1);
+}
+
+// Notice: Prints 40 FIRST because Map preserves exact insertion order!
+for (const [num, count] of counts) {
+  console.log(`${num} -> ${count}`);
+}
+// Output:
+// 40 -> 1
+// 10 -> 3
+// 20 -> 2
+
+// MAP vs PLAIN OBJECT `{}` — WHEN TO USE WHICH IN DSA?
+/*
+1. KEY TYPES:
+   - Object `{}` -> Converts all keys to Strings (`obj[10]` and `obj["10"]` collide!).
+   - Map         -> Keeps exact types (`map.get(10)` !== `map.get("10")`).
+
+2. KEY ORDER:
+   - Object `{}` -> Auto-sorts integer keys ascending (e.g., 10 prints before 40).
+   - Map         -> Strictly remembers insertion order (40 stays before 10).
+
+3. SIZE CHECK:
+   - Object `{}` -> Slow `Object.keys(obj).length` -> O(n) time.
+   - Map         -> Instant `map.size` -> O(1) time.
+
+4. PROTOTYPE SAFETY:
+   - Object `{}` -> Has built-in keys like `"toString"` or `"constructor"` that can cause bugs.
+   - Map         -> Completely clean; contains ONLY what you `.set()`.
+*/
+
 const mynums1 = [1,2,3,4,5,6,7,8,9]
 const newnums1 = mynums1.map((nums)=>nums + 10 )
                       .map((nums)=>nums - 1)
