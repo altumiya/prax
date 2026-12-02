@@ -138,3 +138,94 @@ do {
 // - do...while loop:
 //   Checks condition LAST. Guaranteed to execute AT LEAST 1 time.
 //   Use for menus, retry prompts, or input validation where the action must happen once first.
+
+// JAVASCRIPT LOOPS MASTER CHEAT SHEET (WHEN TO USE WHICH LOOP + EXAMPLES)
+
+// 1. FOR LOOP -> "I KNOW THE EXACT START, END, AND STEP"
+// BEST FOR:
+// - Traversing arrays by index (forward: `i++`, backward: `i--`, or skipping: `i += 2`)
+// - Running a task an exact number of times (`N` times)
+// - Nested comparisons (`i` and `j` pointers)
+
+const arr = [10, 20, 30, 40];
+for (let i = 0; i < arr.length; i++) {
+  console.log(arr[i]); // Full control over index 'i'
+}
+
+
+// 2. WHILE LOOP -> "REPEAT UNTIL A CONDITION CHANGES (UNKNOWN STEPS)"
+// BEST FOR:
+// - Two Pointers moving inward (`while (left < right)`)
+// - Digit extraction / math division (`while (num > 0)`)
+// - Searching until a target is found when step size isn't fixed
+
+let num = 1234;
+let digits = 0;
+while (num > 0) {
+  num = (num - (num % 10)) / 10; // Remove last digit without Math.floor
+  digits++;
+}
+console.log("Total digits:", digits); // 4
+
+// 3. DO...WHILE LOOP -> "RUN AT LEAST ONCE, THEN CHECK CONDITION"
+// BEST FOR:
+// - User input / password retry prompts
+// - Menu-driven programs where the menu must show at least 1 time
+// - Executing an action once before testing if it needs to repeat
+
+let attempts = 0;
+let isValid = false;
+do {
+  attempts++;
+  console.log(`Attempt #${attempts}: Checking connection...`);
+  if (attempts === 2) isValid = true; // Simulate success on 2nd try
+} while (!isValid && attempts < 3);
+
+
+// 4. FOR...OF LOOP -> "GIVE ME THE VALUES DIRECTLY (NO INDEX NEEDED)"
+// BEST FOR:
+// - Reading every value in an Array or String cleanly when you DON'T need the index
+// - Cleaner than a standard `for` loop for simple read-only scans
+// - NOTE: Does NOT work on plain objects `{}`!
+
+const scores = [85, 92, 78];
+for (const score of scores) {
+  console.log(score); // Prints 85, 92, 78 directly (no `scores[i]` needed)
+}
+
+// 5. FOR...IN LOOP -> "GIVE ME THE KEYS OF AN OBJECT"
+// BEST FOR:
+// - Looping through keys/properties of a plain Object `{}` (like frequency maps!)
+// - AVOID ON ARRAYS: Keys come back as strings ("0", "1") and order isn't guaranteed for DSA.
+
+const freqMap = { 10: 3, 20: 2, 40: 1 };
+for (const key in freqMap) {
+  console.log(`Number ${key} appeared ${freqMap[key]} times`);
+}
+
+
+// ULTIMATE DECISION CHEAT CODE (WHICH LOOP SHOULD I PICK?)
+/*
+1. Need the INDEX (`i`), going BACKWARDS, or modifying array IN-PLACE?
+   --> Use `for` loop.
+
+2. Using TWO POINTERS (`left` & `right`) or dividing a number until it hits 0?
+   --> Use `while` loop.
+
+3. Must execute the code AT LEAST ONCE before checking the condition?
+   --> Use `do...while` loop.
+
+4. Only reading VALUES from an Array/String and don't care about index?
+   --> Use `for...of` loop.
+
+5. Reading KEYS from an Object `{}` (e.g., hash map / frequency counter)?
+   --> Use `for...in` loop.
+*/
+
+// GOLDEN RULES TO PREVENT LOOP BUGS
+/*
+- INFINITE LOOP TRAP: In `while` and `do...while`, ALWAYS update your condition variable inside the body.
+- OFF-BY-ONE TRAP: Arrays start at `0` and end at `length - 1` -> always use `i < arr.length` (never `<=`).
+- `break`    -> Kills the entire loop immediately.
+- `continue` -> Skips ONLY the current iteration and jumps to the next one.
+*/
