@@ -104,6 +104,21 @@ while (index <= 10) {
   index += 2;
 }
 
+// 2. DO...WHILE LOOP (Exit-Controlled Loop)
+// SYNTAX:
+// initialization;
+// do {
+//   // Code block (runs AT LEAST ONCE even if condition is false!)
+//   update;
+// } while (condition);
+
+let num = 10;            // 1. Initialization
+do {
+  console.log(num);      // 2. Body executes FIRST (prints 10 even though 10 <= 5 is false!)
+  num++;                 // 3. Update
+} while (num <= 5);      // 4. Condition checked AFTER the body runs (note the ';' at the end)
+// Output: 10
+
 // do...while executes its body at least once before checking the condition.
 let score = 1;
 do {
@@ -113,3 +128,13 @@ do {
 
 // Use braces for multi-statement loop bodies. A single unbraced statement
 // is allowed, but it does not introduce its own block scope.
+
+// 3. KEY DIFFERENCE & WHEN TO USE WHICH IN DSA
+// - while loop:
+//   Checks condition FIRST. If false at the start, body runs 0 times.
+//   Use when you don't know the exact number of iterations beforehand
+//   (e.g., Two Pointers `while (left < right)` or dividing a number `while (n > 0)`).
+//
+// - do...while loop:
+//   Checks condition LAST. Guaranteed to execute AT LEAST 1 time.
+//   Use for menus, retry prompts, or input validation where the action must happen once first.
