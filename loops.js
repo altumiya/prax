@@ -193,6 +193,32 @@ for (const score of scores) {
   console.log(score); // Prints 85, 92, 78 directly (no `scores[i]` needed)
 }
 
+let strarr = "hello world";
+for (const [i, char] of Array.from(strarr).entries()) {
+  console.log(`char ${char} is at ${i} index`);
+}
+/*
+HOW THIS WORKS UNDER THE HOOD (STEP-BY-STEP):
+
+1. Array.from(strarr):
+   - A string ("hello world") does NOT have a built-in `.entries()` method.
+   - `Array.from()` converts the string into a real array of 11 single characters:
+     ["h", "e", "l", "l", "o", " ", "w", "o", "r", "l", "d"]
+
+2. .entries():
+   - Creates an Iterator that pairs every index with its value as a small 2-item array:
+     [0, "h"], [1, "e"], [2, "l"], [3, "l"], [4, "o"], [5, " "], ...
+
+3. const [i, char] (Array Destructuring):
+   - Unpacks each pair directly into two variables on every iteration:
+     - `i`    gets the first item (the index: 0, 1, 2...)
+     - `char` gets the second item (the character: "h", "e", "l"...)
+   - `const` works here because JavaScript creates a fresh variable binding for every loop iteration.
+
+4. for...of:
+   - Pulls each `[i, char]` pair one by one from the `.entries()` iterator until the end.
+*/
+
 // 5. FOR...IN LOOP -> "GIVE ME THE KEYS OF AN OBJECT"
 // BEST FOR:
 // - Looping through keys/properties of a plain Object `{}` (like frequency maps!)
