@@ -209,3 +209,175 @@ console.log(numbers5); // [-2, -7, -1, -4, 5, 8, 3, 9]
 5. Right Rotate by 1    -> Time: O(n)  | Space: O(1) | Save last + Backward right-shift
 6. Negatives to Front   -> Time: O(n²) | Space: O(1) | Stable Partitioning + Nested shift
 */
+
+// PROBLEM 1: FIND DUPLICATE ELEMENTS (Nested Loops)
+const numbers1 = [10, 20, 30, 10, 40, 20, 50, 30];
+const doublenum = [];
+let doubleIndex = 0;
+
+for (let i = 0; i < numbers1.length; i++) {
+  let isDuplicate = false;
+
+  // Check if numbers1[i] appeared anywhere BEFORE index 'i'
+  for (let j = 0; j < i; j++) {
+    if (numbers1[i] === numbers1[j]) {
+      isDuplicate = true;
+      break;
+    }
+  }
+
+  // If duplicate, verify it isn't already saved in 'doublenum'
+  if (isDuplicate) {
+    let alreadyAdded = false;
+    for (let k = 0; k < doubleIndex; k++) {
+      if (doublenum[k] === numbers1[i]) {
+        alreadyAdded = true;
+        break;
+      }
+    }
+    if (!alreadyAdded) {
+      doublenum[doubleIndex++] = numbers1[i];
+    }
+  }
+}
+
+console.log(doublenum); // Output: [ 10, 20, 30 ]
+
+/*
+WORKING & COMPLEXITY:
+- Pointers: 'i' = current item | 'j' = scans past items | 'k' = checks saved duplicates.
+- Flags: 'isDuplicate' confirms repeat; 'alreadyAdded' stops storing a triple-repeat twice; 'break' exits inner loop early on match.
+- Time: O(n²) | Space: O(1) auxiliary.
+*/
+
+
+// PROBLEM 2: REMOVE DUPLICATES WITHOUT FILTER() (Object Lookup)
+const numbers2 = [10, 20, 30, 10, 40, 20, 50, 30];
+const seen = {};
+const unique = [];
+let index = 0;
+
+for (let i = 0; i < numbers2.length; i++) {
+  const num = numbers2[i];
+
+  // Record 'num' only if it is not yet in the 'seen' register
+  if (!seen[num]) {
+    unique[index++] = num; // Inserts at current index, then increments
+    seen[num] = true;
+  }
+}
+
+console.log(unique); // Output: [ 10, 20, 30, 40, 50 ]
+
+/*
+WORKING & COMPLEXITY:
+- 'seen' acts as an O(1) hash register (eliminates nested loops).
+- Note: Use `seen[num] === undefined` if `0` can be an input value.
+- Time: O(n) | Space: O(n).
+*/
+
+
+// PROBLEM 3: FIND THE SECOND-LARGEST DISTINCT NUMBER
+const numbers3 = [100, 25, 100, 75, 90, 75, 60];
+let largest = -Infinity;
+let secondLargest = -Infinity;
+
+for (let i = 0; i < numbers3.length; i++) {
+  const current = numbers3[i];
+
+  if (current > largest) {
+    secondLargest = largest; // Demote old largest
+    largest = current;       // Promote new largest
+  } else if (current < largest && current > secondLargest) {
+    secondLargest = current; // Update runner-up (strictly smaller than largest)
+  }
+}
+
+console.log("Largest:", largest, "| Second Largest:", secondLargest);
+// Output: Largest: 100 | Second Largest: 90
+
+/*
+WORKING & COMPLEXITY:
+- Why `-Infinity`? Works safely even when all array numbers are negative.
+- Why `current < largest`? Prevents duplicate maximums (like two 100s) from overwriting `secondLargest`.
+- Edge Case: If all items are identical, `secondLargest` stays `-Infinity`.
+- Time: O(n) | Space: O(1).
+*/
+
+
+// PROBLEM 4: FIND MISSING NUMBERS IN SORTED SEQUENCE
+const numbers4 = [1, 2, 4, 6, 7, 10];
+const missing = [];
+let missingIndex = 0;
+
+// Stop at length - 1 because we look ahead at numbers4[i + 1]
+for (let i = 0; i < numbers4.length - 1; i++) {
+  const current = numbers4[i];
+  const next = numbers4[i + 1];
+
+  // Fill every integer strictly between 'current' and 'next'
+  for (let num = current + 1; num < next; num++) {
+    missing[missingIndex++] = num;
+  }
+}
+
+console.log(missing); // Output: [ 3, 5, 8, 9 ]
+
+/*
+WORKING & COMPLEXITY:
+- Pattern: Adjacent Comparison. Checks gap between `current` and `next`.
+- Example: Between 4 and 6, inner loop runs `num = 5` (5 < 6 true -> adds 5; 6 < 6 false -> stops).
+- Assumes sorted, distinct input.
+- Time: O(n + k) (k = missing count) | Space: O(k).
+*/
+
+
+// PROBLEM 5: FREQUENCY COUNTER (Visited Array)
+const numbers5 = [10, 20, 10, 30, 20, 10, 40, 30, 30];
+const visited = [];
+
+for (let i = 0; i < numbers5.length; i++) {
+  // Skip positions already counted in an earlier pass
+  if (visited[i] === true) continue;
+
+  let count = 1;
+
+  // Count future matches and mark their positions as visited
+  for (let j = i + 1; j < numbers5.length; j++) {
+    if (numbers5[i] === numbers5[j]) {
+      count++;
+      visited[j] = true;
+    }
+  }
+
+  const label = count === 1 ? "time" : "times";
+  console.log(`${numbers5[i]} appears ${count} ${label}`);
+}
+
+/*
+OUTPUT:
+10 appears 3 times
+20 appears 2 times
+30 appears 3 times
+40 appears 1 time
+
+WORKING & COMPLEXITY:
+- 'visited' tracks counted indexes; 'continue' skips already-processed indexes cleanly.
+- 'j' starts at `i + 1` since `numbers5[i]` itself is already counted (`count = 1`).
+- Time: O(n²) | Space: O(n).
+*/
+
+
+// =========================================================================
+// DAY 8 CORE CONCEPTS & COMPLEXITY CHEAT SHEET
+// =========================================================================
+/*
+1. Duplicate Finder   -> Time: O(n²)     | Space: O(1) | Nested loops + boolean flags + break
+2. Remove Duplicates  -> Time: O(n)      | Space: O(n) | Object hash lookup (`seen[num]`)
+3. 2nd Largest        -> Time: O(n)      | Space: O(1) | `-Infinity` + variable demotion
+4. Missing Numbers    -> Time: O(n + k)  | Space: O(k) | Adjacent pair gap check (`i` vs `i+1`)
+5. Frequency Counter  -> Time: O(n²)     | Space: O(n) | `visited[]` tracker + `continue`
+
+MENTAL MODEL:
+Loop = selects | Condition = decides | Variable/Object = remembers | Array = stores result.
+*/
