@@ -4,6 +4,9 @@
 //   and run a callback function once for each item.
 // - It ALWAYS returns `undefined` (use `.map()` instead if you want a new array).
 // - You CANNOT stop or exit early with `break` or `continue` (use a `for...of` loop for that)
+// WHEN TO USE `.forEach()`:
+// Use `.forEach()` when you want to perform a side effect (like logging, updating the DOM, 
+// or pushing to an external array) on every item without needing a new array returned or early `break`/`continue` control.
 // EXAMPLE 1: Basic Array Loop (Value & Index)
 const fruits = ["Apple", "Banana", "Mango"];
 
@@ -38,6 +41,34 @@ Object.entries(scores).forEach(([subject, marks]) => {
 // Output:
 // math: 90
 // science: 85
+
+// `.forEach()` passes up to 3 arguments into your callback function in exact order:
+// 1. `item`  (currentValue) -> The current element being processed
+// 2. `index` (optional)     -> The 0-based position of the current element
+// 3. `array` (optional)     -> The original array `.forEach()` was called on
+
+const prices = [100, 200, 300];
+// EXAMPLE 1: Inspecting All 3 Parameters
+prices.forEach((item, index, array) => {
+  console.log(`Item: ${item} | Index: ${index} | Full Array: [${array}]`);
+});
+// Output:
+// Item: 100 | Index: 0 | Full Array: [100,200,300]
+// Item: 200 | Index: 1 | Full Array: [100,200,300]
+// Item: 300 | Index: 2 | Full Array: [100,200,300]
+
+// EXAMPLE 2: Why is the 3rd Parameter (`array`) Useful?
+// 1. Comparing the current item with neighbors (`array[index + 1]` or `array[index - 1]`)
+// 2. Mutating the original array in-place when chaining methods (where you didn't save a variable)
+
+[10, 20, 30].forEach((num, index, arr) => {
+  const next = arr[index + 1];
+  console.log(`${num} -> next is ${next ?? "none"}`);
+});
+// Output:
+// 10 -> next is 20
+// 20 -> next is 30
+// 30 -> next is none
 
 const mynums = [1,2,3,4,5,6,7,8,9]
 const nums = []
