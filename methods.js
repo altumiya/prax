@@ -1,3 +1,44 @@
+// `.forEach()` IN JAVASCRIPT — SIMPLE EXPLANATION & EXAMPLES
+// WHAT IS `.forEach()`?
+// - A built-in method used to loop through every item in an Array (or Map/Set)
+//   and run a callback function once for each item.
+// - It ALWAYS returns `undefined` (use `.map()` instead if you want a new array).
+// - You CANNOT stop or exit early with `break` or `continue` (use a `for...of` loop for that)
+// EXAMPLE 1: Basic Array Loop (Value & Index)
+const fruits = ["Apple", "Banana", "Mango"];
+
+fruits.forEach((fruit, index) => {
+  console.log(`${index}: ${fruit}`);
+});
+// Output:
+// 0: Apple
+// 1: Banana
+// 2: Mango
+
+// EXAMPLE 2: Looping Through an Array of Objects
+const users = [
+  { name: "Altaf", city: "Mumbai" },
+  { name: "Riya", city: "Pune" }
+];
+
+users.forEach((user) => {
+  console.log(`${user.name} lives in ${user.city}`);
+});
+// Output:
+// Altaf lives in Mumbai
+// Riya lives in Pune
+
+// EXAMPLE 3: Looping Through an Object (using `Object.entries()`)
+// Plain objects `{}` don't have `.forEach()` directly, so convert them first:
+const scores = { math: 90, science: 85 };
+
+Object.entries(scores).forEach(([subject, marks]) => {
+  console.log(`${subject}: ${marks}`);
+});
+// Output:
+// math: 90
+// science: 85
+
 const mynums = [1,2,3,4,5,6,7,8,9]
 const nums = []
 mynums.forEach((num)=>{
