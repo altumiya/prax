@@ -3771,3 +3771,661 @@ We can solve problems such as:
 - Tracking results
 
 */
+/*
+        DAY 7 – JAVASCRIPT LOGIC BUILDING
+        TOPIC: ARRAY MANIPULATION WITHOUT SHORTCUTS
+
+IMPORTANT CONCEPTS:
+- Array indexing
+- for loops
+- Nested loops
+- Conditions
+- Temporary variables
+- Two Pointers
+- Write Pointer
+- In-place manipulation
+- Stable partitioning
+- Time and Space Complexity
+
+EXERCISE 1: REVERSE AN ARRAY
+
+INPUT:
+[10, 20, 30, 40, 50]
+
+EXPECTED OUTPUT:
+[50, 40, 30, 20, 10]
+
+SOLUTION 1: USING A NEW ARRAY
+
+const numbers = [10, 20, 30, 40, 50];
+
+let reverse = [];
+
+for (let i = numbers.length - 1; i >= 0; i--) {
+    reverse.push(numbers[i]);
+}
+
+console.log(reverse);
+
+LOGIC EXPLANATION:
+
+1. numbers.length gives the total number of elements.
+2. numbers.length - 1 gives the last index.
+3. i-- moves the loop backwards.
+4. numbers[i] accesses each element.
+5. push() inserts the element into the new array.
+
+DRY RUN:
+
+i = 4 -> 50
+i = 3 -> 40
+i = 2 -> 30
+i = 1 -> 20
+i = 0 -> 10
+
+FINAL OUTPUT:
+[50, 40, 30, 20, 10]
+
+COMPLEXITY:
+Time: O(n)
+Space: O(n)
+
+WHY?
+We create another array containing n elements.
+
+
+SOLUTION 2: USING TWO POINTERS
+
+const numbers = [10, 20, 30, 40, 50];
+
+for (
+    let left = 0, right = numbers.length - 1;
+    left < right;
+    left++, right--
+) {
+    const temp = numbers[left];
+
+    numbers[left] = numbers[right];
+
+    numbers[right] = temp;
+}
+
+console.log(numbers);
+
+LOGIC EXPLANATION:
+
+1. left starts at index 0.
+2. right starts at the last index.
+3. Exchange the values at both indexes.
+4. left++ moves forward.
+5. right-- moves backward.
+6. Stop when both pointers meet or cross.
+
+WHY USE A TEMPORARY VARIABLE?
+
+Suppose:
+
+A = 10
+B = 50
+
+If we directly write A = B, the original value 10 is lost.
+
+Therefore:
+
+temp = A;
+A = B;
+B = temp;
+
+DRY RUN:
+
+Initial:
+[10, 20, 30, 40, 50]
+
+Swap index 0 and 4:
+[50, 20, 30, 40, 10]
+
+Swap index 1 and 3:
+[50, 40, 30, 20, 10]
+
+Index 2 meets itself. Stop.
+
+FINAL OUTPUT:
+[50, 40, 30, 20, 10]
+
+COMPLEXITY:
+Time: O(n)
+Space: O(1)
+
+DSA CONCEPT:
+TWO POINTERS
+
+IMPORTANT:
+Two pointers can reduce unnecessary operations
+when working with arrays.
+
+EXERCISE 2: MOVE ALL ZEROS TO THE END
+
+INPUT:
+[0, 5, 0, 3, 8, 0, 2]
+
+EXPECTED OUTPUT:
+[5, 3, 8, 2, 0, 0, 0]
+
+SOLUTION:
+
+const numbers = [0, 5, 0, 3, 8, 0, 2];
+
+let zeropos = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+
+    if (numbers[i] !== 0) {
+
+        numbers[zeropos] = numbers[i];
+
+        zeropos++;
+    }
+}
+
+for (let i = zeropos; i < numbers.length; i++) {
+
+    numbers[i] = 0;
+}
+
+console.log(numbers);
+
+LOGIC EXPLANATION:
+
+We use two variables:
+
+i = READER
+Checks every element in the original array.
+
+zeropos = WRITER
+Tracks where the next non-zero element should be placed.
+
+STEP 1:
+
+Check whether the current element is non-zero.
+
+if (numbers[i] !== 0)
+
+STEP 2:
+
+Move that element to the zeropos index.
+
+numbers[zeropos] = numbers[i];
+
+STEP 3:
+
+Increase zeropos.
+
+zeropos++;
+
+STEP 4:
+
+After moving all non-zero elements,
+fill the remaining positions with zeros.
+
+WHY DOES THIS WORK?
+
+Non-zero elements are moved towards the beginning.
+
+Their original order is maintained.
+
+The remaining positions are filled with zeros.
+
+COMPLEXITY:
+Time: O(n)
+Space: O(1)
+
+DSA CONCEPT:
+WRITE POINTER / IN-PLACE MANIPULATION
+
+
+IMPORTANT CORRECTION:
+
+Earlier, the condition was:
+
+if (numbers[i] > 0)
+
+That works only when the array contains positive
+numbers and zeros.
+
+If negative numbers are also allowed, use:
+
+if (numbers[i] !== 0)
+
+This ensures negative numbers are also preserved.
+
+
+EXERCISE 3: SEPARATE EVEN AND ODD NUMBERS
+
+INPUT:
+[12, 7, 9, 4, 6, 3, 8, 5]
+
+EXPECTED OUTPUT:
+
+Even: [12, 4, 6, 8]
+Odd:  [7, 9, 3, 5]
+
+SOLUTION:
+
+const numbers = [12, 7, 9, 4, 6, 3, 8, 5];
+
+let even = [];
+let odd = [];
+
+for (let i = 0; i < numbers.length; i++) {
+
+    if (numbers[i] % 2 === 0) {
+
+        even.push(numbers[i]);
+
+    } else {
+
+        odd.push(numbers[i]);
+    }
+}
+
+console.log(even);
+console.log(odd);
+
+LOGIC EXPLANATION:
+
+The modulus operator (%) returns the remainder
+after division.
+
+EXAMPLES:
+
+12 % 2 = 0  -> EVEN
+7 % 2 = 1   -> ODD
+9 % 2 = 1   -> ODD
+4 % 2 = 0   -> EVEN
+
+CONDITION:
+
+number % 2 === 0
+Means the number is EVEN.
+
+number % 2 !== 0
+Means the number is ODD.
+
+WHY USE TWO ARRAYS?
+
+One array stores even numbers.
+
+Another array stores odd numbers.
+
+push() adds elements to the respective arrays.
+
+COMPLEXITY:
+Time: O(n)
+Space: O(n)
+
+IMPORTANT CORRECTION:
+
+Prefer:
+
+===
+
+Instead of:
+
+==
+
+WHY?
+
+=== checks both value and data type.
+
+DSA CONCEPT:
+ARRAY TRAVERSAL + CONDITIONAL PARTITIONING
+
+EXERCISE 4: ROTATE AN ARRAY TO THE RIGHT
+
+INPUT:
+[10, 20, 30, 40, 50]
+
+EXPECTED OUTPUT:
+[50, 10, 20, 30, 40]
+
+SOLUTION:
+
+const numbers = [10, 20, 30, 40, 50];
+
+const lastelm = numbers[numbers.length - 1];
+
+for (let i = numbers.length - 1; i > 0; i--) {
+
+    numbers[i] = numbers[i - 1];
+}
+
+numbers[0] = lastelm;
+
+console.log(numbers);
+
+LOGIC EXPLANATION:
+
+STEP 1:
+
+Save the last element.
+
+const lastelm = numbers[numbers.length - 1];
+
+Why?
+
+Because 50 needs to move to the first position.
+
+If we don't save it, its value will be overwritten.
+
+STEP 2:
+
+Start the loop from the last index.
+
+i = numbers.length - 1
+
+STEP 3:
+
+Move every element one position to the right.
+
+numbers[i] = numbers[i - 1];
+
+STEP 4:
+
+Continue moving backwards using i--.
+
+STEP 5:
+
+Place the saved last element at index 0.
+
+numbers[0] = lastelm;
+
+DRY RUN:
+
+Initial:
+[10, 20, 30, 40, 50]
+
+Save 50.
+
+Move 40:
+[10, 20, 30, 40, 40]
+
+Move 30:
+[10, 20, 30, 30, 40]
+
+Move 20:
+[10, 20, 20, 30, 40]
+
+Move 10:
+[10, 10, 20, 30, 40]
+
+Insert saved 50:
+[50, 10, 20, 30, 40]
+
+FINAL OUTPUT:
+[50, 10, 20, 30, 40]
+
+COMPLEXITY:
+Time: O(n)
+Space: O(1)
+
+IMPORTANT:
+When shifting elements towards the RIGHT,
+traverse backwards.
+
+WHY?
+
+Otherwise, you may overwrite elements
+before they have been moved.
+
+DSA CONCEPT:
+IN-PLACE ARRAY SHIFTING
+
+
+EXERCISE 5: MOVE NEGATIVE NUMBERS TO THE BEGINNING
+
+INPUT:
+[5, -2, 8, -7, 3, -1, 9, -4]
+
+EXPECTED OUTPUT:
+[-2, -7, -1, -4, 5, 8, 3, 9]
+
+SOLUTION:
+
+const numbers = [5, -2, 8, -7, 3, -1, 9, -4];
+
+let negative = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+
+    if (numbers[i] < 0) {
+
+        let currentneg = numbers[i];
+
+        for (let j = i; j > negative; j--) {
+
+            numbers[j] = numbers[j - 1];
+        }
+
+        numbers[negative] = currentneg;
+
+        negative++;
+    }
+}
+
+console.log(numbers);
+
+LOGIC EXPLANATION:
+
+We use two loops.
+
+OUTER LOOP:
+Finds negative numbers.
+
+INNER LOOP:
+Creates space at the beginning by shifting
+existing elements one position to the right.
+
+UNDERSTANDING THE VARIABLES:
+
+i = Checks every element.
+
+negative = Tracks the next available position
+           for a negative number.
+
+currentneg = Temporarily stores the negative
+             number before shifting elements.
+
+STEP-BY-STEP:
+
+1. Find a negative number.
+2. Store it in currentneg.
+3. Shift existing elements towards the right.
+4. Place the negative number at the negative index.
+5. Increase negative.
+6. Continue checking the array.
+
+WHY USE A TEMPORARY VARIABLE?
+
+Because shifting elements can overwrite the
+negative number we want to move.
+
+The temporary variable protects its value.
+
+WHAT IS STABLE PARTITIONING?
+
+Original negative numbers:
+[-2, -7, -1, -4]
+
+Final negative numbers:
+[-2, -7, -1, -4]
+
+Original positive numbers:
+[5, 8, 3, 9]
+
+Final positive numbers:
+[5, 8, 3, 9]
+
+Both groups maintain their original order.
+
+This is called STABLE PARTITIONING.
+
+COMPLEXITY:
+
+Time: O(n²) worst case.
+Space: O(1) auxiliary space.
+
+WHY O(n²)?
+
+The outer loop checks every element.
+
+The inner loop may shift multiple elements.
+
+In the worst case, the total number of shifts
+can grow proportionally to n squared.
+
+DSA CONCEPT:
+STABLE PARTITIONING + NESTED LOOPS
+
+IMPORTANT JAVASCRIPT CONCEPTS FROM DAY 7
+
+1. ARRAY LENGTH
+
+numbers.length
+
+Returns the total number of elements.
+
+2. LAST INDEX
+
+numbers.length - 1
+
+Remember:
+Array indexing starts from 0.
+
+3. PUSH()
+
+array.push(value)
+
+Adds an element at the end.
+
+4. MODULUS (%)
+
+number % 2
+
+Returns the remainder after division.
+
+5. TEMPORARY VARIABLE
+
+Used to preserve a value before overwriting it.
+
+6. INCREMENT (i++)
+
+Increases a variable by 1.
+
+7. DECREMENT (i--)
+
+Decreases a variable by 1.
+
+8. NESTED LOOPS
+
+A loop inside another loop.
+
+Outer loop:
+Controls the main iteration.
+
+Inner loop:
+Performs additional operations for each
+relevant outer-loop iteration.
+
+9. TWO POINTERS
+
+Two indexes move through an array,
+usually from opposite directions.
+
+10. WRITE POINTER
+
+Tracks where the next qualifying element
+should be placed.
+
+11. IN-PLACE MANIPULATION
+
+Modifies the original array without creating
+another array.
+
+12. STABLE PARTITIONING
+
+Separates elements into groups while
+maintaining their original relative order.
+
+
+TIME AND SPACE COMPLEXITY SUMMARY
+
+EXERCISE 1:
+Reverse using a new array:
+Time  = O(n)
+Space = O(n)
+
+Reverse using two pointers:
+Time  = O(n)
+Space = O(1)
+
+EXERCISE 2:
+Move zeros:
+Time  = O(n)
+Space = O(1)
+
+EXERCISE 3:
+Separate even and odd:
+Time  = O(n)
+Space = O(n)
+
+EXERCISE 4:
+Rotate right by one position:
+Time  = O(n)
+Space = O(1)
+
+EXERCISE 5:
+Move negatives to beginning:
+Time  = O(n²) worst case
+Space = O(1) auxiliary space
+
+
+DAY 7 – WHAT I LEARNED
+
+1. How to traverse an array forwards and backwards.
+
+2. How to exchange two values using a temporary variable.
+
+3. How to use two pointers.
+
+4. How to use a reader and writer pointer.
+
+5. How to manipulate an existing array without
+   creating another array.
+
+6. How to use nested loops to shift elements.
+
+7. Why traversal direction matters when shifting
+   array elements.
+
+8. How to maintain the original order of elements.
+
+9. How to identify time and space complexity.
+
+10. How to approach an unfamiliar problem by
+    breaking it into smaller logical steps.
+
+
+IMPORTANT LESSON
+
+Writing code that produces the correct output
+is only the first step.
+
+A good developer should also understand:
+
+- WHY the code works.
+- HOW each loop executes.
+- WHAT happens to every array element.
+- WHETHER any data gets overwritten.
+- HOW much time and memory the solution requires.
+
+*/
