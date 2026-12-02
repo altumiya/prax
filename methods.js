@@ -79,11 +79,59 @@ mynums.forEach((num)=>{
 })
 console.log(nums)
 
+// filter method
+// 1. BASIC STRUCTURE (SYNTAX)
+// const newArray = array.filter((item, index, array) => {
+//   return condition; // Must return true (keep item) or false (skip item)
+// });
+//
+// Shorthand (implicit return with arrow function):
+// const newArray = array.filter((item) => item > 10);
+
+const numbers = [5, 12, 8, 20, 3];
+
+// Keep only numbers greater than 10
+const bigNumbers = numbers.filter((num) => num > 10);
+console.log(bigNumbers); // [12, 20]
+console.log(numbers);    // [5, 12, 8, 20, 3] (Original array is NOT modified!)
+
+// 2. WHY USE `.filter()` INSTEAD OF `.forEach()`?
+// `.forEach()` always returns `undefined`. To filter with `.forEach()`, you are
+// forced to manually create an empty array outside and `.push()` into it.
+// `.filter()` handles array creation, condition checking, and returning in one clean step.
+
+const courses = [
+  { name: "JS", price: 999 },
+  { name: "Python", price: 1999 },
+  { name: "DSA", price: 2999 }
+];
+
+// ❌ CLUNKY WAY WITH `.forEach()` (Manual setup + mutation)
+const expensive1 = [];
+courses.forEach((course) => {
+  if (course.price > 1500) {
+    expensive1.push(course);
+  }
+});
+
+// ✅ CLEAN WAY WITH `.filter()` (Declarative, single expression, chainable)
+const expensive2 = courses.filter((course) => course.price > 1500);
+console.log(expensive2);
+// Output: [ { name: 'Python', price: 1999 }, { name: 'DSA', price: 2999 } ]
+
 const mynum = [1,2,3,4,5,6,7,8,9]
 const newnums = mynum.filter((num)=>{
     return num >4
 })
 console.log(newnums)
+// 3. KEY RULES OF `.filter()`
+// 1. ALWAYS RETURNS A NEW ARRAY: Even if 0 items match, it returns `[]` (never `undefined`).
+// 2. TRUTHY / FALSY RETURN: Whatever you return is converted to boolean (`true` = keep, `false` = drop).
+// 3. TRAP — FORGETTING `return` WITH `{}`:
+//    const wrong = numbers.filter((num) => { num > 10 }); // ❌ Returns [] because no `return`!
+//    const right = numbers.filter((num) => { return num > 10; }); // ✅ Works
+// 4. CHAINABLE: Since it returns an array, you can chain `.map()` or `.forEach()` right after it:
+//    courses.filter((c) => c.price > 1500).map((c) => c.name); // ['Python', 'DSA']
 
 const mynums1 = [1,2,3,4,5,6,7,8,9]
 const newnums1 = mynums1.map((nums)=>nums + 10 )
