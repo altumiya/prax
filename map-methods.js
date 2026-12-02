@@ -179,6 +179,56 @@ for (const [num, count] of freq) {
 console.log(`Most frequent: ${maxNum} (${maxCount} times)`);
 // Output: Most frequent: 20 (5 times)
 
+// MAP vs OBJECT: ITERATION & `NaN` AS A KEY
+
+// A. WHY `for...in` DOES NOT ITERATE A `Map` (AND HOW TO ITERATE IT PROPERLY)
+// - Plain Objects `{}` are NOT directly iterable with `for...of` (you need `Object.entries()`).
+// - `Map` IS directly iterable (`Symbol.iterator`), preserving exact insertion order!
+// - `for...in` fails silently on a `Map` because `for...in` only reads enumerable object
+//   properties, whereas `Map` stores entries in an internal slot (`[[MapData]]`).
+
+const myMap = new Map([
+  ["name", "Altaf"],
+  [10, "ten"],
+  [true, "boolKey"]
+]);
+
+// ❌ TRAP: `for...in` does nothing on a Map!
+for (const key in myMap) {
+  console.log(key); // Never runs
+}
+
+// ✅ WAY 1: Direct `for...of` (defaults to `.entries()`, preserves insertion order)
+for (const [key, value] of myMap) {
+  console.log(key, value); // "name" "Altaf", then 10 "ten", then true "boolKey"
+}
+
+// ✅ WAY 2: `.keys()`, `.values()`, `.entries()`
+for (const key of myMap.keys()) console.log(key);
+for (const val of myMap.values()) console.log(val);
+
+// ✅ WAY 3: `.forEach((value, key) => ...)` -> NOTE: `value` is 1st arg, `key` is 2nd!
+myMap.forEach((value, key) => {
+  console.log(`${key} => ${value}`);
+});
+
+// B. `NaN` AS A `Map` KEY (WHY IT WORKS DESPITE `NaN !== NaN`)
+// - In regular JS (`===`), `NaN === NaN` is `false`.
+// - `Map` uses the `SameValueZero` algorithm for key equality: identical to `===`,
+//   EXCEPT `NaN` is treated as equal to `NaN` (and `-0` equals `+0`).
+// - Unlike plain Objects (`obj[NaN]` converts key to string `"NaN"`), `Map` keeps
+//   `NaN` as an actual number key without creating duplicates.
+
+console.log(NaN === NaN); // false (standard JS trap)
+
+const nanMap = new Map();
+nanMap.set(NaN, "First value");
+nanMap.set(NaN, "Updated value"); // Overwrites the same slot instead of adding a 2nd key!
+
+console.log(nanMap.size);     // 1
+console.log(nanMap.get(NaN)); // "Updated value"
+console.log(nanMap.has(NaN)); // true
+
 // QUICK SUMMARY CHEAT SHEET
 /*
 1. `for (const [k, v] of map)`  -> Unpacks each `[key, value]` pair automatically.
