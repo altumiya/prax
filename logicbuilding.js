@@ -4429,3 +4429,365 @@ A good developer should also understand:
 - HOW much time and memory the solution requires.
 
 */
+// 
+/*
+       JAVASCRIPT LOGIC BUILDING - DAY 8
+
+PROBLEM 1: FIND DUPLICATE ELEMENTS
+*/
+const numbers1 = [10, 20, 30, 10, 40, 20, 50, 30];
+
+let doublenum = [];
+let doubleindex = 0;
+
+// OUTER LOOP: Selects one element at a time.
+for (let i = 0; i < numbers1.length; i++) {
+
+    let duplicate = false;
+
+    // INNER LOOP: Checks whether the current number
+    // has appeared anywhere before its current position.
+
+    for (let j = 0; j < i; j++) {
+
+        if (numbers1[i] === numbers1[j]) {
+            duplicate = true;
+            break;
+        }
+    }
+
+    // If the number is a duplicate, check whether
+    // we have already stored that duplicate.
+
+    if (duplicate) {
+
+        let alreadyadded = false;
+
+        for (let k = 0; k < doubleindex; k++) {
+
+            if (doublenum[k] === numbers1[i]) {
+                alreadyadded = true;
+                break;
+            }
+        }
+
+        // Store the duplicate only once.
+
+        if (!alreadyadded) {
+            doublenum[doubleindex] = numbers1[i];
+            doubleindex++;
+        }
+    }
+}
+
+console.log(doublenum);
+
+// OUTPUT: [10, 20, 30]
+
+
+/*
+SIMPLE EXPLANATION:
+
+i = Selects the current number.
+j = Checks previous numbers.
+k = Checks whether the duplicate is already stored.
+
+duplicate = Remembers whether a number appeared before.
+alreadyadded = Prevents storing the same duplicate twice.
+
+break = Stops the current loop when a match is found.
+
+PROBLEM 2: REMOVE DUPLICATES WITHOUT FILTER()
+*/
+
+const numbers2 = [10, 20, 30, 10, 40, 20, 50, 30];
+
+let seen = {};
+let unique = [];
+let index = 0;
+
+for (let i = 0; i < numbers2.length; i++) {
+
+    let nums = numbers2[i];
+
+    // Check whether the number has already been seen.
+
+    if (!seen[nums]) {
+
+        // If it is new, store it in the unique array.
+        unique[index++] = nums;
+
+        // Remember that we have seen this number.
+        seen[nums] = true;
+    }
+}
+
+console.log(unique);
+
+// OUTPUT: [10, 20, 30, 40, 50]
+
+
+/*
+SIMPLE EXPLANATION:
+
+seen = {} is an empty object.
+
+Think of it as a register that remembers numbers.
+
+seen[10] = true means 10 has already appeared.
+
+!seen[nums] means the number has not been recorded yet.
+
+index++ inserts the number and then increases the index.
+
+IMPORTANT:
+
+Object lookup helps avoid checking every previous
+element using another loop.
+
+PROBLEM 3: FIND THE SECOND-LARGEST NUMBER
+*/
+
+const numbers3 = [100, 25, 100, 75, 90, 75, 60];
+
+let largest = -Infinity;
+let secondlargest = -Infinity;
+
+for (let i = 0; i < numbers3.length; i++) {
+
+    const current = numbers3[i];
+
+    // CONDITION 1:
+    // If current number is greater than largest,
+    // previous largest becomes second largest.
+
+    if (current > largest) {
+
+        secondlargest = largest;
+        largest = current;
+
+    }
+
+    // CONDITION 2:
+    // Current number must be smaller than largest
+    // but greater than secondlargest.
+
+    else if (current < largest && current > secondlargest) {
+
+        secondlargest = current;
+    }
+}
+
+console.log("Largest:", largest);
+console.log("Second Largest:", secondlargest);
+
+// OUTPUT:
+// Largest: 100
+// Second Largest: 90
+
+
+/*
+SIMPLE EXPLANATION:
+
+largest = Stores the biggest number found so far.
+
+secondlargest = Stores the second-biggest DISTINCT number.
+
+Why -Infinity?
+
+Because every normal number is greater than -Infinity.
+
+Example:
+
+largest = 100
+secondlargest = 90
+
+New number = 120
+
+Now:
+secondlargest = 100
+largest = 120
+
+IMPORTANT:
+
+Use current < largest to prevent duplicate largest
+numbers from becoming the second largest.
+
+If no second distinct number exists, the result
+remains -Infinity. You can handle this separately.
+
+PROBLEM 4: FIND MISSING NUMBERS
+*/
+
+const numbers4 = [1, 2, 4, 6, 7, 10];
+
+const missing = [];
+let missingindex = 0;
+
+// OUTER LOOP:
+// Selects two neighbouring elements.
+
+for (let i = 0; i < numbers4.length - 1; i++) {
+
+    const current = numbers4[i];
+    const next = numbers4[i + 1];
+
+    // INNER LOOP:
+    // Checks numbers between current and next.
+
+    for (let num = current + 1; num < next; num++) {
+
+        missing[missingindex++] = num;
+    }
+}
+
+console.log(missing);
+
+// OUTPUT: [3, 5, 8, 9]
+
+
+/*
+SIMPLE EXPLANATION:
+
+current = Current array element.
+next = Next array element.
+
+Example:
+
+current = 4
+next = 6
+
+Start num = 4 + 1 = 5
+
+Check:
+5 < 6 = TRUE
+
+Therefore, 5 is missing.
+
+Next:
+6 < 6 = FALSE
+
+Loop stops.
+
+IMPORTANT:
+
+This approach assumes the array is sorted
+and contains distinct numbers.
+
+We only find missing numbers between the
+first and last elements.
+
+PROBLEM 5: FREQUENCY COUNTER
+*/
+
+const numbers5 = [10, 20, 10, 30, 20, 10, 40, 30, 30];
+
+let visited = [];
+
+// OUTER LOOP:
+// Selects each number one by one.
+
+for (let i = 0; i < numbers5.length; i++) {
+
+    // If this position was already counted,
+    // skip it and move to the next position.
+
+    if (visited[i] === true) {
+        continue;
+    }
+
+    // Current number is counted once.
+    let count = 1;
+
+    // INNER LOOP:
+    // Searches for the same number in the remaining array.
+
+    for (let j = i + 1; j < numbers5.length; j++) {
+
+        if (numbers5[i] === numbers5[j]) {
+
+            count++;
+
+            // Remember that this position was counted.
+            visited[j] = true;
+        }
+    }
+
+    // Singular/plural handling.
+    const label = count === 1 ? "time" : "times";
+
+    console.log(`${numbers5[i]} appears ${count} ${label}`);
+}
+
+/*
+OUTPUT:
+
+10 appears 3 times
+20 appears 2 times
+30 appears 3 times
+40 appears 1 time
+
+
+SIMPLE EXPLANATION:
+
+visited = Remembers which array positions
+have already been counted.
+
+count = Counts how many times a number appears.
+
+j = Starts at i + 1 because the current number
+has already been counted once.
+
+continue = Skips an already-counted position.
+
+break = Completely exits the current loop.
+
+
+IMPORTANT CONCEPTS LEARNED IN DAY 8
+
+1. OUTER LOOP:
+   Selects the current element.
+
+2. INNER LOOP:
+   Compares the current element with other elements.
+
+3. BOOLEAN FLAG:
+   Stores true or false to remember a condition.
+
+4. BREAK:
+   Stops the current loop immediately.
+
+5. CONTINUE:
+   Skips the current iteration and moves forward.
+
+6. OBJECT LOOKUP:
+   Remembers previously encountered values.
+
+7. INDEX++:
+   Inserts an element and increases the index.
+
+8. VARIABLE REASSIGNMENT:
+   Updates largest and second-largest values.
+
+9. VISITED ARRAY:
+   Prevents processing the same position repeatedly.
+
+10. ADJACENT COMPARISON:
+    Compares neighbouring elements to find gaps.
+
+
+MAIN LESSON:
+
+A loop selects an element.
+A condition makes a decision.
+A variable remembers information.
+An inner loop performs comparisons.
+An array stores the results.
+
+Don't memorise the code.
+Understand what each variable is remembering
+and why each loop is running.
+
+====================================================
+*/
+// 
