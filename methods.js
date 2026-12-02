@@ -94,6 +94,24 @@ for (const [num, count] of counts) {
 // 10 -> 3
 // 20 -> 2
 
+// OBJECTS / ARRAYS AS KEYS (Reference Equality Trap)
+// Plain objects `{}` convert keys to "[object Object]", but `Map` tracks actual memory references.
+const map = new Map();
+const userA = { id: 1 };
+map.set(userA, "Admin");
+console.log(map.get(userA));      // "Admin" (same object reference)
+console.log(map.get({ id: 1 }));  // undefined (different object in memory!)
+
+// CONVERTING MAP BACK TO AN ARRAY (Spread Operator `[...]`)
+// Useful when an interview problem asks you to return an array of keys, values, or pairs.
+const freq = new Map([
+  [10, 3],
+  [20, 2]
+]);
+console.log([...freq]);          // [ [10, 3], [20, 2] ] (2D array of pairs)
+console.log([...freq.keys()]);   // [ 10, 20 ]           (Quick way to get unique elements!)
+console.log([...freq.values()]); // [ 3, 2 ]
+
 // MAP vs PLAIN OBJECT `{}` — WHEN TO USE WHICH IN DSA?
 /*
 1. KEY TYPES:
