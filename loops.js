@@ -1,6 +1,50 @@
-// =========================================================================
-// LOOPS AND CONTROL FLOW — PRACTICE
-// =========================================================================
+// BASIC STRUCTURE OF A FOR LOOP IN JAVASCRIPT
+
+// SYNTAX:
+// for (initialization; condition; update) {
+//   // Code block to repeat while condition is true
+// }
+
+// 1. SIMPLE COUNTING EXAMPLE (1 to 5)
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+// Output: 1, 2, 3, 4, 5
+
+// 2. HOW EACH PART WORKS STEP-BY-STEP (EXECUTION ORDER)
+// Step 1 -> INITIALIZATION (`let i = 1`):
+//           Runs ONLY ONCE at the very start to create the counter variable.
+//
+// Step 2 -> CONDITION (`i <= 5`):
+//           Checked BEFORE every single iteration.
+//           - If TRUE  -> runs the code inside { }.
+//           - If FALSE -> stops and exits the loop immediately.
+//
+// Step 3 -> LOOP BODY (`console.log(i)`):
+//           The actual task that executes on each pass.
+//
+// Step 4 -> UPDATE (`i++`):
+//           Runs AFTER the loop body finishes, then jumps back to Step 2 (Condition).
+
+
+// 3. LOOPING THROUGH AN ARRAY (MOST COMMON DSA USE CASE)
+const fruits = ["Apple", "Banana", "Mango"];
+
+// Forward Traversal (0 to length - 1)
+for (let i = 0; i < fruits.length; i++) {
+  console.log(`Index ${i}: ${fruits[i]}`);
+}
+
+// Backward Traversal (length - 1 down to 0)
+for (let i = fruits.length - 1; i >= 0; i--) {
+  console.log(`Reverse Index ${i}: ${fruits[i]}`);
+}
+
+
+// 4. COMMON TRAPS TO AVOID
+// - Always use `let` (not `const`, because `i` must change on every update).
+// - Use `i < arr.length` (not `<=`), because the last valid index is `length - 1`.
+// - Never write a condition that stays true forever (e.g., `i >= 0` with `i++`) -> Infinite Loop!
 
 // Nested loops: the inner loop completes for each outer-loop iteration.
 for (let outer = 1; outer <= 10; outer++) {
