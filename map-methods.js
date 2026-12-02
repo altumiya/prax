@@ -97,6 +97,95 @@ console.log([...freq]);          // [ [10, 3], [20, 2] ] (2D array of pairs)
 console.log([...freq.keys()]);   // [ 10, 20 ]           (Quick way to get unique elements!)
 console.log([...freq.values()]); // [ 3, 2 ]
 
+// ARRAY DESTRUCTURING IN MAPS — HOW & WHY IT WORKS
+
+// CORE RULE:
+// Every single entry inside a JavaScript `Map` is stored as a 2-element array:
+// `[key, value]`
+//
+// Because each item is a small array `[key, value]`, Array Destructuring lets
+// you unpack both values directly instead of writing `entry[0]` and `entry[1]`.
+
+
+const userMap = new Map([
+  ["Aarav", 95],
+  ["Riya", 88],
+  ["Kabir", 91]
+]);
+
+// 1. INSIDE A `for...of` LOOP (MOST COMMON IN DSA)
+
+// ❌ WITHOUT Destructuring (messy index access):
+for (const entry of userMap) {
+  console.log(entry[0], entry[1]);
+}
+
+// ✅ WITH Array Destructuring (clean & readable):
+for (const [student, score] of userMap) {
+  console.log(`${student} scored ${score}`);
+}
+// Output:
+// Aarav scored 95
+// Riya scored 88
+// Kabir scored 91
+
+// 2. SKIPPING KEY OR VALUE USING COMMA ( , )
+// Need ONLY the values without calling `.values()`? Leave the first slot blank!
+for (const [, score] of userMap) {
+  console.log("Score only:", score);
+}
+// Output: 95, 88, 91
+
+// 3. DESTRUCTURING SPECIFIC ENTRIES FROM `[...map]`
+// Converting a Map with `[...userMap]` creates a 2D array:
+// [ ["Aarav", 95], ["Riya", 88], ["Kabir", 91] ]
+
+// Grab the 1st entry's key & value directly (nested array destructuring):
+const [[firstName, firstScore], [secondName]] = [...userMap];
+
+console.log(firstName, firstScore); // Output: Aarav 95
+console.log(secondName);            // Output: Riya
+
+// 4. DESTRUCTURING WHILE INITIALIZING A MAP (FROM OBJECTS)
+// `Object.entries(obj)` returns `[key, value]` arrays — ready for `new Map()`!
+const prices = { apple: 50, mango: 80 };
+const priceMap = new Map(Object.entries(prices));
+
+for (const [fruit, cost] of priceMap) {
+  console.log(`${fruit}: ₹${cost}`);
+}
+// Output:
+// apple: ₹50
+// mango: ₹80
+
+// 5. PRACTICAL DSA PATTERN: FIND MAX FREQUENCY ELEMENT IN A MAP
+const freq = new Map([
+  [10, 2],
+  [20, 5],
+  [30, 1]
+]);
+
+let maxNum = null;
+let maxCount = 0;
+
+// Destructure `[num, count]` on every iteration to compare cleanly
+for (const [num, count] of freq) {
+  if (count > maxCount) {
+    maxCount = count;
+    maxNum = num;
+  }
+}
+
+console.log(`Most frequent: ${maxNum} (${maxCount} times)`);
+// Output: Most frequent: 20 (5 times)
+
+// QUICK SUMMARY CHEAT SHEET
+/*
+1. `for (const [k, v] of map)`  -> Unpacks each `[key, value]` pair automatically.
+2. `for (const [, v] of map)`   -> Skips `key`, grabs only `value`.
+3. `const [[k1, v1]] = [...map]` -> Unpacks the 1st entry directly from the Map.
+4. Notice the brackets: Always `[ ]` (square brackets), NEVER `{ }`, because Map entries are positional arrays `[key, value]`, not objects!
+*/
 // MAP vs PLAIN OBJECT `{}` — WHEN TO USE WHICH IN DSA?
 /*
 1. KEY TYPES:
