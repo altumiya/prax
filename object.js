@@ -1,353 +1,276 @@
-//1. Object Literal
+// WHAT IS AN OBJECT?
+// An unordered collection of `key: value` pairs (properties).
+// - Keys are ALWAYS converted to Strings (or Symbols).
+// - Average O(1) lookup, insertion, and deletion — making `{}` the fastest
+//   built-in hash table / frequency register in JavaScript DSA!
 
-//An object literal is created using curly braces {}.
-
-const user1 = {
+// 1. CREATING AN OBJECT (OBJECT LITERAL vs SINGLETON / CONSTRUCTOR)
+// A. Object Literal `{}` — Preferred, cleanest, and most common way
+const user = {
   name: "Altaf",
   age: 30,
-  city: "Mumbai"
+  city: "Mumbai",
+  isStudent: true,
+  "full name": "Altaf Hussain" // Keys with spaces/hyphens MUST be in quotes
 };
 
-console.log(user1);
+// B. Singleton / Constructor Object (`new Object()`)
+const singletonUser = new Object();
+singletonUser.name = "Altaf";
+singletonUser.age = 30;
+singletonUser.city = "Mumbai";
+console.log(singletonUser); // { name: 'Altaf', age: 30, city: 'Mumbai' }
 
-//Output:
+// 2. READING PROPERTIES (DOT vs BRACKET NOTATION vs SYMBOLS)
+// A. Dot Notation (`.`) -> Use when you know the EXACT static key name
+console.log(user.name);           // "Altaf" (automatically treats `name` as string)
 
-//{
-//  name: "Altaf",
-//  age: 30,
- // city: "Mumbai"
-//}
+// B. Bracket Notation (`[]`) -> REQUIRED when:
+//    1. Key is stored inside a variable (MOST COMMON IN DSA LOOPS!)
+//    2. Key has spaces, hyphens, or starts with a number
+const keyVar = "age";
+console.log(user[keyVar]);        // 30 (evaluates variable `keyVar` -> user["age"])
+console.log(user.keyVar);         // undefined (looks for literal key "keyVar"!)
+console.log(user["age"]);         // 30 (string key inside quotes)
+console.log(user["full name"]);   // "Altaf Hussain" (dot notation throws SyntaxError)
 
-//This is the preferred and most common way to create objects.
-
-//2. Singleton Object
-
-//A singleton object is created using the Object constructor.
-
-const user2 = new Object();
-
-user2.name = "Altaf";
-user2.age = 30;
-user2.city = "Mumbai";
-
-console.log(user2);
-
-//Output:
-
-//{
-//  name: "Altaf",
-//  age: 30,
-//  city: "Mumbai"
-//}
-
-const mysym = Symbol("key12")
-const jsuser = {
-    name: "altaf",
-    "full name": "altaf hussain",
-    [mysym] : "key1",
-    age: 31,
-    location: "mumbai",
-    isloggedin: false,
-    days: ["monday", "tues", "weds"]
+// C. Symbol Properties -> Use `[]` WITHOUT quotes (quotes look for a string key)
+const mySym = Symbol("key12");
+const jsUser = {
+  name: "altaf",
+  [mySym]: "key1"
 };
+console.log(jsUser[mySym]);        // "key1"
+console.log(jsUser["mySym"]);      // undefined
+console.log(typeof mySym);         // "symbol"
+console.log(typeof jsUser[mySym]); // "string"
 
-console.log(jsuser.age); // 31 — dot notation automatically treats `age` as a string key
+// 3. ADDING, UPDATING & DELETING PROPERTIES (CRUD)
+const stats = { wins: 5 };
 
-// 31 — when using [], the key must be a string ("") or (''); without quotes, JS treats it as a variable
-console.log(jsuser["age"]); 
+stats.losses = 2;       // ADD new property
+stats.wins = 6;         // UPDATE existing property
+delete stats.losses;    // DELETE property completely
 
-// "altaf hussain" — [] is the only way to access keys with spaces; dot notation (jsuser."full name") throws a SyntaxError
-console.log(jsuser["full name"]);
-// Use [] WITHOUT quotes to access a Symbol property (quotes like jsuser["mysym"] look for a string key and return undefined)
-console.log(jsuser[mysym]) // key1
-console.log(typeof mysym) // symbol
-console.log(typeof jsuser[mysym]) //string
-console.log(Object.entries(jsuser))//[
-//   [ 'name', 'altaf' ],
-//   [ 'full name', 'altaf hussain' ],
-//   [ 'age', 31 ],
-//   [ 'location', 'mumbai' ],
-//   [ 'isloggedin', false ],
-//   [ 'days', [ 'monday', 'tues', 'weds' ] ],
-//   [ 'greeting', [Function (anonymous)] ],
-//   [ 'greeting2', [Function (anonymous)] ]
-// ]
-console.log(jsuser.hasOwnProperty("isloggedin")); // true hasOwnProperty() checks whether the key exists, regardless of its value.
-// Object.hasOwn(obj, "key") is preferred over obj.hasOwnProperty("key") because it works even on objects created with Object.create(null)
-console.log(Object.hasOwn(jsuser, "age")); // true
-// If you store a key name in a variable, omit the quotes inside []:
-const key = "location";
-console.log(jsuser[key]); // "mumbai" (evaluates the variable `key`)
+console.log(stats);     // { wins: 6 }
 
-// function example 
-jsuser.greeting = function(){
-   console.log("hello altumiya")
+// 4. CHECKING IF A KEY EXISTS (DSA SAFE PATTERNS)
+const scores = { altaf: 0, riya: 85, isLoggedIn: false };
+
+// ❌ TRAP: `if (scores.altaf)` fails when the value is `0`, `false`, or `""`!
+// ✅ SAFE WAY 1: Check against `undefined`
+if (scores["altaf"] !== undefined) {
+  console.log("Altaf exists!");
 }
-console.log(jsuser.greeting()) // hello altumiya with undefined(because no return) without () it will return reference of that function
-// jsuser.greeting = function() {
-//     return "hello altumiya";
-// };
-// console.log(jsuser.greeting()); // Output: hello altumiya
-jsuser.greeting2 = function(){
-   return `hello ${this.name}`
+
+// ✅ SAFE WAY 2: `Object.hasOwn(obj, key)` (Modern ES2022+ — preferred over `.hasOwnProperty()`)
+// Checks if the key exists regardless of value, ignores prototype keys,
+// and works even on null-prototype objects (`Object.create(null)`).
+console.log(Object.hasOwn(scores, "altaf"));      // true
+console.log(Object.hasOwn(scores, "isLoggedIn")); // true
+console.log(Object.hasOwn(scores, "toString"));   // false (safe from prototype!)
+
+// Legacy way (avoid if object might lack Object.prototype):
+console.log(scores.hasOwnProperty("altaf"));      // true
+
+// 5. LOOPING THROUGH AN OBJECT (4 WAYS)
+const freq = { 10: 3, 20: 2, 40: 1 };
+
+// Method 1: `for...in` (Classic loop — zero extra arrays created, O(1) space)
+for (const key in freq) {
+  console.log(`${key} -> ${freq[key]}`);
 }
-console.log(jsuser.greeting2()) //hello altaf
 
-//Example of Object.freeze()
-const frozenUser = {
-  name: "Altaf",
-  age: 30
+// Method 2: `Object.keys(obj)` -> Returns array of all keys: ["10", "20", "40"]
+Object.keys(freq).forEach((key) => {
+  console.log("Key:", key);
+});
+
+// Method 3: `Object.values(obj)` -> Returns array of all values: [3, 2, 1]
+for (const count of Object.values(freq)) {
+  console.log("Count:", count);
+}
+
+// Method 4: `Object.entries(obj)` -> Returns `[key, value]` pairs (note: skips Symbol keys!)
+for (const [key, count] of Object.entries(freq)) {
+  console.log(`${key} appears ${count} times`);
+}
+
+// 6. OBJECT DESTRUCTURING (UNPACKING, RENAMING & DEFAULTS)
+const userDetails = {
+  firstName: "John",
+  userAge: 32,
+  location: "Mumbai"
 };
 
-Object.freeze(frozenUser);
+// Basic unpacking
+const { firstName, userAge, location } = userDetails;
+console.log(firstName, userAge, location); // "John" 32 "Mumbai"
 
-frozenUser.name = "Ahmed"; // Ignored
-frozenUser.city = "Mumbai"; // Ignored
-delete frozenUser.age; // Ignored
+// Renaming (`oldKey: newVar`) & Default Values (`key = defaultVal`)
+const laptop = { brand: "Dell", model: "XPS 15" };
+const { brand: manufacturer, model, ram = "16GB" } = laptop;
+console.log(manufacturer); // "Dell"
+console.log(model);        // "XPS 15"
+console.log(ram);          // "16GB" (falls back because `ram` doesn't exist)
 
-console.log(frozenUser);
+// 7. MERGING, COMPUTED KEYS & SHALLOW vs DEEP COPY
+// A. Computed Property Names (`[variable]`) -> Create dynamic keys on the fly
+const dynamicKey = "score";
+const player = { [dynamicKey]: 100 }; // { score: 100 }
 
-//Output:
+// B. Merging Objects (Spread `{...}` vs `Object.assign()`)
+// Later keys overwrite earlier ones when keys collide.
+const obj1 = { 1: "a", 2: "b" };
+const obj2 = { 3: "c", 4: "d" };
 
-//{
- // name: "Altaf",
- // age: 30
-//}
-//Without Object.freeze()
-const user5 = {
-  name: "Altaf"
-};
+// Always pass `{}` as target in Object.assign so `obj1` isn't mutated in-place
+const assignedMerge = Object.assign({}, obj1, obj2);
+const spreadMerge = { ...obj1, ...obj2 };
+console.log(spreadMerge); // { '1': 'a', '2': 'b', '3': 'c', '4': 'd' }
 
-user5.name = "Ahmed";
-user5.city = "Mumbai";
-
-console.log(user5);
-
-//Output:
-
-//{
-//  name: "Ahmed",
-//  city: "Mumbai"
-//}
-//Check if an object is frozen
-const user6 = {
-  name: "Altaf"
-};
-
-Object.freeze(user6);
-
-console.log(Object.isFrozen(user6));
-
-//Output:
-
-//true
-
-// shallowcopy example
+// C. Shallow Copy Trap (`{ ...obj }` or `Object.assign`)
+// Copies top-level primitives, but nested objects/arrays still share memory references!
 const original = {
   name: "Altaf",
-  details: {
-    city: "Mumbai",
-    skills: ["JS", "TS"]
-  }
+  details: { city: "Mumbai", skills: ["JS", "TS"] }
 };
 
-
 const shallowCopy = { ...original };
-
-shallowCopy.name = "Ahmed";                // Mutates only the shallow copy
-shallowCopy.details.city = "Delhi";       // ❌ Mutates BOTH (nested reference is shared)
-
-console.log("Original after shallow change:", original.details.city); // "Delhi"
-console.log("Shallow copy city:", shallowCopy.details.city);          // "Delhi"
+shallowCopy.name = "Ahmed";          // Mutates ONLY shallowCopy
+shallowCopy.details.city = "Delhi";  // ❌ Mutates BOTH original & shallowCopy!
+console.log(original.details.city);  // "Delhi"
 
 // Reset
 original.details.city = "Mumbai";
 
-
-//  DEEP COPY example
-
-// Note: JSON.parse(JSON.stringify(obj)) also works, but drops Dates, Functions, and undefined.
-const deepCopy = structuredClone(original); // Creates a native deep copy, duplicating all nested objects and complex types independently without sharing memory references.
-
+// D. True Deep Copy (`structuredClone(obj)`)
+// Duplicates all nested objects/arrays independently without sharing references.
+// Why `structuredClone()` beats `JSON.parse(JSON.stringify(obj))`:
+// - Preserves `Date`, `Map`, `Set`, `RegExp`, `ArrayBuffer`, `Blob`
+// - Handles circular references without crashing
+// - Note: Neither clones functions (throws DataCloneError in structuredClone)
+const deepCopy = structuredClone(original);
 deepCopy.name = "Zaid";
-deepCopy.details.city = "Pune";           // ✅ Mutates ONLY deepCopy
+deepCopy.details.city = "Pune";          // ✅ Mutates ONLY deepCopy
 deepCopy.details.skills.push("Python");
 
-console.log("Original details:", original.details);
-// { city: 'Mumbai', skills: [ 'JS', 'TS' ] }
+console.log(original.details); // { city: 'Mumbai', skills: [ 'JS', 'TS' ] }
+console.log(deepCopy.details); // { city: 'Pune', skills: [ 'JS', 'TS', 'Python' ] }
 
-console.log("Deep copy details:", deepCopy.details);
-// { city: 'Pune', skills: [ 'JS', 'TS', 'Python' ] }
+// 8. OPTIONAL CHAINING (`?.`) — PREVENT "Cannot read properties of undefined"
+// Safely accesses deeply nested properties; returns `undefined` instead of crashing.
+const profile = { name: "Altaf" }; // `address` does not exist!
 
-/*
-Before structuredClone(), developers relied on two imperfect approaches for deep copying:
-1. Spread Operator ({ ...obj }) / Object.assign(): Only creates a shallow copy. Nested objects and arrays still point to the same references in memory.
-2. JSON.parse(JSON.stringify(obj)): A hacky deep copy that has major limitations:
-  - Turns Date instances into plain ISO strings.
-  - Completely deletes undefined, Symbol, and Infinity/NaN (which turn into null).
-  - Silently drops Map, Set, RegExp, ArrayBuffer, and Blob.
-  - Crashes with a fatal error if the object contains circular references (TypeError: Converting circular structure to JSON).
-structuredClone() eliminates all of those issues natively.
-*/
+// console.log(profile.address.city); // ❌ TypeError: Cannot read properties of undefined
+console.log(profile.address?.city);   // ✅ undefined (No crash!)
 
-const obj1 = {1: "a", 2:"b"}
-const obj2 = {3: "c", 4:"d"}
-//const obj3 = {obj1, obj2}
-var obj3 = Object.assign({},obj1,obj2) // {} is assigned as target else when not given the other object is just concating to obj1 or treated as target
-var obj3 = { ...obj1, ...obj2 };
-console.log(obj3) //{ '1': 'a', '2': 'b', '3': 'c', '4': 'd' }
+const lookupKey = "city";
+console.log(profile.address?.[lookupKey]); // ✅ undefined (works with dynamic keys)
 
-console.log(obj3); //{ '1': 'a', '2': 'b', '3': 'c', '4': 'd' }
-
-
-//In JavaScript, the standard way to retrieve and log the keys of an object is by using the Object.keys() method. This method returns an array containing all the property names (keys) of the object.
-
-// 1. Create an object
-const userProfile = {
-  name: "Alice",
-  age: 28,
-  role: "Software Developer",
-  isActive: true
-};
-
-// 2. Get the keys using Object.keys()
-const keysArray = Object.keys(userProfile);
-
-// 3. Console log the array of keys
-console.log(keysArray);
-//Console Output:
-
-//[ 'name', 'age', 'role', 'isActive' ]
-//Logging Keys One by One
-//If your goal is to log each key individually rather than as a single array, you can combine Object.keys() with a forEach loop:
-
-const userProfile1 = {
-  name: "Alice",
-  age: 28,
-  role: "Software Developer"
-};
-
-Object.keys(userProfile1).forEach(key => {
-  console.log("Key:", key);
-});
-//Console Output:
-
-//Key: name
-//Key: age
-//Key: role
-
-// Object Destructuring .{} is also used in prorps to destr
-//Instead of accessing properties one by one (e.g., user.name, user.age), you can unpack them directly.
-
-const userDetails = {
-  name: "John",
-  age: 32,
-  city: "Mumbai"
-};
-
-// Destructuring the object
-const { name, age, city } = userDetails;
-
-console.log(name); // Output: "John"
-console.log(age);  // Output: 32
-console.log(city); // Output: "Mumbai"
-//Advanced Object Destructuring
-//You can also assign default values or rename the variables while destructuring:
-
-const laptop = {
-  brand: "Dell",
-  model: "XPS 15"
-};
-
-// 'brand' is renamed to 'manufacturer'
-// 'ram' doesn't exist, so it falls back to the default value of "16GB"
-const { brand: manufacturer, model, ram = "16GB" } = laptop;
-
-console.log(manufacturer); // Output: "Dell"
-console.log(ram);          // Output: "16GB"
-console.log(model)         // XPS 15
-
-let obj11 = {
-    name:"altaf",
-    age:32,
-    isNaN: false
-
-}
-let obj21 = {
-    comp: "ibm",
-    exp:"3 years"
-}
-let obj3 = {...obj11, ...obj21};
-
-console.log(obj3);
-//When you combine objects using {...obj1, ...obj2}, the last object's value wins if both objects have the same key.
-
-let developers_array = [
-  {
-    first: "John",
-    last: "Doe",
-    dept: "FE",
-    commits: 10
+// 9. OBJECT METHODS & `this` KEYWORD
+const counter = {
+  name: "Altaf",
+  count: 0,
+  // Shorthand method syntax
+  increment() {
+    this.count++;
   },
-  {
-    first: "Jane",
-    last: "Doe",
-    dept: "BE",
-    commits: 15
+  // Function without `return` outputs its log, then evaluates to `undefined`
+  greetVoid() {
+    console.log("hello altumiya");
   },
-  {
-    first: "James",
-    last: "bond",
-    dept: "BE",
-    commits: 8
+  // Using `this` to access sibling properties
+  greetReturn() {
+    return `hello ${this.name}`;
   }
-]; 
+};
 
+counter.increment();
+console.log(counter.count);         // 1
+console.log(counter.greetVoid);     // [Function: greetVoid] (without `()` returns reference)
+console.log(counter.greetVoid());   // Logs "hello altumiya", then logs `undefined`
+console.log(counter.greetReturn()); // "hello Altaf"
 
-// {
-//   BE: ["Jane", "James"]
-//   FE: ["John"]
-// }
+// 10. LOCKING OBJECTS (`Object.freeze` vs `Object.seal`)
+// A. Object.freeze(obj) -> STRICT LOCK: Cannot add, delete, or modify ANY property.
+const frozenUser = { name: "Altaf", age: 30 };
+Object.freeze(frozenUser);
 
-let result = developers_array.reduce((prev, curr)=>{
-  if(curr.dept == "BE"){
-    prev[curr.dept].push(curr.first)
-  }else{
-    // prev.push(curr.first)
-    prev[curr.dept].push(curr.first)
-  
-  }
-  
-  
-  return prev
-}, {BE:[], FE:[]})
+frozenUser.name = "Ahmed"; // Ignored (throws TypeError in strict mode)
+frozenUser.city = "Mumbai"; // Ignored
+delete frozenUser.age;      // Ignored
 
-console.log(result)  //{ BE: [ 'Jane', 'James' ], FE: [ 'John' ] }
+console.log(frozenUser);                  // { name: 'Altaf', age: 30 }
+console.log(Object.isFrozen(frozenUser)); // true
 
-let users = [
-  {id: 'john', name: "John Smith", age: 20},
-  {id: 'ann', name: "Ann Smith", age: 24},
-  {id: 'pete', name: "Pete Peterson", age: 31},
+// B. Object.seal(obj) -> PARTIAL LOCK: Cannot add/delete keys, CAN modify existing values.
+const appState = { status: "open" };
+Object.seal(appState);
+
+appState.status = "closed"; // ✅ Allowed
+appState.newKey = true;     // ❌ Blocked
+delete appState.status;     // ❌ Blocked
+console.log(appState);      // { status: 'closed' }
+
+// 11. ARRAY OF OBJECTS -> TRANSFORMATIONS (`reduce` & `Object.groupBy`)
+const developers = [
+  { first: "John", last: "Doe", dept: "FE", commits: 10 },
+  { first: "Jane", last: "Doe", dept: "BE", commits: 15 },
+  { first: "James", last: "Bond", dept: "BE", commits: 8 }
 ];
 
-let result = users.reduce((prev, curr)=>{
-  prev[curr.id]=curr;
-  // prev['ann']=curr;
-  
-  return prev
-}, {})
+// Pattern A: Group specific field values by category using `.reduce()`
+const devsByDept = developers.reduce((acc, curr) => {
+  acc[curr.dept].push(curr.first);
+  return acc;
+}, { BE: [], FE: [] });
+console.log(devsByDept); // { BE: [ 'Jane', 'James' ], FE: [ 'John' ] }
 
-console.log(result) // in one object 
-// {
-//   john: {id: 'john', name: "John Smith", age: 20},
-//   ann: {id: 'ann', name: "Ann Smith", age: 24},
-//   pete: {id: 'pete', name: "Pete Peterson", age: 31},
-// }
+// Pattern B: Modern built-in `Object.groupBy()` (ES2024+) — groups whole objects
+const groupedDevs = Object.groupBy(developers, (dev) => dev.dept);
+console.log(groupedDevs);
+// { FE: [{ first: 'John', ... }], BE: [{ first: 'Jane', ... }, { first: 'James', ... }] }
 
-let john = { name: "John", age: 25 };
-let pete = { name: "Pete", age: 30 };
-let mary = { name: "Mary", age: 29 };
-let arr = [john, pete, mary];
-let averageAge = arr.reduce((sum, person) => sum + person.age, 0) / arr.length;
+// Pattern C: Index an array into a lookup map by `id` for O(1) access
+const usersList = [
+  { id: "john", name: "John Smith", age: 20 },
+  { id: "ann", name: "Ann Smith", age: 24 },
+  { id: "pete", name: "Pete Peterson", age: 31 }
+];
 
+const usersById = usersList.reduce((acc, curr) => {
+  acc[curr.id] = curr;
+  return acc;
+}, {});
+console.log(usersById);
+// { john: { id: 'john', ... }, ann: { id: 'ann', ... }, pete: { id: 'pete', ... } }
+
+// Pattern D: Aggregate / Average calculation across objects
+const people = [
+  { name: "John", age: 25 },
+  { name: "Pete", age: 30 },
+  { name: "Mary", age: 29 }
+];
+const averageAge = people.reduce((sum, person) => sum + person.age, 0) / people.length;
 console.log(averageAge); // 28
+
+// 12. CRITICAL DSA GOTCHAS WITH OBJECTS
+/*
+1. REFERENCE EQUALITY:
+   - Two objects are NEVER equal unless they point to the exact same memory address:
+     `{ a: 1 } === { a: 1 }` is FALSE!
+
+2. INTEGER KEYS AUTO-SORT ASCENDING:
+   - If you insert `{ 40: 1, 10: 3, 20: 2 }`, looping over it ALWAYS visits
+     `"10"`, then `"20"`, then `"40"` (sorted ascending, NOT insertion order!).
+   - If insertion order matters for numbers -> use `new Map()`.
+
+3. ALL NON-SYMBOL KEYS BECOME STRINGS:
+   - `obj[10]` and `obj["10"]` point to the exact same slot.
+   - `Object.keys(freq)` returns `["10", "20", "40"]` (Strings, not Numbers!).
+
+4. OBJECT SIZE:
+   - Objects have NO `.length` or `.size` property (`obj.length` is `undefined`).
+   - Count keys using `Object.keys(obj).length` (O(n) time) or a manual counter variable (O(1) time).
+*/
