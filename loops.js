@@ -82,6 +82,21 @@ for (let index = 0; index < searchValues.length; index++) {
   }
 }
 
+// 1. WHILE LOOP (Entry-Controlled Loop)
+// SYNTAX:
+// initialization;
+// while (condition) {
+//   // Code block to repeat while condition is true
+//   update;
+// }
+
+let i = 1;               // 1. Initialization (outside the loop)
+while (i <= 5) {         // 2. Condition checked BEFORE running the body
+  console.log(i);        // 3. Loop body
+  i++;                   // 4. Update (CRITICAL: forgetting this causes an infinite loop!)
+}
+// Output: 1, 2, 3, 4, 5
+
 // while checks the condition before each iteration.
 let index = 0;
 while (index <= 10) {
