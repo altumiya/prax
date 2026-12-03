@@ -430,3 +430,40 @@ for (let i = 0; i < numbers.length; i++) {
 numbers.length = index;
 
 console.log(numbers); // [10, 20, 30, 40]
+
+// PROBLEM 1: First non-repeating element
+const numbers1 = [10, 20, 30, 20, 10, 40, 50];
+
+for (let i = 0; i < numbers1.length; i++) {
+    let count = 1; // Start at 1 for the current element itself
+
+    for (let j = 0; j < numbers1.length; j++) {
+        // Skip self-comparison (i !== j) and count duplicates
+        if (i !== j && numbers1[i] === numbers1[j]) {
+            count++;
+        }
+    }
+
+    if (count === 1) {
+        console.log(numbers1[i]); // 30
+        break; // Stop immediately after finding the first unique element
+    }
+}
+
+// PROBLEM 2: All non-repeating elements
+const numbers2 = [1, 2, 3, 4, 2, 1, 5, 3, 6, 4];
+
+for (let i = 0; i < numbers2.length; i++) {
+    let count = 1; // Reset counter for each element
+
+    for (let j = 0; j < numbers2.length; j++) {
+        if (i !== j && numbers2[i] === numbers2[j]) {
+            count++;
+        }
+    }
+
+    // No 'break' here so the loop keeps finding all unique elements
+    if (count === 1) {
+        console.log(numbers2[i]); // 5, 6
+    }
+}
