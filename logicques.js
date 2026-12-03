@@ -381,3 +381,25 @@ WORKING & COMPLEXITY:
 MENTAL MODEL:
 Loop = selects | Condition = decides | Variable/Object = remembers | Array = stores result.
 */
+const numbers = [10, 20, 10, 30, 20, 40];
+const unique = [];
+
+// Outer loop: read each element from the original array
+for (let i = 0; i < numbers.length; i++) {
+    let duplicate = false;
+
+    // Inner loop: check if current element already exists in unique[]
+    for (let j = 0; j < unique.length; j++) {
+        if (numbers[i] === unique[j]) {
+            duplicate = true;
+            break; // Stop checking once a duplicate is found
+        }
+    }
+
+    // Add to unique[] only if no match was found
+    if (!duplicate) {
+        unique.push(numbers[i]);
+    }
+}
+
+console.log(unique); // [10, 20, 30, 40]
