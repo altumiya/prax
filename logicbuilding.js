@@ -5049,3 +5049,121 @@ console.log(numbers2);
 // 8. ARRAY LENGTH
 //    Changing array.length can remove elements
 //    from the end of an array.
+// DAY 10: FIND NON-REPEATING ELEMENTS
+
+// PROBLEM 1: Find the FIRST non-repeating element.
+
+// const numbers = [10, 20, 30, 20, 10, 40, 50];
+
+// OUTPUT: 30
+
+
+// PROBLEM 2: Find ALL non-repeating elements.
+
+const numbers = [1, 2, 3, 4, 2, 1, 5, 3, 6, 4];
+
+// OUTPUT:
+// 5
+// 6
+
+
+// STEP 1: OUTER LOOP
+// The outer loop selects one element at a time.
+// i represents the index of the selected element.
+
+for (let i = 0; i < numbers.length; i++) {
+
+    // STEP 2: INITIALIZE COUNTER
+
+    // Start count at 1 because the selected element
+    // is already present once in the array.
+
+    let count = 1;
+
+
+    // STEP 3: INNER LOOP
+
+    // The inner loop compares the selected element
+    // with every element in the array.
+
+    for (let j = 0; j < numbers.length; j++) {
+
+        // STEP 4: COMPARE ELEMENTS
+
+        // i !== j means:
+        // Do not compare an element with itself.
+
+        // numbers[i] === numbers[j] means:
+        // Check whether both elements have the same value.
+
+        if (i !== j && numbers[i] === numbers[j]) {
+
+            // If another matching element is found,
+            // increase the counter by 1.
+
+            count++;
+        }
+    }
+
+    // STEP 5: CHECK THE FREQUENCY
+
+    // If count is still 1, it means the selected
+    // element appeared only once in the entire array.
+
+    if (count === 1) {
+
+        // Print the non-repeating element.
+
+        console.log(numbers[i]);
+
+        // For PROBLEM 1 (first unique element):
+        // Add break here to stop the outer loop
+        // after finding the first unique element.
+
+        // For PROBLEM 2 (all unique elements):
+        // Do NOT use break.
+        // Let the outer loop continue checking.
+    }
+}
+
+
+// IMPORTANT CONCEPTS LEARNED
+
+// 1. OUTER LOOP:
+//    Selects one element at a time.
+
+// 2. INNER LOOP:
+//    Checks the selected element against the
+//    entire array.
+
+// 3. COUNT = 1:
+//    The selected element is already counted once.
+
+// 4. COUNT++:
+//    Increases the count whenever a duplicate is found.
+
+// 5. i !== j:
+//    Prevents comparing an element with itself.
+
+// 6. COUNT === 1:
+//    Identifies an element that appears exactly once.
+
+// 7. BREAK:
+//    Stops the loop when the first unique element is found.
+
+// 8. WITHOUT BREAK:
+//    Continues searching and prints all unique elements.
+
+// 9. WHY DECLARE COUNT INSIDE THE OUTER LOOP?
+//    Every new element needs a fresh counter.
+//    If count is declared outside, previous counts
+//    will carry over and produce incorrect results.
+
+// MOST IMPORTANT LOGIC
+
+// OUTER LOOP = SELECT
+// INNER LOOP = COMPARE
+// COUNT = COUNT OCCURRENCES
+// CONDITION = IDENTIFY UNIQUE ELEMENT
+// BREAK = STOP AFTER FIRST UNIQUE ELEMENT
+// NO BREAK = FIND ALL UNIQUE ELEMENTS
