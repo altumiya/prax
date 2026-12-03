@@ -403,3 +403,30 @@ for (let i = 0; i < numbers.length; i++) {
 }
 
 console.log(unique); // [10, 20, 30, 40]
+
+const numbers = [10, 20, 10, 30, 20, 40, 30];
+let index = 0; // Write pointer: tracks the position for the next unique element
+
+// Outer loop: read each element from the array
+for (let i = 0; i < numbers.length; i++) {
+    let duplicate = false;
+
+    // Inner loop: check only the unique elements collected so far (0 to index - 1)
+    for (let j = 0; j < index; j++) {
+        if (numbers[i] === numbers[j]) {
+            duplicate = true;
+            break; // Stop checking once a duplicate is found
+        }
+    }
+
+    // Overwrite at 'index' and advance the write pointer if unique
+    if (!duplicate) {
+        numbers[index] = numbers[i];
+        index++;
+    }
+}
+
+// Trim leftover duplicate elements from the end
+numbers.length = index;
+
+console.log(numbers); // [10, 20, 30, 40]
