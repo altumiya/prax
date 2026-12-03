@@ -4791,3 +4791,261 @@ and why each loop is running.
 ====================================================
 */
 // 
+// DAY 9: REMOVE DUPLICATES FROM AN ARRAY
+
+// 1. Using a separate array (unique[]).
+// 2. Without a separate array (in-place modification).
+//
+// Both approaches use nested loops, conditions,
+// boolean variables and comparison operators.
+
+// APPROACH 1: USING A SEPARATE ARRAY
+
+const numbers = [10, 20, 10, 30, 20, 40];
+
+let unique = [];
+
+// WHY unique[]?
+// We need a separate array to collect only unique numbers.
+// It also remembers which numbers we have already found.
+
+for (let i = 0; i < numbers.length; i++) {
+
+    // OUTER LOOP:
+    // Picks one number at a time from the original array.
+
+    let duplicate = false;
+
+    // WHY false?
+    // Initially, we assume the current number is unique.
+    // If we find a match, we change it to true.
+
+    for (let j = 0; j < unique.length; j++) {
+
+        // INNER LOOP:
+        // Checks the current number against every number
+        // already stored inside the unique array.
+
+        if (numbers[i] === unique[j]) {
+
+            // If both numbers are equal,
+            // we have found a duplicate.
+
+            duplicate = true;
+
+            // WHY break?
+            // We already found the duplicate.
+            // There is no reason to continue checking.
+
+            break;
+        }
+    }
+
+    if (!duplicate) {
+
+        // If duplicate is false, !duplicate becomes true.
+        // This means the number is not already present.
+
+        unique.push(numbers[i]);
+
+        // Add the new unique number to the unique array.
+    }
+}
+
+console.log(unique);
+
+// OUTPUT:
+// [10, 20, 30, 40]
+
+
+// HOW APPROACH 1 WORKS
+
+// Original array: [10, 20, 10, 30, 20, 40]
+//
+// Step 1: Pick 10.
+//         unique is empty.
+//         Add 10.
+//
+// Step 2: Pick 20.
+//         Compare with 10.
+//         Not equal. Add 20.
+//
+// Step 3: Pick 10.
+//         Compare with 10.
+//         Equal. Duplicate found. Skip.
+//
+// Step 4: Pick 30.
+//         Compare with 10 and 20.
+//         No match. Add 30.
+//
+// Step 5: Pick 20.
+//         Match found. Skip.
+//
+// Step 6: Pick 40.
+//         No match. Add 40.
+//
+// FINAL unique ARRAY:
+// [10, 20, 30, 40]
+
+
+// APPROACH 2: WITHOUT A SEPARATE ARRAY
+// IN-PLACE ARRAY MODIFICATION
+
+const numbers2 = [10, 20, 10, 30, 20, 40, 30];
+
+let index = 0;
+
+// WHY index?
+// index is our writing pointer.
+//
+// It tells us where the next unique number should go.
+// It also tracks how many unique numbers we have found.
+//
+// Initially index = 0 because we haven't found
+// any unique numbers yet.
+
+for (let i = 0; i < numbers2.length; i++) {
+
+    // OUTER LOOP:
+    // Reads each number from the original array.
+
+    let duplicate = false;
+
+    // Assume the current number is unique.
+    // Change to true if a duplicate is found.
+
+    for (let j = 0; j < index; j++) {
+
+        // INNER LOOP:
+        // Checks the current number against
+        // previously collected unique numbers.
+        //
+        // WHY index instead of numbers2.length?
+        // Because only the first 'index' positions
+        // contain the unique numbers collected so far.
+        //
+        // We don't need to check the remaining positions.
+
+        if (numbers2[i] === numbers2[j]) {
+
+            // Current number already exists.
+            // It is a duplicate.
+
+            duplicate = true;
+
+            // Stop searching because a match was found.
+
+            break;
+        }
+    }
+
+    if (!duplicate) {
+
+        // If no duplicate is found,
+        // store the current number at the write position.
+
+        numbers2[index] = numbers2[i];
+
+        // WHY index instead of i?
+        // Because duplicates are skipped.
+        // So the next unique number must occupy
+        // the next available position.
+
+        index++;
+
+        // Increase the writing pointer.
+        // We have collected one more unique number.
+    }
+}
+
+// REMOVE EXTRA ELEMENTS:
+
+numbers2.length = index;
+
+// WHY?
+// We have moved all unique numbers to the beginning.
+// Old duplicate values may still exist at the end.
+//
+// Setting the array length to index removes those
+// unnecessary remaining elements.
+
+console.log(numbers2);
+
+// OUTPUT:
+// [10, 20, 30, 40]
+
+
+// UNDERSTANDING THE THREE POINTERS
+
+// APPROACH 1:
+//
+// i = Reads numbers from the original array.
+// j = Searches inside the unique array.
+//
+// APPROACH 2:
+//
+// i = Reads numbers from the original array.
+// j = Searches previously collected unique numbers.
+// index = Writes unique numbers into the original array.
+//
+// REMEMBER:
+//
+// i moves forward in every outer loop iteration.
+//
+// j moves forward while searching.
+//
+// index moves forward ONLY when a unique number
+// is successfully stored.
+
+
+// DIFFERENCE BETWEEN BOTH APPROACHES
+
+// APPROACH 1:
+// Uses an additional unique[] array.
+// Easier to understand and implement.
+// Original array remains unchanged.
+// Requires extra memory.
+//
+// APPROACH 2:
+// Does not create another array.
+// Modifies the original array directly.
+// Uses index as a writing pointer.
+// Requires less extra memory.
+//
+// BOTH:
+// Use nested loops.
+// Use if conditions.
+// Use a boolean variable.
+// Use break when a duplicate is found.
+// Preserve the original order of unique numbers.
+
+
+// DAY 9: IMPORTANT CONCEPTS LEARNED
+
+// 1. NESTED LOOPS
+//    One loop works inside another loop.
+//
+// 2. BOOLEAN TRACKING
+//    true and false help us remember a condition.
+//
+// 3. DUPLICATE DETECTION
+//    Compare the current element with previous elements.
+//
+// 4. BREAK
+//    Stops a loop immediately when the required
+//    condition is satisfied.
+//
+// 5. ARRAY PUSH
+//    Adds an element to the end of an array.
+//
+// 6. IN-PLACE MODIFICATION
+//    Changes the original array without creating
+//    another array.
+//
+// 7. READ AND WRITE POINTERS
+//    One pointer reads elements while another
+//    determines where to store the result.
+//
+// 8. ARRAY LENGTH
+//    Changing array.length can remove elements
+//    from the end of an array.
