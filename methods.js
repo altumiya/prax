@@ -121,7 +121,7 @@ console.log(expensive2);
 
 const mynum = [1,2,3,4,5,6,7,8,9]
 const newnums = mynum.filter((num)=>{
-    return num >4
+    return num >4    // {} scope is open so return else will give empty []
 })
 console.log(newnums)
 // 3. KEY RULES OF `.filter()`
@@ -133,6 +133,7 @@ console.log(newnums)
 // 4. CHAINABLE: Since it returns an array, you can chain `.map()` or `.forEach()` right after it:
 //    courses.filter((c) => c.price > 1500).map((c) => c.name); // ['Python', 'DSA']
 
+// chaining in maps
 const mynums1 = [1,2,3,4,5,6,7,8,9]
 const newnums1 = mynums1.map((nums)=>nums + 10 )
                       .map((nums)=>nums - 1)
@@ -140,8 +141,7 @@ const newnums1 = mynums1.map((nums)=>nums + 10 )
                       .map((nums)=> nums * 5)
                       .map((nums)=> nums**2)
                       .filter((nums)=> nums >=200)
-console.log(newnums1)
-
+console.log(newnums1)  // [225, 264.0625, 306.25, 351.5625 ,400, 451.5625, 506.25]
 
 const mynums2 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const initial = 0;
