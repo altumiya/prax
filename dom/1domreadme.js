@@ -129,7 +129,8 @@ oldItem.replaceWith(newDiv);              // Swaps oldItem with newDiv
 */
 const item = document.querySelector('.list-item');
 
-item.parentElement;                       // Move UP: Direct parent
+// // parentNode = Gets immediate parent node.
+item.parentElement;                       // Move UP: Direct parent HTML element else same as parent node
 item.closest('.card');                    // Move UP: Nearest ancestor matching selector
 item.children;                            // Move DOWN: Direct child elements (HTMLCollection)
 item.firstElementChild;                   // Move DOWN: First child element
