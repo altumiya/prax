@@ -95,7 +95,7 @@
       document.getElementById('currentTime').innerHTML = new Date().toUTCString();
     }
     showTime();
-    setInterval(showTime, 1000);
+    setInterval(showTime, 1000); // inside it parameter can also be pass eg to print "hi" take a parameter in function 
 
     // Random hex color generator
     const randomcolor = function () {
@@ -123,7 +123,7 @@
     };
 
     const stopchaingingcolor = function () {
-      clearInterval(intervalId);
+      clearInterval(intervalId); // to stop loop through id
       intervalId = null;
     };
 
