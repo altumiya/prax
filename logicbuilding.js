@@ -5167,3 +5167,134 @@ for (let i = 0; i < numbers.length; i++) {
 // CONDITION = IDENTIFY UNIQUE ELEMENT
 // BREAK = STOP AFTER FIRST UNIQUE ELEMENT
 // NO BREAK = FIND ALL UNIQUE ELEMENTS
+
+
+// DAY 11: FINDING PAIRS IN AN ARRAY
+
+// 1. WHAT DID WE LEARN?
+// - How to find two numbers whose sum equals a target.
+// - How nested loops work together.
+// - How to compare two different array elements.
+// - How to avoid checking the same pair twice.
+// - How duplicate values at different indexes work.
+// - How to store pairs inside another array.
+
+// 2. PRACTICAL EXAMPLE
+const numbers = [5, 10, 5, 15, 10, 20, 0];
+const target = 20;
+const result = [];
+
+// OUTER LOOP
+// i represents the current element.
+// It moves through the entire array.
+
+for (let i = 0; i < numbers.length; i++) {
+
+    // INNER LOOP
+    // j starts from i + 1.
+    // It checks the elements AFTER the current element.
+    // This prevents checking the same pair twice
+    // and prevents an element from pairing with itself.
+
+    for (let j = i + 1; j < numbers.length; j++) {
+
+        // Add the current element and the next element.
+        const sum = numbers[i] + numbers[j];
+
+        // Check whether their sum equals the target.
+        if (sum === target) {
+
+            // If the condition is true,
+            // store both numbers inside the result array.
+            result.push([numbers[i], numbers[j]]);
+        }
+    }
+}
+
+console.log(result);
+
+// OUTPUT:
+//
+// [
+//   [5, 15],
+//   [10, 10],
+//   [5, 15],
+//   [20, 0]
+// ]
+
+// 3. HOW NESTED LOOPS WORK
+// Imagine this array:
+// [2, 4, 6, 8]
+// i = 0 → Current element = 2
+// j = 1 → Compare 2 with 4
+// j = 2 → Compare 2 with 6
+// j = 3 → Compare 2 with 8
+
+// Outer loop finishes its first round.
+// i = 1 → Current element = 4
+// j = 2 → Compare 4 with 6
+// j = 3 → Compare 4 with 8
+
+// i = 2 → Current element = 6
+// j = 3 → Compare 6 with 8
+
+// i = 3 → Current element = 8
+// No elements remain after it.
+
+// IMPORTANT:
+// The inner loop completes all its iterations
+// before the outer loop moves to its next iteration.
+
+// 4. WHY j = i + 1?
+// Suppose:
+// [2, 4, 6]
+// If j starts from 0:
+// 2 + 4
+// 2 + 6
+// 4 + 2  <-- Same pair again!
+// 4 + 6
+// 6 + 2  <-- Same pair again!
+// 6 + 4  <-- Same pair again!
+
+// Starting j from i + 1:
+// 2 + 4
+// 2 + 6
+// 4 + 6
+// No repeated pair comparisons.
+// ALSO:
+// If the array contains two separate 6s,
+// they can still form a valid pair.
+// [6, 6] is allowed because they have different indexes.
+
+
+// 5. IMPORTANT CONCEPTS
+// VALUE vs INDEX:
+// Value = Actual number stored in the array.
+// Index = Position of that number.
+// Example:
+// [5, 10, 5, 15]
+// Index 0 = 5
+// Index 1 = 10
+// Index 2 = 5
+// Index 3 = 15
+
+// Both 5s have the same VALUE but different INDEXES.
+// Therefore, both can form separate pairs with 15.
+
+// 6. COMPLEXITY
+// Time Complexity: O(n²)
+// Why?
+// For every element, the inner loop checks
+// the remaining elements.
+// Space Complexity: O(n²) in the worst case.
+// Why?
+// The result array can store a large number of pairs.
+
+// 7. DAY 11 TAKEAWAYS
+// 1. Outer loop selects the current element.
+// 2. Inner loop compares it with following elements.
+// 3. i + 1 avoids repeated pair comparisons.
+// 4. if checks whether the target condition is satisfied.
+// 5. push() stores valid pairs.
+// 6. Duplicate values at different indexes are allowed.
+// 7. Zero can also participate in a valid pair.
