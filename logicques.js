@@ -467,3 +467,18 @@ for (let i = 0; i < numbers2.length; i++) {
         console.log(numbers2[i]); // 5, 6
     }
 }
+
+const numbers = [5, 10, 5, 15, 10, 20, 0];
+const target = 20;
+const result = [];
+
+for (let i = 0; i < numbers.length; i++) {
+  for (let j = i + 1; j < numbers.length; j++) {
+    if (numbers[i] + numbers[j] === target) {
+      result.push([numbers[i], numbers[j]]);
+    }
+  }
+}
+
+console.log(result);
+// Output: [ [ 5, 15 ], [ 10, 10 ], [ 5, 15 ], [ 20, 0 ] ]
