@@ -63,3 +63,24 @@ async function consumeprom5(){
     }
 }
 consumeprom5()
+
+// async function getAllUsers(){
+//     try {
+//         const response = await fetch('https://dummy-json.mock.beeceptor.com/users')
+
+//         const data = await response.json()
+//         console.log(data);
+//     } catch (error) {
+//         console.log("E: ", error);
+//     }
+// }
+// getAllUsers()
+
+fetch('https://dummy-json.mock.beeceptor.com/users')
+.then((response) => {
+    return response.json()
+})
+.then((data) => {
+    console.log(data);
+})
+.catch((error) => console.log(error))
