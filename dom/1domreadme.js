@@ -137,7 +137,7 @@ item.firstElementChild;                   // Move DOWN: First child element
 item.lastElementChild;                    // Move DOWN: Last child element
 item.nextElementSibling;                  // Move SIDEWAYS: Next sibling element
 item.previousElementSibling;              // Move SIDEWAYS: Previous sibling element
-
+item.parentElement.parentElement          // move 2 point up direct to grandparent
 /*
 8. EVENTS (Making the page react to user actions)
 */
