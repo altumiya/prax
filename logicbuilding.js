@@ -5298,3 +5298,245 @@ console.log(result);
 // 5. push() stores valid pairs.
 // 6. Duplicate values at different indexes are allowed.
 // 7. Zero can also participate in a valid pair.
+
+
+// DAY 12: TWO POINTER TECHNIQUE
+
+// 1. WHAT IS TWO POINTER?
+// Two Pointer means using two variables to track
+// two different positions (indexes) in an array.
+
+// WHY DO WE USE IT?
+// - Reduce unnecessary nested loops.
+// - Solve array problems efficiently.
+// - Avoid creating extra arrays when possible.
+// - Improve time and space complexity.
+
+// IMPORTANT:
+// Both pointers have different jobs depending on the problem.
+
+// 2. EXERCISE 1: MOVE ALL ZEROS TO THE END
+
+const numbers1 = [0, 5, 0, 10, 20, 0, 30];
+let left1 = 0;
+for (let right1 = 0; right1 < numbers1.length; right1++) {
+if (numbers1[right1] !== 0) {
+let current = numbers1[left1];
+numbers1[left1] = numbers1[right1];
+numbers1[right1] = current;
+left1++;
+}
+}
+// OUTPUT: [5, 10, 20, 30, 0, 0, 0]
+
+// HOW IT WORKS:
+// right1 = Searches every element in the array.
+// left1 = Tracks where the next non-zero number belongs.
+//
+// STEP 1: right finds a number.
+// STEP 2: If the number is zero, skip it.
+// STEP 3: If the number is non-zero, swap it with left.
+// STEP 4: Increase left to track the next available position.
+
+// WHY DOES IT WORK?
+// Because left only moves when a non-zero number is found.
+// This keeps all non-zero numbers in their original order.
+
+// PATTERN: FAST AND SLOW POINTERS.
+
+// 3. EXERCISE 2: REVERSE AN ARRAY
+
+const numbers2 = [10, 20, 30, 40, 50, 60];
+let left2 = 0;
+let right2 = numbers2.length - 1;
+while (left2 < right2) {
+
+    let current = numbers2[left2];
+
+    numbers2[left2] = numbers2[right2];
+    numbers2[right2] = current;
+
+    left2++;
+    right2--;
+}
+// OUTPUT: [60, 50, 40, 30, 20, 10]
+
+// HOW IT WORKS:
+
+// left2 = Starts at the first index.
+// right2 = Starts at the last index.
+
+// STEP 1: Store the left element temporarily.
+// STEP 2: Put the right element in the left position.
+// STEP 3: Put the saved element in the right position.
+// STEP 4: Move left forward.
+// STEP 5: Move right backward.
+
+// WHY left < right?
+// Because we only need to swap until both pointers
+// meet or cross each other.
+
+// PATTERN: OPPOSITE DIRECTION POINTERS.
+
+// 4. EXERCISE 3: PALINDROME CHECK
+
+const numbers3 = [10, 20, 30, 20, 10];
+let left3 = 0;
+let right3 = numbers3.length - 1;
+let palindrome = true;
+while (left3 < right3) {
+
+    if (numbers3[left3] !== numbers3[right3]) {
+
+        palindrome = false;
+        break;
+    }
+
+    left3++;
+    right3--;
+}
+
+console.log(palindrome ? "Palindrome" : "Not a Palindrome");
+// OUTPUT: Palindrome
+
+// HOW IT WORKS:
+
+// STEP 1: Initially assume the array is a palindrome.
+// STEP 2: Compare the first and last elements.
+// STEP 3: If they don't match, change palindrome to false.
+// STEP 4: Use break to stop checking because one mismatch
+//         is enough to prove it is not a palindrome.
+// STEP 5: If they match, move both pointers inward.
+// STEP 6: If all pairs match, palindrome remains true.
+
+// IMPORTANT:
+// We use !== to check whether two elements are different.
+
+// DEBUGGING LESSON:
+// If a mismatch happens, palindrome must become false, not true.
+
+// PATTERN: OPPOSITE DIRECTION POINTERS.
+
+// 5. EXERCISE 4: TWO SUM IN A SORTED ARRAY
+
+const numbers4 = [2, 4, 6, 8, 10, 12];
+const target = 14;
+let left4 = 0;
+let right4 = numbers4.length - 1;
+let result = [];
+while (left4 < right4) {
+
+    let sum = numbers4[left4] + numbers4[right4];
+
+    if (sum === target) {
+
+        result.push([numbers4[left4], numbers4[right4]]);
+
+        left4++;
+        right4--;
+
+    } else if (sum < target) {
+
+        left4++;
+
+    } else {
+
+        right4--;
+    }
+}
+
+console.log(result);
+
+// OUTPUT:
+// [
+//   [2, 12],
+//   [4, 10],
+//   [6, 8]
+// ]
+
+// HOW IT WORKS:
+
+// STEP 1: Start left at the beginning.
+// STEP 2: Start right at the end.
+// STEP 3: Add both numbers.
+
+// CONDITION 1: sum === target
+// We found the required pair.
+// Store the pair and move both pointers inward.
+
+// CONDITION 2: sum < target
+// The sum is too small.
+// Move left forward to find a bigger number.
+
+// CONDITION 3: sum > target
+// The sum is too big.
+// Move right backward to find a smaller number.
+
+// WHY DOES THIS WORK?
+// Because the array is SORTED in ascending order.
+
+// IMPORTANT:
+// Two-pointer movement depends on the problem.
+// Never move pointers randomly.
+
+// 6. IMPORTANT CONCEPTS LEARNED TODAY
+
+// 1. left and right are variables that store array indexes.
+//
+// 2. Swapping means exchanging the values of two positions.
+//
+// 3. A temporary variable helps us avoid losing a value.
+//
+// 4. break immediately stops a loop.
+//
+// 5. A boolean variable stores true or false.
+//
+// 6. !== checks whether two values are different.
+//
+// 7. A sorted array allows us to make decisions about
+//    which pointer should move in the Two Sum problem.
+//
+// 8. Dry running means manually tracing how variables
+//    and conditions change during each loop iteration.
+//
+// 9. Edge cases are special inputs used to test our logic.
+
+// 7. TIME AND SPACE COMPLEXITY
+
+// MOVE ZEROS:
+// Time: O(n)
+// Extra Space: O(1)
+//
+// REVERSE ARRAY:
+// Time: O(n)
+// Extra Space: O(1)
+//
+// PALINDROME:
+// Time: O(n)
+// Extra Space: O(1)
+//
+// TWO SUM (SORTED ARRAY):
+// Time: O(n)
+// Extra Space: O(n) for the result array in our implementation.
+//
+// NOTE:
+// O(1) means constant extra space.
+// O(n) means space grows with the input size.
+
+// 8. FINAL DAY 12 TAKEAWAY
+
+// Two Pointer is a technique, not a fixed formula.
+
+// Sometimes:
+// - Both pointers start at opposite ends.
+
+// Sometimes:
+// - Both pointers start at the beginning.
+// The important thing is understanding:
+// 1. WHERE should each pointer start?
+// 2. WHAT is each pointer tracking?
+// 3. WHEN should a pointer move?
+// 4. WHEN should the loop stop?
+
+// DON'T MEMORISE THE CODE.
+// UNDERSTAND THE MOVEMENT OF POINTERS.
