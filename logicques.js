@@ -482,3 +482,75 @@ for (let i = 0; i < numbers.length; i++) {
 
 console.log(result);
 // Output: [ [ 5, 15 ], [ 10, 10 ], [ 5, 15 ], [ 20, 0 ] ]
+
+// dsa types questions 
+// 1st is two pointers
+// 1. Move all zeros to the end (Fast & Slow Pointers)
+const numbers1 = [0, 5, 0, 10, 20, 0, 30];
+let left1 = 0;
+
+for (let right1 = 0; right1 < numbers1.length; right1++) {
+  if (numbers1[right1] !== 0) {
+    let current = numbers1[left1];
+    numbers1[left1] = numbers1[right1];
+    numbers1[right1] = current;
+    left1++;
+  }
+}
+
+console.log(numbers1); // [5, 10, 20, 30, 0, 0, 0]
+
+// 2. Reverse an array (Opposite Direction Pointers)
+const numbers2 = [10, 20, 30, 40, 50, 60];
+let left2 = 0;
+let right2 = numbers2.length - 1;
+
+while (left2 < right2) {
+  let current = numbers2[left2];
+  numbers2[left2] = numbers2[right2];
+  numbers2[right2] = current;
+  left2++;
+  right2--;
+}
+
+console.log(numbers2); // [60, 50, 40, 30, 20, 10]
+
+// 3. Palindrome check
+const numbers3 = [10, 20, 30, 20, 10];
+let left3 = 0;
+let right3 = numbers3.length - 1;
+let palindrome = true;
+
+while (left3 < right3) {
+  if (numbers3[left3] !== numbers3[right3]) {
+    palindrome = false;
+    break;
+  }
+  left3++;
+  right3--;
+}
+
+console.log(palindrome ? "Palindrome" : "Not a Palindrome"); // Palindrome
+
+// 4. Two Sum in a sorted array
+const numbers4 = [2, 4, 6, 8, 10, 12];
+const target = 14;
+let left4 = 0;
+let right4 = numbers4.length - 1;
+let result = [];
+
+while (left4 < right4) {
+  let sum = numbers4[left4] + numbers4[right4];
+
+  if (sum === target) {
+    result.push([numbers4[left4], numbers4[right4]]);
+    left4++;
+    right4--;
+  } else if (sum < target) {
+    left4++; // Need a larger sum
+  } else {
+    right4--; // Need a smaller sum
+  }
+}
+
+console.log(result); // [[2, 12], [4, 10], [6, 8]]
