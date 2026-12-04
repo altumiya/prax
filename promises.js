@@ -40,3 +40,26 @@ promise4.then((user)=>{
 .catch(function(error){
     console.log("error") 
 })
+
+const promise5 =new Promise (function(resolve, reject){
+    setTimeout(function(){
+        let error = false //if true it will return reject block in console
+        if(!error){
+             resolve({username : "javascript" , email : "altaf@g.com"})
+        }
+        else{
+            reject('js is wrong')
+        }
+        
+    },2000)
+})
+async function consumeprom5(){
+    try{
+        const response = await promise5
+        console.log(response)
+    }
+    catch(error){
+        console.log(error)
+    }
+}
+consumeprom5()
