@@ -4,6 +4,14 @@
 // across this repository. Read from top to bottom.
 // ============================================================
 
+// HISTORY OF console.log()
+
+// Before console.log(), developers often used alert() to inspect values.
+// In 1999, console.log() appeared in Netscape's JavaScript Console.
+// It allowed developers to inspect values without interrupting webpage execution.
+// In 2006, Firebug popularized modern browser debugging.
+// Today, console.log() is widely supported in browsers and Node.js.
+// It is part of the Console API, not the core JavaScript language.
 
 // ============================================================
 // PART 1: JAVASCRIPT EXECUTION CONTEXT & CALL STACK
