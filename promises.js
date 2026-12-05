@@ -404,157 +404,140 @@ example();
 // IMPORTANT:
 // For await, use try/catch to handle rejected Promises.
 
-// 10. WHAT IS FETCH()?
+// FETCH API IN JAVASCRIPT
+// 1. WHAT IS FETCH?
+// - fetch() is a built-in JavaScript Web API.
+// - It sends HTTP requests to a server.
+// - Used to communicate between frontend and backend.
+// - Example: Get users, products, bookings, login, etc.
+// - fetch() returns a Promise.
 
-// fetch() is a built-in JavaScript Web API.
+// 2. HOW FETCH WORKS
+// React Frontend -> fetch() -> Express Backend -> MongoDB
+// React Frontend <- JSON Response <- Express Backend <- MongoDB
 
-// It is used to send HTTP requests and communicate with servers.
+// 3. BASIC FETCH SYNTAX
 
-// Example uses:
+fetch("https://example.com/users")
 
-// 1. Login and registration.
-// 2. Get user details.
-// 3. Display products.
-// 4. Submit enquiry forms.
-// 5. Get weather information.
-// 6. Send booking details.
-// 7. Get data from backend APIs.
-
-// Example:
-
-fetch("https://dummy-json.mock.beeceptor.com/users")
-
-// fetch() returns a Promise.
-
-// When the server responds, the Promise provides a Response object.
-
-// 11. FETCH USING .THEN() AND .CATCH()
-
-fetch("https://dummy-json.mock.beeceptor.com/users")
+// fetch sends a GET request by default.
+// It returns a Promise containing a Response object.
 
 .then((response) => {
 
-    // response contains information about server response.
-
-    // response.json() converts JSON response data
-    // into a JavaScript object or array.
+    // response = Server's response object.
+    // Contains status, headers and response body.
 
     return response.json();
+
+    // .json() reads the response body and converts JSON
+    // into JavaScript data.
+    // IMPORTANT: .json() also returns a Promise.
 
 })
 
 .then((data) => {
 
-    // Receives the converted JavaScript data.
-
+    // Receives actual converted JavaScript data.
     console.log(data);
 
 })
 
 .catch((error) => {
 
-    // Handles network errors and other rejected Promises.
-
-    console.log("Error:", error);
+    // Handles rejected Promises, such as network errors
+    // and JSON parsing errors.
+    console.log(error);
 
 });
 
 
-// HOW DOES FETCH WORK?
+// 4. WHY TWO .THEN() METHODS?
 
-// STEP 1:
-// fetch() sends a request to the server.
+// First .then()  -> Receives Response object.
+// response.json() -> Reads and converts response body.
+// Second .then() -> Receives actual JavaScript data.
 
-// STEP 2:
-// Server processes the request.
-
-// STEP 3:
-// Server sends a response.
-
-// STEP 4:
-// First .then() receives the Response object.
-
-// STEP 5:
-// response.json() reads and converts JSON data.
-// It ALSO returns a Promise.
-
-// STEP 6:
-// Second .then() receives the actual JavaScript data.
-
-// STEP 7:
-// .catch() handles rejected Promises.
-
-
-// IMPORTANT: response.json() IS ALSO ASYNCHRONOUS.
-
+// .json() is asynchronous, so it returns another Promise.
 // That's why we use return response.json().
 
-// The next .then() waits for this Promise and receives the converted data.
 
-// 12. FETCH USING ASYNC/AWAIT
+// 5. IMPORTANT: response.ok
 
-// The same fetch operation can be written
-// using async/await.
+// fetch() does not automatically reject for HTTP errors like 404 (Not Found) or 500 (Server Error).
 
-async function getAllUsers() {
+// response.ok:
+// true  = HTTP status 200-299.
+// false = Other HTTP status codes.
 
-    try {
+// We manually throw an error when needed.
 
-        const response = await fetch(
-            "https://dummy-json.mock.beeceptor.com/users"
-        );
-
-        const data = await response.json();
-
-        console.log(data);
-
-    } catch (error) {
-
-        console.log("Error:", error);
-
-    }
-
-}
-
-getAllUsers();
-
-
-// UNDERSTAND THESE TWO LINES:
-
-// const response = await fetch(url);
-
-// Gets the server's Response object.
-
-// const data = await response.json();
-
-// Converts the response body into JavaScript data.
-
-
-// IMPORTANT FETCH CONCEPT:
-
-// fetch() does NOT automatically reject when the server returns HTTP errors like:
-
-// 404 = Not Found.
-// 500 = Internal Server Error.
-
-// It generally resolves with a Response object.
-
-// Therefore, we should check response.ok.
-
-// BETTER AND SAFER FETCH CODE:
+// 6. FETCH WITH ASYNC/AWAIT (PREFERRED FOR BEGINNERS)
 
 async function getUsers() {
 
     try {
 
-        const response = await fetch(
-            "https://dummy-json.mock.beeceptor.com/users"
-        );
+        // Send GET request and wait for server response.
+        const response = await fetch("/api/users");
+
+        // Check HTTP status.
+        if (!response.ok) {
+            throw new Error("Server error");
+        }
+
+        // Read and convert JSON into JavaScript data.
+        const data = await response.json();
+
+        // Use the actual data.
+        console.log(data);
+
+    } catch (error) {
+
+        // Handle errors.
+        console.log(error.message);
+
+    }
+
+}
+
+getUsers();
+
+// 7. FETCH HTTP METHODS
+
+// GET    = Get existing data.
+// POST   = Create/send new data.
+// PUT    = Replace existing data.
+// PATCH  = Partially update existing data.
+// DELETE = Delete existing data.
+
+// GET is the default method.
+
+// 8. POST REQUEST EXAMPLE
+
+async function registerUser() {
+
+    try {
+
+        const response = await fetch("/api/register", {
+
+            method: "POST",
+
+            // Tells server that we are sending JSON.
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            // Converts JavaScript object into JSON string.
+            body: JSON.stringify({
+                username: "Altaf",
+                email: "altaf@gmail.com"
+            })
+
+        });
 
         if (!response.ok) {
-
-            throw new Error("Server returned an error");
-
+            throw new Error("Registration failed");
         }
 
         const data = await response.json();
@@ -563,13 +546,11 @@ async function getUsers() {
 
     } catch (error) {
 
-        console.log("Error:", error.message);
+        console.log(error.message);
 
     }
 
 }
-
-getUsers();
 
 // 13. WHAT IS PROMISE.ALL()?
 
