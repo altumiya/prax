@@ -645,3 +645,103 @@ for (let key in freq3) {
 }
 // Object keys are strings; convert back to a number if a match exists
 console.log(secondRepeat !== undefined ? Number(secondRepeat) : undefined); // 3
+
+// 1. Basic Fixed-Size Sliding Window — Time: O(n), Space: O(1)
+{
+  const numbers = [2, 1, 5, 1, 3, 2];
+  const k = 3;
+  let left = 0;
+  let windowSum = 0;
+
+  for (let right = 0; right < numbers.length; right++) {
+    // Expand the window by adding the incoming right element
+    windowSum += numbers[right];
+
+    // Process once the window reaches size k (right - left + 1 counts elements)
+    if (right - left + 1 === k) {
+      console.log(windowSum); // 8, 7, 9, 6
+
+      // Slide forward: remove outgoing left element and advance left
+      windowSum -= numbers[left];
+      left++;
+    }
+  }
+}
+
+
+// 2. Maximum Sum of k Consecutive Elements — Time: O(n), Space: O(1)
+{
+  const numbers = [2, 1, 5, 1, 3, 2];
+  const k = 3;
+
+  let left = 0;
+  let windowSum = 0;
+  let maxSum = -Infinity; // Works even if all elements are negative
+  let start = 0;          // Tracks starting index of the best window
+
+  for (let right = 0; right < numbers.length; right++) {
+    windowSum += numbers[right];
+
+    if (right - left + 1 === k) {
+      if (windowSum > maxSum) {
+        maxSum = windowSum;
+        start = left;
+      }
+
+      windowSum -= numbers[left];
+      left++;
+    }
+  }
+
+  console.log(maxSum);                          // 9
+  console.log(numbers.slice(start, start + k)); // [5, 1, 3]
+}
+
+
+// 3. Minimum Sum of k Consecutive Elements — Time: O(n), Space: O(1)
+{
+  const numbers = [4, 2, 1, 7, 3, 2];
+  const k = 3;
+
+  let left = 0;
+  let windowSum = 0;
+  let minSum = Infinity; // Ensures the first valid window replaces minSum
+
+  for (let right = 0; right < numbers.length; right++) {
+    windowSum += numbers[right];
+
+    if (right - left + 1 === k) {
+      if (windowSum < minSum) {
+        minSum = windowSum;
+      }
+
+      windowSum -= numbers[left];
+      left++;
+    }
+  }
+
+  console.log(minSum); // 7
+}
+
+// 4. Average of Every k-Sized Window — Time: O(n), Space: O(n) for output
+{
+  const numbers = [2, 4, 6, 8, 10];
+  const k = 2;
+
+  let left = 0;
+  let windowSum = 0;
+  let averages = [];
+
+  for (let right = 0; right < numbers.length; right++) {
+    windowSum += numbers[right];
+
+    if (right - left + 1 === k) {
+      averages.push(windowSum / k); // Average = windowSum / k
+
+      windowSum -= numbers[left];
+      left++;
+    }
+  }
+
+  console.log(averages); // [3, 5, 7, 9]
+}
