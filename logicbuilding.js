@@ -5851,3 +5851,280 @@ console.log(Number(secondRepeat));
 // 5. Write the logic.
 // 6. Check edge cases.
 // 7. Think about time and space complexity.
+
+// DAY 14: LOGIC BUILDING – SLIDING WINDOW
+
+// 1. WHAT IS SLIDING WINDOW?
+// Sliding Window is a technique used to solve array problems.
+// It works with a continuous (consecutive) portion of an array.
+// Instead of recalculating everything, we reuse the previous result.
+
+// Example:
+// [2, 4, 6, 8, 10]
+// Window size (k) = 3
+
+// Window 1: [2, 4, 6]
+// Window 2:    [4, 6, 8]
+// Window 3:       [6, 8, 10]
+
+// The window slides one position at a time.
+
+// 2. WHY DO WE USE SLIDING WINDOW?
+
+// Without Sliding Window:
+// We calculate the sum of every window from scratch.
+// This can require nested loops.
+// Time Complexity: O(n * k)
+
+// With Sliding Window:
+// We reuse the previous window's sum.
+// Add the incoming element.
+// Remove the outgoing element.
+// Time Complexity: O(n)
+
+// IMPORTANT:
+// Sliding Window avoids unnecessary repeated calculations.
+
+// 3. FIXED-SIZE SLIDING WINDOW
+
+// Fixed-size means the window always contains k elements.
+
+// Example:
+// k = 3
+// Every window must contain exactly 3 elements.
+
+// IMPORTANT VARIABLES:
+// left  = starting index of the window
+// right = ending index of the window
+// k     = required window size
+// window = current window calculation
+
+// Window size formula:
+// right - left + 1
+
+// Why +1?
+// Because array indexes start from 0,
+// but the number of elements starts counting from 1.
+
+// 4. BASIC SLIDING WINDOW STRUCTURE
+
+// const numbers = [2, 1, 5, 1, 3, 2];
+// const k = 3;
+// let left = 0;
+// let window = 0;
+// for (let right = 0; right < numbers.length; right++) {
+//     // STEP 1: Expand the window.
+//     // Add the incoming element.
+//     window += numbers[right];
+//     // STEP 2: Check whether window size is k.
+//     if (right - left + 1 === k) {
+//         // STEP 3: Perform the required calculation.
+//         console.log(window);
+//         // STEP 4: Remove the outgoing element.
+//         window -= numbers[left];
+//         // STEP 5: Move the left pointer.
+//         left++;
+//     }
+// }
+
+// 5. HOW SLIDING WINDOW WORKS
+
+// Every iteration:
+// 1. right moves forward automatically through the for loop.
+// 2. Add numbers[right] to the current window.
+// 3. Check whether window size equals k.
+// 4. Perform the required calculation.
+// 5. Remove numbers[left] from the window.
+// 6. Move left forward.
+
+// IMPORTANT:
+// We remove the outgoing element AFTER processing the current complete window.
+// This prepares the window for the next iteration.
+
+// 6. MAXIMUM SUM OF K CONSECUTIVE ELEMENTS
+
+// const numbers = [2, 1, 5, 1, 3, 2];
+// const k = 3;
+// let left = 0;
+// let window = 0;
+// let maxSum = -Infinity;
+// let start = 0;
+// for (let right = 0; right < numbers.length; right++) {
+//     window += numbers[right];
+//     if (right - left + 1 === k) {
+//         if (window > maxSum) {
+//             maxSum = window;
+//             start = left;
+//         }
+//         window -= numbers[left];
+//         left++;
+//     }
+// }
+// console.log(maxSum);              // 9
+// console.log(numbers.slice(start, start + k));
+// // [5, 1, 3]
+// WHY -Infinity?
+// So even if all array elements are negative,the maximum sum can still be identified.
+// WHY start?
+// It stores the starting index of the best window.
+
+// 7. MINIMUM SUM OF K CONSECUTIVE ELEMENTS
+
+// const numbers = [4, 2, 1, 7, 3, 2];
+// const k = 3;
+// let left = 0;
+// let window = 0;
+// let minSum = Infinity;
+// for (let right = 0; right < numbers.length; right++) {
+//     window += numbers[right];
+//     if (right - left + 1 === k) {
+//         if (window < minSum) {
+//             minSum = window;
+//         }
+//         window -= numbers[left];
+//         left++;
+//     }
+// }
+// console.log(minSum); // 7
+
+// WHY Infinity?
+// So even if all elements are positive,the first valid window can become the minimum.
+
+// Difference from maximum sum:
+// Maximum: window > maxSum
+// Minimum: window < minSum
+
+// 8. AVERAGE OF EVERY K-SIZED WINDOW
+
+// const numbers = [2, 4, 6, 8, 10];
+// const k = 2;
+// let left = 0;
+// let sum = 0;
+// let averages = [];
+// for (let right = 0; right < numbers.length; right++) {
+//     sum += numbers[right];
+//     if (right - left + 1 === k) {
+//         averages.push(sum / k);
+//         sum -= numbers[left];
+//         left++;
+//     }
+// }
+// console.log(averages); [3, 5, 7, 9]
+
+// IMPORTANT:
+// Average = Window Sum / Window Size
+// We use push() to store each window's average.
+
+// 9. IMPORTANT OPERATORS
+
+// sum += numbers[right];
+// Means:
+// sum = sum + numbers[right];
+// Adds the incoming element without losing the previous window's sum.
+
+// sum -= numbers[left];
+// Means:
+// sum = sum - numbers[left];
+// Removes the outgoing element.
+
+// Difference:
+// =   means assignment (replace previous value)
+// +=  means addition and assignment
+// -=  means subtraction and assignment
+
+// Sliding Window needs += and -=
+// because we continuously update the existing sum.
+
+// 10. TIME AND SPACE COMPLEXITY
+
+// Time Complexity: O(n)
+// Why?
+// The right pointer visits each element once.
+// The left pointer also moves forward at most n times.
+// We don't repeatedly traverse the same window.
+// Space Complexity: O(1)
+
+// Why?
+// We use only a few variables.
+// No additional data structure is needed.
+
+// NOTE:
+// If we store all averages or subarrays in an output
+// array, the output itself requires additional space.
+
+// 11. EDGE CASES TO REMEMBER
+
+// 1. Empty array:
+//    No valid window exists.
+//
+// 2. k = 1:
+//    Every individual element becomes a window.
+//
+// 3. k = numbers.length:
+//    Only one complete window exists.
+//
+// 4. k > numbers.length:
+//    No valid window exists.
+//
+// 5. Negative numbers:
+//    Use -Infinity for maximum initialization and Infinity for minimum initialization.
+
+// 6. Duplicate elements:
+//    Sliding Window handles duplicates normally.
+
+// 7. All elements equal:
+//    Every window may have the same sum.
+
+// 8. Invalid k:
+//    Check that k is a positive integer.
+
+// IMPORTANT:
+// Always check whether a valid window can be formed.
+
+// 12. FIXED-SIZE VS VARIABLE-SIZE WINDOW
+
+// FIXED-SIZE SLIDING WINDOW:
+// Window size is already given (k).
+// Example: Maximum sum of 3 consecutive elements.
+
+// Condition:
+// right - left + 1 === k
+
+// VARIABLE-SIZE SLIDING WINDOW:
+
+// Window size changes depending on a condition.
+// We expand and shrink the window as required.
+
+// Example:
+// Find the longest subarray whose sum is less than or equal to a target.
+
+// Fixed-size and variable-size sliding windows are different patterns.
+
+// 13. WHEN SHOULD YOU THINK ABOUT SLIDING WINDOW?
+
+// Look for these problem descriptions:
+// 1. Consecutive elements.
+// 2. Contiguous subarray.
+// 3. Maximum sum of k consecutive elements.
+// 4. Minimum sum of k consecutive elements.
+// 5. Average of every k-sized window.
+// 6. Longest or shortest valid subarray.
+
+// IMPORTANT:
+// Sliding Window is especially useful when
+// the problem involves continuous portions of an array.
+
+// 14. DAY 14 KEY TAKEAWAYS
+
+// 1. Sliding Window reduces repeated calculations.
+// 2. Fixed-size window uses a given k.
+// 3. right expands the window.
+// 4. left removes elements from the beginning.
+// 5. right - left + 1 gives window size.
+// 6. += adds the incoming element.
+// 7. -= removes the outgoing element.
+// 8. Maximum uses -Infinity.
+// 9. Minimum uses Infinity.
+// 10. Average = sum / k.
+// 11. Fixed-size Sliding Window generally takes O(n) time.
+// 12. Always dry-run your code.
