@@ -5540,3 +5540,314 @@ console.log(result);
 
 // DON'T MEMORISE THE CODE.
 // UNDERSTAND THE MOVEMENT OF POINTERS.
+
+// DAY 13: LOGIC BUILDING – FREQUENCY COUNTER
+
+// 1. WHAT IS A FREQUENCY COUNTER?
+// Frequency Counter means counting how many times each element appears in an array.
+// Example:
+// [2, 3, 2, 4, 3, 2, 5]
+// Output:
+// { 2: 3, 3: 2, 4: 1, 5: 1 }
+
+// WHY DO WE USE IT?
+// - To count duplicate elements.
+// - To find repeating elements.
+// - To find non-repeating elements.
+// - To compare occurrences.
+// - To avoid unnecessary nested loops.
+
+// An object {} can store elements as keys and their frequencies as values.
+
+// 2. BASIC FREQUENCY COUNTER
+
+const numbers = [2, 3, 2, 4, 3, 2, 5];
+
+let frequency = {};
+
+for (let i = 0; i < numbers.length; i++) {
+
+    let count = numbers[i];
+
+    if (frequency[count]) {
+        frequency[count]++;
+    } else {
+        frequency[count] = 1;
+    }
+}
+
+console.log(frequency);
+
+// OUTPUT:
+// { 2: 3, 3: 2, 4: 1, 5: 1 }
+
+// HOW DOES IT WORK?
+// frequency[count] checks whether the number already exists as a property in the object.
+
+// If it exists: Increase its frequency by 1.
+// If it doesn't exist: Create the property and assign 1.
+
+// Example:
+// First 2 appears  -> frequency[2] = 1
+// Second 2 appears -> frequency[2] = 2
+// Third 2 appears  -> frequency[2] = 3
+
+// 3. NESTED LOOP VS FREQUENCY COUNTER
+
+// NESTED LOOP APPROACH:
+// - Outer loop selects an element.
+// - Inner loop compares it with every element.
+// - Counts how many times it appears.
+// - Time complexity: O(n²).
+
+// FREQUENCY COUNTER APPROACH:
+// - Use one loop to count occurrences.
+// - Use an object to store frequencies.
+// - Object property lookup is O(1) on average.
+// - Time complexity: O(n).
+
+// WHY IS IT BETTER?
+// It avoids repeatedly comparing every element with every other element.
+
+// 4. FIND FIRST NON-REPEATING ELEMENT
+
+const arr1 = [4, 5, 1, 2, 1, 4, 5, 3];
+
+let freq1 = {};
+
+// STEP 1: Count frequencies.
+
+for (let i = 0; i < arr1.length; i++) {
+
+    let num = arr1[i];
+
+    if (freq1[num]) {
+        freq1[num]++;
+    } else {
+        freq1[num] = 1;
+    }
+}
+
+// STEP 2: Find the first number with frequency 1.
+
+for (let i = 0; i < arr1.length; i++) {
+
+    if (freq1[arr1[i]] === 1) {
+        console.log(arr1[i]);
+        break;
+    }
+}
+
+// OUTPUT: 2
+
+// LOGIC:
+// First count every element.
+// Then check which element appeared exactly once.
+// break stops the loop after finding the first answer.
+
+// TIME: O(n)
+// SPACE: O(k)
+
+// 5. FIND FIRST REPEATING ELEMENT
+
+const arr2 = [10, 20, 30, 20, 40, 10];
+
+let freq2 = {};
+let firstRepeat;
+
+for (let i = 0; i < arr2.length; i++) {
+
+    let num = arr2[i];
+
+    if (freq2[num]) {
+
+        firstRepeat = num;
+        break;
+
+    } else {
+
+        freq2[num] = 1;
+
+    }
+}
+
+console.log(firstRepeat);
+
+// OUTPUT: 20
+
+// LOGIC:
+// - Check whether the current number already exists.
+// - If yes, it is repeating.
+// - Store that number.
+// - break stops the loop immediately.
+// - Otherwise, store the number in the object.
+//
+// IMPORTANT:
+// This finds the first repeated value encountered while traversing from left to right.
+
+// TIME: O(n)
+// SPACE: O(k)
+
+// 6. FIND SECOND MOST FREQUENT ELEMENT
+
+const arr3 = [2, 3, 2, 4, 3, 2, 5, 4, 4];
+
+let freq3 = {};
+
+// STEP 1: Count frequencies.
+
+for (let i = 0; i < arr3.length; i++) {
+
+    let num = arr3[i];
+
+    if (freq3[num]) {
+        freq3[num]++;
+    } else {
+        freq3[num] = 1;
+    }
+}
+
+// STEP 2: Find highest and second-highest
+// DISTINCT frequencies.
+
+let highest = 0;
+let secondHighest = 0;
+let secondRepeat;
+
+for (let key in freq3) {
+
+    if (freq3[key] > highest) {
+
+        secondHighest = highest;
+        highest = freq3[key];
+
+        secondRepeat = undefined;
+
+    } else if (
+        freq3[key] > secondHighest &&
+        freq3[key] < highest
+    ) {
+
+        secondHighest = freq3[key];
+        secondRepeat = key;
+
+    }
+}
+
+console.log(Number(secondRepeat));
+
+// FREQUENCY OBJECT:
+// {
+//     2: 3,
+//     3: 2,
+//     4: 3,
+//     5: 1
+// }
+//
+// OUTPUT: 3
+//
+// LOGIC:
+// - First count all elements.
+// - highest stores the highest frequency.
+// - secondHighest stores the second-highest
+//   DISTINCT frequency.
+// - Compare every frequency using for...in.
+//
+// IMPORTANT:
+// If multiple numbers have the second-highest frequency, this solution returns the first one encountered in the object.
+
+// TIME: O(n + k), effectively O(n).
+// SPACE: O(k).
+
+// 7. IMPORTANT JAVASCRIPT CONCEPTS
+
+// OBJECT:
+// {} creates an empty object.
+
+// DYNAMIC PROPERTY:
+// frequency[count] creates or accesses a property using the value stored inside count.
+
+// INCREMENT:
+// frequency[count]++ increases the stored value by 1.
+
+// CONDITIONAL:
+// if (frequency[count]) checks whether the property currently has a truthy value.
+
+// STRICT EQUALITY:
+// === checks both value and type.
+
+// ARRAY PUSH:
+// unique.push(count) adds an element to an array.
+
+// BREAK:
+// break immediately stops the current loop.
+
+// FOR...IN:
+// for (let key in frequency)
+// loops through the enumerable keys of an object.
+
+// OBJECT KEY:
+// Object keys are strings (or symbols).
+// Number keys are converted to strings when stored.
+
+
+// 8. IMPORTANT DIFFERENCES
+
+// FIRST NON-REPEATING:
+// Find the first element whose total frequency is 1.
+
+// FIRST REPEATING:
+// Find the first element encountered whose value has already appeared earlier in the traversal.
+
+// MOST FREQUENT:
+// Find the element having the highest frequency.
+
+// SECOND MOST FREQUENT:
+// Find the element having the second-highest DISTINCT frequency.
+
+
+// 9. TIME AND SPACE COMPLEXITY
+
+// n = total number of elements.
+// k = number of unique elements.
+//
+// Single-loop frequency counter:
+// Time: O(n)
+// Space: O(k)
+//
+// Two-pass frequency counter:
+// Time: O(n + n) = O(n)
+// Space: O(k)
+//
+// Nested-loop frequency counter:
+// Time: O(n²)
+// Space: O(k)
+//
+// WHY O(k) SPACE?
+// Because the object stores one property
+// for each unique element.
+
+
+// 10. DAY 13 KEY TAKEAWAYS
+
+// 1. An object can work as a frequency counter.
+// 2. Count occurrences using one loop.
+// 3. Check existing properties before incrementing.
+// 4. Use frequency === 1 for non-repeating elements.
+// 5. Use an existing-property check for repeating elements.
+// 6. Use break when you only need the first answer.
+// 7. Use two passes when counting must happen before searching.
+// 8. Use for...in to iterate through object keys.
+// 9. Separate counting logic from comparison logic.
+// 10. Avoid unnecessary nested loops.
+
+// MOST IMPORTANT LESSON:
+
+// Before writing code:
+// 1. Understand the problem.
+// 2. Identify the expected output.
+// 3. Decide what data structure can help.
+// 4. Break the problem into smaller steps.
+// 5. Write the logic.
+// 6. Check edge cases.
+// 7. Think about time and space complexity.
