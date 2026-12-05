@@ -552,5 +552,96 @@ while (left4 < right4) {
     right4--; // Need a smaller sum
   }
 }
-
 console.log(result); // [[2, 12], [4, 10], [6, 8]]
+
+// 1. Basic Frequency Counter — Time: O(n), Space: O(k)
+const numbers = [2, 3, 2, 4, 3, 2, 5];
+let frequency = {};
+
+for (let i = 0; i < numbers.length; i++) {
+  let num = numbers[i];
+
+  // Increment count if seen before; otherwise initialize to 1
+  if (frequency[num]) {
+    frequency[num]++;
+  } else {
+    frequency[num] = 1;
+  }
+}
+console.log(frequency); // { '2': 3, '3': 2, '4': 1, '5': 1 }
+
+// 2. First Non-Repeating Element — Time: O(n), Space: O(k)
+const arr1 = [4, 5, 1, 2, 1, 4, 5, 3];
+let freq1 = {};
+
+// Pass 1: Count all occurrences first
+for (let i = 0; i < arr1.length; i++) {
+  let num = arr1[i];
+  if (freq1[num]) {
+    freq1[num]++;
+  } else {
+    freq1[num] = 1;
+  }
+}
+
+// Pass 2: Traverse original array to preserve order and stop at the first count of 1
+for (let i = 0; i < arr1.length; i++) {
+  if (freq1[arr1[i]] === 1) {
+    console.log(arr1[i]); // 2
+    break;
+  }
+}
+
+// 3. First Repeating Element — Time: O(n), Space: O(k)
+const arr2 = [10, 20, 30, 20, 40, 10];
+let freq2 = {};
+let firstRepeat;
+
+// Single pass: stop immediately on the first duplicate encountered left to right
+for (let i = 0; i < arr2.length; i++) {
+  let num = arr2[i];
+
+  if (freq2[num]) {
+    firstRepeat = num;
+    break;
+  } else {
+    freq2[num] = 1;
+  }
+}
+console.log(firstRepeat); // 20
+
+// 4. Second Most Frequent Element — Time: O(n), Space: O(k)
+const arr3 = [2, 3, 2, 4, 3, 2, 5, 4, 4];
+let freq3 = {};
+
+// Pass 1: Count frequencies -> { '2': 3, '3': 2, '4': 3, '5': 1 }
+for (let i = 0; i < arr3.length; i++) {
+  let num = arr3[i];
+  if (freq3[num]) {
+    freq3[num]++;
+  } else {
+    freq3[num] = 1;
+  }
+}
+
+// Pass 2: Track highest and second-highest distinct frequencies
+let highest = 0;
+let secondHighest = 0;
+let highestKey;
+let secondRepeat;
+
+for (let key in freq3) {
+  if (freq3[key] > highest) {
+    // Demote previous highest to second-highest
+    secondHighest = highest;
+    secondRepeat = highestKey;
+
+    highest = freq3[key];
+    highestKey = key;
+  } else if (freq3[key] > secondHighest && freq3[key] < highest) {
+    secondHighest = freq3[key];
+    secondRepeat = key;
+  }
+}
+// Object keys are strings; convert back to a number if a match exists
+console.log(secondRepeat !== undefined ? Number(secondRepeat) : undefined); // 3
