@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
   <head>
@@ -7,15 +8,61 @@
   <body>
     <button id="orange">orange</button>
     <button id="green">green</button>
+
     <script>
+
       function clickhandler(color) {
+
+        // color is a parameter of the outer function.
+        // Its value will be different for each button.
+
         return function () {
+
+          // This inner function can access the outer function's color.
+          // It remembers the color through CLOSURE.
+
+          // When the button is clicked, this code executes.
+          // The background color changes using the remembered value.
+
           document.body.style.backgroundColor = color;
         };
       }
 
+      // ORANGE BUTTON:
+      // 1. clickhandler('orange') executes immediately.
+      // 2. color receives the value "orange".
+      // 3. The outer function returns its inner function.
+      // 4. The returned function is assigned to onclick.
+      // 5. The inner function remembers color = "orange".
+      // 6. When clicked, the background becomes orange.
+
       document.getElementById('orange').onclick = clickhandler('orange');
+
+      // GREEN BUTTON:
+      // 1. clickhandler('green') executes immediately.
+      // 2. color receives the value "green".
+      // 3. The outer function returns its inner function.
+      // 4. The returned function is assigned to onclick.
+      // 5. The inner function remembers color = "green".
+      // 6. When clicked, the background becomes green.
+
       document.getElementById('green').onclick = clickhandler('green');
+
+      // IMPORTANT DIFFERENCE:
+      
+      // LEXICAL SCOPE:
+      // Explains WHY the inner function can access the outer variable.
+      
+      // CLOSURE:
+      // Explains WHY the inner function can still access that variable
+      // after the outer function has finished executing.
+      
+      // CALLBACK:
+      // The returned inner function is stored as the onclick handler.
+      // The browser executes it when the user clicks the button.
+      
+      // Each button has its own closure and remembers its own color.
+
     </script>
   </body>
 </html>
