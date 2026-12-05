@@ -412,9 +412,29 @@ example();
 // - Example: Get users, products, bookings, login, etc.
 // - fetch() returns a Promise.
 
-// 2. HOW FETCH WORKS
-// React Frontend -> fetch() -> Express Backend -> MongoDB
-// React Frontend <- JSON Response <- Express Backend <- MongoDB
+// HOW DOES FETCH WORK?
+
+// STEP 1:
+// fetch() sends a request to the server.
+
+// STEP 2:
+// Server processes the request.
+
+// STEP 3:
+// Server sends a response.
+
+// STEP 4:
+// First .then() receives the Response object.
+
+// STEP 5:
+// response.json() reads and converts JSON data.
+// It ALSO returns a Promise.
+
+// STEP 6:
+// Second .then() receives the actual JavaScript data.
+
+// STEP 7:
+// .catch() handles rejected Promises.
 
 // 3. BASIC FETCH SYNTAX
 
@@ -433,6 +453,9 @@ fetch("https://example.com/users")
     // .json() reads the response body and converts JSON
     // into JavaScript data.
     // IMPORTANT: .json() also returns a Promise.
+    // IMPORTANT: response.json() IS ALSO ASYNCHRONOUS.
+    // That's why we use return response.json().
+    // The next .then() waits for this Promise and receives the converted data.
 
 })
 
@@ -445,8 +468,7 @@ fetch("https://example.com/users")
 
 .catch((error) => {
 
-    // Handles rejected Promises, such as network errors
-    // and JSON parsing errors.
+    // Handles rejected Promises, such as network errors and JSON parsing errors.
     console.log(error);
 
 });
@@ -465,7 +487,7 @@ fetch("https://example.com/users")
 // 5. IMPORTANT: response.ok
 
 // fetch() does not automatically reject for HTTP errors like 404 (Not Found) or 500 (Server Error).
-
+// It generally resolves with a Response object. Therefore, we should check response.ok.
 // response.ok:
 // true  = HTTP status 200-299.
 // false = Other HTTP status codes.
