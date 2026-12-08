@@ -6401,3 +6401,880 @@ console.log(Number(secondRepeat));
 // Most importantly:
 // Understand WHEN to expand and WHEN to shrink.
 // Don't memorise the code. Understand the condition.
+
+/*
+             DAY 16 – LOGIC BUILDING & DSA
+             TOPIC: PREFIX SUM + HASH MAP
+
+1. WHAT IS PREFIX SUM?
+
+Prefix Sum means storing the cumulative sum of an array.
+
+Cumulative means adding the current element to the sum of all previous elements.
+
+Example:
+
+Original Array:
+[2, 4, 6, 8, 10]
+
+Prefix Sum:
+[2, 6, 12, 20, 30]
+
+HOW?
+
+2       = 2
+2 + 4   = 6
+6 + 6   = 12
+12 + 8  = 20
+20 + 10 = 30
+
+Think of it like a running bank balance.
+
+Every new transaction gets added to your previous balance.
+
+WHY USE PREFIX SUM?
+
+Suppose we repeatedly need the sum of different ranges.
+
+Instead of adding elements again and again, we calculate cumulative sums once and reuse them.
+
+CODE: BUILD PREFIX SUM
+
+const numbers = [2, 4, 6, 8, 10];
+
+let prefix = [];
+
+// Stores the running total.
+// Initially, no element has been added.
+let sum = 0;
+
+for (let i = 0; i < numbers.length; i++) {
+
+    // Add the current element to the previous sum.
+    sum += numbers[i];
+
+    // Store the updated sum in the prefix array.
+    prefix.push(sum);
+}
+
+console.log(prefix);
+
+// Output: [2, 6, 12, 20, 30]
+
+// DRY RUN:
+//
+// i = 0: sum = 0 + 2  = 2
+// i = 1: sum = 2 + 4  = 6
+// i = 2: sum = 6 + 6  = 12
+// i = 3: sum = 12 + 8 = 20
+// i = 4: sum = 20 + 10 = 30
+//
+// TIME: O(n)
+// SPACE: O(n)
+//
+// O(n) means we visit every element once.
+// O(n) space means we create another array.
+
+2. PREFIX SUM WITH INITIAL ZERO
+
+WHY DO WE ADD ZERO AT THE BEGINNING?
+
+Instead of:
+
+[2, 6, 12, 20, 30]
+
+We create:
+
+[0, 2, 6, 12, 20, 30]
+
+The zero represents an empty prefix (no elements added).
+
+This makes range sum calculations easier because we don't need special conditions when left = 0.
+
+IMPORTANT DIFFERENCE:
+
+Original Array:
+
+Index:   0  1  2  3
+Value:   2  4  6  8
+
+Prefix Array:
+
+Index:   0  1  2   3   4
+Value:   0  2  6  12  20
+
+prefix[i] stores the sum of the first i elements
+of the original array.
+
+CODE
+
+const numbers = [2, 4, 6, 8];
+
+const prefix = [0];
+
+// Start from original array index 0.
+for (let i = 0; i < numbers.length; i++) {
+
+    // prefix[i] contains the sum before the current element.
+    // Add the current element to get the next prefix sum.
+    prefix[i + 1] = prefix[i] + numbers[i];
+}
+
+console.log(prefix);
+
+// Output: [0, 2, 6, 12, 20]
+
+// WHY i + 1?
+
+// Original array has n elements.
+// Prefix array has n + 1 elements.
+
+// prefix[0] = 0 means no elements have been added.
+// prefix[1] = sum of first element.
+// prefix[2] = sum of first two elements.
+// prefix[3] = sum of first three elements.
+
+// TIME: O(n)
+// SPACE: O(n)
+
+3. RANGE SUM QUERY
+
+PROBLEM:
+
+Find the sum of elements between two indices.
+
+Example:
+
+const numbers = [2, 4, 6, 8, 10];
+
+left = 1
+right = 3
+
+Required elements:
+
+Index:  0  1  2  3   4
+Array:  2  4  6  8  10
+
+We need:
+
+4 + 6 + 8 = 18
+
+FORMULA:
+
+rangeSum = prefix[right + 1] - prefix[left];
+
+WHY THIS FORMULA?
+
+Prefix array:
+
+Index:   0  1  2   3   4   5
+Value:   0  2  6  12  20  30
+
+prefix[right + 1] = prefix[4] = 20
+
+This contains:
+2 + 4 + 6 + 8
+
+prefix[left] = prefix[1] = 2
+
+This contains:
+2
+
+Subtract:
+
+20 - 2 = 18
+
+We remove the elements before our required range.
+
+CODE
+
+const numbers = [2, 4, 6, 8, 10];
+
+const left = 1;
+const right = 3;
+
+const prefix = [0];
+
+// STEP 1: Build Prefix Sum.
+for (let i = 0; i < numbers.length; i++) {
+
+    prefix[i + 1] = prefix[i] + numbers[i];
+}
+
+// STEP 2: Calculate range sum.
+const sum = prefix[right + 1] - prefix[left];
+
+console.log(sum);
+
+// Output: 18
+
+// TIME: O(n) preprocessing.
+// EACH QUERY: O(1).
+
+// O(1) means the calculation takes constant time,
+// regardless of the size of the range.
+
+
+4. MULTIPLE RANGE SUM QUERIES
+
+PROBLEM:
+
+Answer multiple range sum queries using one prefix array.
+
+Example:
+
+const numbers = [1, 2, 3, 4, 5];
+
+const queries = [
+    [0, 2],
+    [1, 3],
+    [2, 4]
+];
+
+Expected answers:
+
+[0, 2] = 1 + 2 + 3 = 6
+[1, 3] = 2 + 3 + 4 = 9
+[2, 4] = 3 + 4 + 5 = 12
+
+WHY TWO LOOPS?
+
+FIRST LOOP:
+Builds the prefix array only once.
+
+SECOND LOOP:
+Processes every query using the existing prefix array.
+
+We don't need to traverse the original array again for every query.
+
+CODE
+
+const numbers = [1, 2, 3, 4, 5];
+
+const queries = [
+    [0, 2],
+    [1, 3],
+    [2, 4]
+];
+
+const prefix = [0];
+
+// STEP 1: Build Prefix Sum once.
+for (let i = 0; i < numbers.length; i++) {
+
+    prefix[i + 1] = prefix[i] + numbers[i];
+}
+
+// STEP 2: Process each query.
+for (let i = 0; i < queries.length; i++) {
+
+    // Each query contains two indices.
+    const left = queries[i][0];
+    const right = queries[i][1];
+
+    // Calculate sum without traversing original array.
+    const sum = prefix[right + 1] - prefix[left];
+
+    console.log(sum);
+}
+
+// OUTPUT:
+// 6
+// 9
+// 12
+//
+// n = number of array elements.
+// q = number of queries.
+//
+// TIME: O(n + q)
+// SPACE: O(n)
+
+5. EQUILIBRIUM INDEX
+
+WHAT IS EQUILIBRIUM INDEX?
+
+An index where:
+
+LEFT SUM = RIGHT SUM
+
+IMPORTANT:
+
+- Current element is excluded from both sides.
+- Left means elements before the current index.
+- Right means elements after the current index.
+- Return -1 if no equilibrium index exists.
+
+Example:
+
+const numbers = [1, 3, 5, 2, 2];
+
+Index:  0  1  2  3  4
+Array:  1  3  5  2  2
+
+Check index 2:
+
+Current element = 5
+
+Left Sum:
+1 + 3 = 4
+
+Right Sum:
+2 + 2 = 4
+
+Both are equal.
+
+Answer = 2
+
+HOW TO SOLVE USING PREFIX SUM?
+
+First calculate the total sum.
+
+totalSum = sum of all array elements.
+
+LEFT SUM:
+
+leftSum = prefix[i];
+
+WHY?
+
+prefix[i] contains all elements before current index.
+
+RIGHT SUM:
+
+rightSum = totalSum - prefix[i + 1];
+
+WHY?
+
+totalSum contains every element.
+
+prefix[i + 1] contains all elements before and including the current element.
+
+Subtracting them leaves only the right-side elements.
+
+CODE
+
+const numbers = [1, 3, 5, 2, 2];
+
+const prefix = [0];
+
+// STEP 1: Build Prefix Sum.
+for (let i = 0; i < numbers.length; i++) {
+
+    prefix[i + 1] = prefix[i] + numbers[i];
+}
+
+// STEP 2: Calculate total sum.
+const totalSum = prefix[numbers.length];
+
+// Initially assume no equilibrium index exists.
+let equilibriumIndex = -1;
+
+// STEP 3: Check every index.
+for (let i = 0; i < numbers.length; i++) {
+
+    // Sum of elements before current index.
+    const leftSum = prefix[i];
+
+    // Sum of elements after current index.
+    const rightSum = totalSum - prefix[i + 1];
+
+    // Compare both sides.
+    if (leftSum === rightSum) {
+
+        equilibriumIndex = i;
+
+        // Stop because we found the first equilibrium index.
+        break;
+    }
+}
+
+console.log(equilibriumIndex);
+
+// OUTPUT: 2
+//
+// If no equilibrium index exists, output remains -1.
+//
+// TIME: O(n)
+// SPACE: O(n)
+
+
+6. SUBARRAY SUM EQUALS K – BRUTE FORCE
+
+PROBLEM:
+
+Find the number of contiguous subarrays whose sum = K.
+
+Example:
+
+numbers = [1, 2, 3, 4, 5]
+k = 9
+
+VALID SUBARRAYS:
+
+[2, 3, 4] = 9
+[4, 5] = 9
+
+ANSWER = 2
+
+WHAT IS A CONTIGUOUS SUBARRAY?
+
+A subarray contains consecutive elements.
+
+[2, 3, 4] = Valid.
+
+[2, 4] = Not valid because 3 is missing.
+
+BRUTE FORCE LOGIC
+
+- Outer loop chooses the starting index.
+- Inner loop chooses the ending index.
+- Prefix Sum calculates the subarray sum.
+- If sum equals K, increase count.
+
+WHY NESTED LOOPS?
+
+Because we check every possible starting and ending position.
+
+CODE
+
+
+const numbers = [1, 2, 3, 4, 5];
+const k = 9;
+
+const prefix = [0];
+
+// STEP 1: Build Prefix Sum.
+for (let i = 0; i < numbers.length; i++) {
+
+    prefix[i + 1] = prefix[i] + numbers[i];
+}
+
+let count = 0;
+
+// STEP 2: Choose starting index.
+for (let i = 0; i < numbers.length; i++) {
+
+    // STEP 3: Choose ending index.
+    for (let j = i; j < numbers.length; j++) {
+
+        // Calculate sum between index i and j.
+        const subarraySum = prefix[j + 1] - prefix[i];
+
+        // Check whether sum equals K.
+        if (subarraySum === k) {
+            count++;
+        }
+    }
+}
+
+console.log(count);
+
+// OUTPUT: 2
+//
+// TIME: O(n²)
+// SPACE: O(n)
+//
+// BRUTE FORCE IS CORRECT BUT SLOW FOR LARGE ARRAYS.
+
+7. SUBARRAY SUM EQUALS K – OPTIMIZED
+
+PATTERN:
+
+PREFIX SUM + HASH MAP
+
+THIS IS THE MOST IMPORTANT CONCEPT OF DAY 16.
+
+FIRST UNDERSTAND THE MATH:
+
+We know:
+
+Current Prefix Sum - Previous Prefix Sum = K
+
+Rearrange:
+
+Previous Prefix Sum = Current Prefix Sum - K
+
+Example:
+
+Current Prefix Sum = 10
+K = 9
+
+Required Previous Prefix Sum:
+
+10 - 9 = 1
+
+If we have previously encountered prefix sum 1,the elements between those positions have a sum of 9.
+
+WHY HASH MAP?
+
+A Hash Map stores information as key-value pairs.
+
+Here:
+
+KEY = Previously encountered prefix sum.
+
+VALUE = How many times that prefix sum appeared.
+
+Example:
+
+frequency = {
+    0: 1,
+    1: 2,
+    3: 1
+}
+
+This means:
+
+Prefix sum 0 appeared once.
+Prefix sum 1 appeared twice.
+Prefix sum 3 appeared once.
+
+WHY DO WE STORE FREQUENCY?
+
+The same prefix sum can appear multiple times.
+
+Each occurrence can represent a different valid subarray.
+
+IMPORTANT:
+
+frequency[0] = 1;
+
+WHY?
+
+It represents the empty prefix before the array starts.
+
+This allows us to count subarrays starting from index 0.
+
+CODE: OPTIMIZED SOLUTION
+
+const numbers = [1, 2, 3, 4, 5];
+const k = 9;
+
+// Stores the current cumulative sum.
+let sum = 0;
+
+// Counts the valid subarrays.
+let count = 0;
+
+// Stores previous prefix sums and their frequencies.
+const frequency = {};
+
+// Empty prefix has appeared once.
+// Important for subarrays starting at index 0.
+frequency[0] = 1;
+
+// Traverse the array only once.
+for (let i = 0; i < numbers.length; i++) {
+
+    // STEP 1:
+    // Add current element to running sum.
+    sum += numbers[i];
+
+    // STEP 2:
+    // Find the previous prefix sum needed
+    // to make the subarray sum equal to K.
+    const required = sum - k;
+
+    // STEP 3:
+    // Check whether the required prefix sum exists.
+    if (frequency[required] !== undefined) {
+
+        // Add its frequency because the same prefix sum
+        // may have appeared multiple times.
+        count += frequency[required];
+    }
+
+    // STEP 4:
+    // Store the current prefix sum.
+    //
+    // If it already exists, increase its frequency.
+    // Otherwise, initialize its frequency to 1.
+    frequency[sum] = (frequency[sum] || 0) + 1;
+}
+
+console.log(count);
+
+// OUTPUT: 2
+//
+// TIME: O(n) average case.
+// SPACE: O(n)
+
+
+8. UNDERSTANDING THE OPTIMIZED CODE – DRY RUN
+INPUT:
+
+numbers = [1, 2, 3, 4, 5]
+k = 9
+
+INITIAL VALUES:
+
+sum = 0
+count = 0
+
+frequency = {
+    0: 1
+}
+
+WHY 0:1?
+
+It represents the empty prefix before the first element.
+
+ITERATION 1
+
+Current element = 1
+
+sum = 0 + 1 = 1
+
+required = sum - k
+required = 1 - 9 = -8
+
+Is -8 present in frequency?
+
+NO.
+
+count = 0
+
+Store current sum:
+
+frequency = {
+    0: 1,
+    1: 1
+}
+
+ITERATION 2
+
+
+Current element = 2
+
+sum = 1 + 2 = 3
+
+required = 3 - 9 = -6
+
+Is -6 present?
+
+NO.
+
+count = 0
+
+Store current sum:
+
+frequency = {
+    0: 1,
+    1: 1,
+    3: 1
+}
+
+ITERATION 3
+
+Current element = 3
+
+sum = 3 + 3 = 6
+
+required = 6 - 9 = -3
+
+Is -3 present?
+
+NO.
+
+count = 0
+
+Store current sum:
+
+frequency = {
+    0: 1,
+    1: 1,
+    3: 1,
+    6: 1
+}
+
+ITERATION 4
+
+Current element = 4
+
+sum = 6 + 4 = 10
+
+required = 10 - 9 = 1
+
+Is 1 present?
+
+YES!
+
+frequency[1] = 1
+
+count = 0 + 1 = 1
+
+This represents:
+
+[2, 3, 4] = 9
+
+Store current sum 10.
+
+ITERATION 5
+
+Current element = 5
+
+sum = 10 + 5 = 15
+
+required = 15 - 9 = 6
+
+Is 6 present?
+
+YES!
+
+frequency[6] = 1
+
+count = 1 + 1 = 2
+
+This represents:
+
+[4, 5] = 9
+
+Store current sum 15.
+
+FINAL ANSWER
+
+count = 2
+
+Valid subarrays:
+
+[2, 3, 4]
+[4, 5]
+
+9. BRUTE FORCE VS OPTIMIZED
+
+
+BRUTE FORCE:
+
+- Uses nested loops.
+- Checks every possible subarray.
+- Time Complexity: O(n²).
+- Space Complexity: O(n) when using prefix array.
+
+OPTIMIZED:
+
+- Uses Prefix Sum + Hash Map.
+- Uses only one traversal.
+- Avoids nested loops.
+- Time Complexity: O(n) average case.
+- Space Complexity: O(n).
+
+WHY IS OPTIMIZED BETTER?
+
+Imagine an array with 100,000 elements.
+
+Brute force checks approximately billions ofpossible ranges.
+
+Optimized approach processes the array in one pass.
+
+This is why optimization matters in coding interviews.
+
+
+10. IMPORTANT EDGE CASES
+
+Always test your solutions with different inputs.
+
+1. SINGLE ELEMENT
+
+[5]
+k = 5
+
+Expected answer: 1
+
+2. NEGATIVE NUMBERS
+
+[-1, -2, 3]
+k = -3
+
+Expected answer: 1
+
+3. ALL ZEROS
+
+[0, 0, 0]
+k = 0
+
+Expected answer: 6
+
+WHY 6?
+
+[0]
+[0]
+[0]
+[0, 0]
+[0, 0]
+[0, 0, 0]
+
+4. NO VALID SUBARRAY
+
+[1, 2, 3]
+k = 10
+
+Expected answer: 0
+
+5. ENTIRE ARRAY
+
+[1, 2, 3]
+k = 6
+
+Expected answer: 1
+
+6. REPEATED PREFIX SUMS
+
+[1, -1, 1, -1]
+k = 0
+
+Expected answer: 4
+
+IMPORTANT:
+
+- Negative numbers can exist.
+- Zero can exist.
+- Prefix sums can repeat.
+- The same prefix sum can represent multiple subarrays.
+- Never assume all numbers are positive.
+
+
+11. IMPORTANT FORMULAS TO REMEMBER
+
+// 1. BUILD PREFIX SUM
+
+prefix[i + 1] = prefix[i] + numbers[i];
+
+// 2. RANGE SUM
+
+sum = prefix[right + 1] - prefix[left];
+
+// 3. EQUILIBRIUM INDEX
+
+leftSum = prefix[i];
+
+rightSum = totalSum - prefix[i + 1];
+
+// 4. SUBARRAY SUM EQUALS K
+
+required = currentPrefixSum - k;
+
+// 5. HASH MAP FREQUENCY UPDATE
+
+frequency[sum] = (frequency[sum] || 0) + 1;
+
+12. WHEN TO USE PREFIX SUM?
+
+Use Prefix Sum when:
+
+1. Finding the sum of a particular range.
+2. Answering multiple range sum queries.
+3. Finding equilibrium index.
+4. Finding contiguous subarrays with a particular sum.
+5. Working with cumulative calculations.
+
+IMPORTANT DISTINCTION:
+
+PREFIX SUM:
+Useful when previous cumulative calculations can help answer future questions.
+
+SLIDING WINDOW:
+Useful when maintaining a moving window over a contiguous part of an array.
+
+HASH MAP:
+Useful when storing and retrieving information quickly using keys.
+*/
