@@ -843,3 +843,136 @@ function maxConsecutiveOnes(numbers, k) {
   return maxLength;
 }
 console.log(maxConsecutiveOnes([1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0], 2)); // 6
+
+// DAY 16: PREFIX SUM + HASH MAP
+
+// 1. Build Prefix Sum — O(n) Time, O(n) Space
+{
+  const numbers = [2, 4, 6, 8, 10];
+  const prefix = [];
+  let sum = 0;
+
+  for (let i = 0; i < numbers.length; i++) {
+    sum += numbers[i];
+    prefix[i] = sum;
+  }
+
+  console.log(prefix); // [2, 6, 12, 20, 30]
+}
+
+// 2. Prefix Sum with Initial Zero — O(n) Time, O(n) Space
+{
+  const numbers = [2, 4, 6, 8];
+  const prefix = [0];
+
+  for (let i = 0; i < numbers.length; i++) {
+    prefix[i + 1] = prefix[i] + numbers[i];
+  }
+
+  console.log(prefix); // [0, 2, 6, 12, 20]
+}
+
+// 3. Single Range Sum Query — O(n) Build, O(1) Query
+{
+  const numbers = [2, 4, 6, 8, 10];
+  const left = 1;
+  const right = 3;
+  const prefix = [0];
+
+  for (let i = 0; i < numbers.length; i++) {
+    prefix[i + 1] = prefix[i] + numbers[i];
+  }
+
+  const sum = prefix[right + 1] - prefix[left];
+  console.log(sum); // 18
+}
+
+// 4. Multiple Range Sum Queries — O(n + q) Time, O(n) Space
+{
+  const numbers = [1, 2, 3, 4, 5];
+  const queries = [
+    [0, 2],
+    [1, 3],
+    [2, 4]
+  ];
+  const prefix = [0];
+
+  for (let i = 0; i < numbers.length; i++) {
+    prefix[i + 1] = prefix[i] + numbers[i];
+  }
+
+  for (let i = 0; i < queries.length; i++) {
+    const left = queries[i][0];
+    const right = queries[i][1];
+    console.log(prefix[right + 1] - prefix[left]); // 6, 9, 12
+  }
+}
+
+// 5. Equilibrium Index (leftSum === rightSum) — O(n) Time, O(n) Space
+{
+  const numbers = [1, 3, 5, 2, 2];
+  const prefix = [0];
+
+  for (let i = 0; i < numbers.length; i++) {
+    prefix[i + 1] = prefix[i] + numbers[i];
+  }
+
+  const totalSum = prefix[numbers.length];
+  let equilibriumIndex = -1;
+
+  for (let i = 0; i < numbers.length; i++) {
+    const leftSum = prefix[i];
+    const rightSum = totalSum - prefix[i + 1];
+
+    if (leftSum === rightSum) {
+      equilibriumIndex = i;
+      break;
+    }
+  }
+
+  console.log(equilibriumIndex); // 2
+}
+
+// 6. Subarray Sum Equals K (Brute Force) — O(n²) Time, O(n) Space
+{
+  const numbers = [1, 2, 3, 4, 5];
+  const k = 9;
+  const prefix = [0];
+
+  for (let i = 0; i < numbers.length; i++) {
+    prefix[i + 1] = prefix[i] + numbers[i];
+  }
+
+  let count = 0;
+  for (let i = 0; i < numbers.length; i++) {
+    for (let j = i; j < numbers.length; j++) {
+      if (prefix[j + 1] - prefix[i] === k) {
+        count++;
+      }
+    }
+  }
+
+  console.log(count); // 2
+}
+
+// 7. Subarray Sum Equals K (Optimized) — O(n) Time, O(n) Space
+{
+  const numbers = [1, 2, 3, 4, 5];
+  const k = 9;
+  let sum = 0;
+  let count = 0;
+  const frequency = { 0: 1 }; // Handles subarrays starting at index 0
+
+  for (let i = 0; i < numbers.length; i++) {
+    sum += numbers[i];
+    const required = sum - k;
+
+    if (frequency[required] !== undefined) {
+      count += frequency[required];
+    }
+
+    frequency[sum] = (frequency[sum] || 0) + 1;
+  }
+
+  console.log(count); // 2
+}
