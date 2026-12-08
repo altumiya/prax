@@ -745,3 +745,101 @@ console.log(secondRepeat !== undefined ? Number(secondRepeat) : undefined); // 3
 
   console.log(averages); // [3, 5, 7, 9]
 }
+
+// DAY 15 – VARIABLE SIZE SLIDING WINDOW
+// right -> expands window | left -> shrinks window
+// while -> restores validity | length = right - left + 1
+// Time: O(n) | Space: O(1) or O(k) for frequency map
+
+// 1. MINIMUM SUBARRAY SUM >= TARGET
+// Shrink while valid to find shortest length
+function minSubarraySum(numbers, target) {
+  let left = 0;
+  let windowSum = 0;
+  let minLength = numbers.length + 1;
+
+  for (let right = 0; right < numbers.length; right++) {
+    windowSum += numbers[right];
+
+    while (windowSum >= target) {
+      let currentLength = right - left + 1;
+      if (currentLength < minLength) minLength = currentLength;
+
+      windowSum -= numbers[left];
+      left++;
+    }
+  }
+
+  return minLength > numbers.length ? 0 : minLength;
+}
+console.log(minSubarraySum([2, 1, 5, 1, 3, 2], 7)); // 3
+
+// 2. LONGEST SUBARRAY SUM <= TARGET
+// Shrink when violated (windowSum > target)
+function maxSubarraySum(numbers, target) {
+  let left = 0;
+  let windowSum = 0;
+  let maxLength = 0;
+
+  for (let right = 0; right < numbers.length; right++) {
+    windowSum += numbers[right];
+
+    while (windowSum > target) {
+      windowSum -= numbers[left];
+      left++;
+    }
+
+    let currentLength = right - left + 1;
+    if (currentLength > maxLength) maxLength = currentLength;
+  }
+
+  return maxLength;
+}
+console.log(maxSubarraySum([2, 1, 5, 1, 3, 2], 7)); // 3
+
+// 3. LONGEST SUBSTRING WITHOUT DUPLICATES
+// Shrink when duplicate frequency > 1
+function longestUniqueSubstring(str) {
+  let left = 0;
+  let maxLength = 0;
+  const charCount = {};
+
+  for (let right = 0; right < str.length; right++) {
+    let char = str[right];
+    charCount[char] = (charCount[char] || 0) + 1;
+
+    while (charCount[char] > 1) {
+      charCount[str[left]]--;
+      left++;
+    }
+
+    let currentLength = right - left + 1;
+    if (currentLength > maxLength) maxLength = currentLength;
+  }
+
+  return maxLength;
+}
+console.log(longestUniqueSubstring("abcabcbb")); // 3
+
+// 4. MAXIMUM CONSECUTIVE ONES III (AT MOST K FLIPS)
+// Shrink when zeroCount > k
+function maxConsecutiveOnes(numbers, k) {
+  let left = 0;
+  let zeroCount = 0;
+  let maxLength = 0;
+
+  for (let right = 0; right < numbers.length; right++) {
+    if (numbers[right] === 0) zeroCount++;
+
+    while (zeroCount > k) {
+      if (numbers[left] === 0) zeroCount--;
+      left++;
+    }
+
+    let currentLength = right - left + 1;
+    if (currentLength > maxLength) maxLength = currentLength;
+  }
+
+  return maxLength;
+}
+console.log(maxConsecutiveOnes([1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0], 2)); // 6
