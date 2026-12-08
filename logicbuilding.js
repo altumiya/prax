@@ -6128,3 +6128,276 @@ console.log(Number(secondRepeat));
 // 10. Average = sum / k.
 // 11. Fixed-size Sliding Window generally takes O(n) time.
 // 12. Always dry-run your code.
+
+// DAY 15 – VARIABLE SIZE SLIDING WINDOW
+
+// 1. WHAT IS SLIDING WINDOW?
+// Sliding Window is a DSA technique used to solve problems involving continuous (contiguous) subarrays or substrings.
+
+// Instead of repeatedly calculating from scratch,we maintain a window and update it as we move.
+
+// There are TWO main types:
+
+// A. FIXED SIZE SLIDING WINDOW
+// - Window size is already given (k).
+// - Window always contains exactly k elements.
+// - Example: Maximum sum of k consecutive elements.
+
+// B. VARIABLE SIZE SLIDING WINDOW
+// - Window size is not fixed.
+// - Window expands and shrinks depending on a condition.
+// - Example: Longest subarray with sum <= target.
+
+
+// 2. VARIABLE SIZE SLIDING WINDOW
+
+// TWO POINTERS:
+
+// left  = Starting point of the window.
+// right = Ending point of the window.
+
+// right moves forward to EXPAND the window.
+// left moves forward to SHRINK the window.
+//
+// windowsum / zeroCount / charCount:
+// Variables used to maintain information about
+// the current window.
+
+// maxLength = Stores the longest valid window.
+// minLength = Stores the shortest valid window.
+
+// Current window length:
+// right - left + 1
+
+// 3. MINIMUM SUBARRAY SUM >= TARGET
+
+// Problem:
+// Find the minimum length of a continuous subarray whose sum is greater than or equal to target.
+
+// LOGIC:
+
+// 1. Expand window using right.
+// 2. Add numbers[right] to windowsum.
+// 3. When windowsum >= target:
+//    - Calculate current window length.
+//    - Update minimum length.
+//    - Remove numbers[left].
+//    - Move left forward.
+// 4. Repeat shrinking while condition is satisfied.
+// 5. If no valid window exists, return 0.
+
+// IMPORTANT:
+// Use >= because the sum can be exactly equal to the target.
+
+// Initialize minimum length:
+// let minLength = numbers.length + 1;
+
+// 4. LONGEST SUBARRAY SUM <= TARGET
+
+// Problem:
+// Find the longest continuous subarray whose sum is less than or equal to target.
+
+// LOGIC:
+
+// 1. Expand window using right.
+// 2. Add numbers[right] to windowsum.
+// 3. If windowsum > target:
+//    - Remove numbers[left].
+//    - Move left forward.
+// 4. Repeat until windowsum <= target.
+// 5. Calculate current window length.
+// 6. Update maximum length.
+
+// IMPORTANT:
+// We shrink only when the condition is violated.
+
+// Use:
+// while (windowsum > target)
+
+// 5. LONGEST SUBSTRING WITHOUT DUPLICATES
+
+// Problem:
+// Find the longest substring without repeating characters.
+
+// Example:
+// "abcabcbb"
+
+// Answer: 3
+// Longest substring: "abc"
+
+// LOGIC:
+
+// 1. Expand window using right.
+// 2. Get the current character.
+// 3. Store its frequency in an object.
+// 4. If its frequency becomes greater than 1:
+//    - Shrink window using left.
+//    - Decrease the frequency of outgoing characters.
+// 5. Continue until the duplicate disappears.
+// 6. Calculate current window length.
+// 7. Update maximum length.
+
+// IMPORTANT:
+// Use a frequency object to track characters.
+// charCount[character] = frequency
+
+// Use while instead of if because removing one character might not always make the window valid.
+
+// 6. MAXIMUM CONSECUTIVE ONES III
+
+// Problem:
+// Given an array containing 0s and 1s,
+// find the maximum consecutive ones possible after flipping at most k zeros.
+
+// Example:
+// [1,1,1,0,0,0,1,1,1,1,0]
+// k = 2
+// Answer: 6
+
+// LOGIC:
+
+// 1. Expand window using right.
+// 2. If numbers[right] === 0:
+//    - Increase zeroCount.
+// 3. If zeroCount > k:
+//    - Check numbers[left].
+//    - If it is 0, decrease zeroCount.
+//    - Move left forward.
+// 4. Calculate current window length.
+// 5. Update maxLength.
+
+// IMPORTANT:
+// We don't actually change zeros into ones.
+// We only count how many zeros exist in the window.
+
+// A valid window can contain:
+// - Zero zeros.
+// - One zero.
+// - At most k zeros.
+
+// 7. WHY DO WE USE WHILE IN SLIDING WINDOW?
+
+// IF:
+// Checks the condition only once.
+
+// WHILE:
+// Keeps checking until the condition becomes valid.
+
+// Example:
+//
+// while (windowsum > target) {
+//     windowsum -= numbers[left];
+//     left++;
+// }
+
+// We may need to remove multiple elements before the window becomes valid.
+
+// Remember:
+// WHILE is commonly used to maintain window validity.
+
+// 8. TRACKING SUBARRAY / SUBSTRING
+
+// To remember the actual longest or shortest window:
+
+// let bestStart = 0;
+// let bestEnd = -1;
+
+// Whenever we find a better window:
+
+// bestStart = left;
+// bestEnd = right;
+
+// To calculate its length:
+
+// right - left + 1
+
+// To retrieve the elements, loop from bestStart to bestEnd.
+
+// For strings, use:
+// longestSubstring += str[i];
+
+// 9. TIME AND SPACE COMPLEXITY
+
+// Sliding Window generally takes O(n) time.
+
+// WHY?
+// - right visits each element once.
+// - left also moves forward and visits each element
+//   at most once.
+// - Therefore, we don't repeatedly process elements.
+
+// Space Complexity:
+
+// O(1):
+// When using only a fixed number of variables.
+
+// O(k):
+// When maintaining a frequency structure containing
+// up to k distinct elements.
+
+// O(n):
+// When storing the resulting subarray or substring.
+
+// 10. IMPORTANT EDGE CASES
+
+// Always consider:
+// 1. Empty array or string.
+// 2. Single element.
+// 3. Target greater than total array sum.
+// 4. Target equal to an element.
+// 5. No valid subarray.
+// 6. Entire array is the answer.
+// 7. Multiple windows have the same length.
+// 8. k = 0.
+// 9. All elements are zeros.
+// 10. All elements are ones.
+// 11. Duplicate characters.
+// 12. All characters are unique.
+
+// IMPORTANT LIMITATION:
+// Sum-based sliding window problems generally require non-negative array elements.
+// Negative numbers can break the normal expand/shrink logic because removing an element may increase the window sum.
+
+// 11. HOW TO IDENTIFY VARIABLE SIZE SLIDING WINDOW
+
+// Look for these problem statements:
+
+// - Longest continuous subarray.
+// - Shortest continuous subarray.
+// - Longest substring.
+// - Minimum length.
+// - Maximum length.
+// - Sum <= target.
+// - Sum >= target.
+// - At most K zeros.
+// - No repeating characters.
+
+// Ask yourself:
+// 1. Is the problem asking about a continuous section?
+// 2. Can I expand the window using right?
+// 3. Can I restore validity by moving left?
+// 4. Do I need the minimum or maximum window?
+
+// If these conditions fit, sliding window might be an appropriate approach.
+
+// DAY 15 FINAL TAKEAWAY
+
+// FIXED SIZE:
+// Window size remains constant.
+
+// VARIABLE SIZE:
+// Window size changes dynamically.
+
+// right = EXPAND
+// left  = SHRINK
+
+// while = Maintain window validity.
+
+// right - left + 1 = Current window length.
+
+// maxLength = Longest valid window.
+// minLength = Shortest valid window.
+
+// Most importantly:
+// Understand WHEN to expand and WHEN to shrink.
+// Don't memorise the code. Understand the condition.
