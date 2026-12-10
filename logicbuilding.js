@@ -2309,3 +2309,331 @@ function has finished executing.
 
 Closures are useful for maintaining state, data privacy,callbacks, and event handling.
 */
+
+// DAY 5 – OBJECTS, REFERENCES, THIS, NEW, PROTOTYPES & OOP (COMPLETE NOTES)
+
+// 1. OBJECTS (Think: A Contact Card)
+// - An object groups related data using key: value pairs.
+// - Keys are labels (properties), values are the actual data.
+
+// const user = {
+//   name: "Rahul",
+//   age: 25
+// };
+
+// user.name;            // Read using dot (most common)
+// user["age"];          // Read using brackets (useful when key is in a variable)
+// user.city = "Mumbai"; // Add a new property
+// user.age = 26;        // Update an existing property
+// delete user.city;     // Delete a property
+
+// - IMPORTANT: "const" locks the variable, NOT the data inside the object.
+//   user.age = 30;  // Allowed (editing inside the card)
+//   user = {};      // Error! (cannot replace the whole card)
+
+// [BONUS - VERY COMMON IN MERN]
+// Object Destructuring (quick way to pull values out):
+// const { name, age } = user; // name = "Rahul", age = 26
+
+// Useful Built-in Object Helpers:
+// Object.keys(user);    // ["name", "age"]          -> array of all keys
+// Object.values(user);  // ["Rahul", 26]            -> array of all values
+// Object.entries(user); // [["name","Rahul"], ...]  -> array of [key, value] pairs
+
+
+// 2. OBJECT REFERENCES (Think: Sharing a Google Doc Link)
+// const a = { name: "Rahul" };
+// const b = a;
+
+// b.name = "Amit";
+// console.log(a.name); // "Amit"
+
+// - Writing "b = a" does NOT create a second copy of the object.
+// - Both "a" and "b" point to the EXACT SAME object in memory.
+// - Changing the object through "b" changes it for "a" too.
+
+// [GOTCHA] Comparing two objects checks their LINK, not their content:
+// console.log({ a: 1 } === { a: 1 }); // false (two separate objects in memory)
+// console.log(a === b);               // true  (both point to the same link)
+
+
+// 3. SHALLOW COPY vs DEEP COPY (Think: Photocopying a Folder)
+// const user1 = {
+//   name: "Rahul",
+//   address: { city: "Mumbai" } // Nested object inside user1
+// };
+
+// SHALLOW COPY ({ ...spread }):
+// const user2 = { ...user1 };
+// user2.name = "Amit";          // Safe: top-level property was copied
+// user2.address.city = "Pune";  // Danger: nested folder is still a shared link!
+
+// console.log(user1.name);         // "Rahul" (unchanged)
+// console.log(user1.address.city); // "Pune"  (accidentally changed!)
+
+// - Shallow copy = photocopying ONLY the front page of a folder.
+//   Top details are separate, but inner folders are still shared links.
+
+// DEEP COPY (structuredClone):
+// const copy = structuredClone(user1);
+// copy.address.city = "Delhi";
+// console.log(user1.address.city); // Still "Mumbai" (100% independent!)
+
+// - Deep copy = photocopying the ENTIRE folder and every page inside it.
+// - Note: structuredClone works on data (objects, arrays, dates), NOT functions.
+
+
+// 4. THIS KEYWORD (Think: The word "I" — depends on who is speaking)
+// const user = {
+//   name: "Rahul",
+//   greet() {
+//     console.log(this.name);
+//   }
+// };
+
+// user.greet(); // "Rahul"
+
+// - Rule of thumb: Look at what is to the LEFT of the dot.
+//   "user.greet()" -> "user" is on the left, so "this" = user.
+
+// [COMMON TRAP] Regular Function vs Arrow Function:
+// const person = {
+//   name: "Rahul",
+//   regularGreet: function () {
+//     console.log(this.name); // "Rahul" -> gets its own "this" from person
+//   },
+//   arrowGreet: () => {
+//     console.log(this.name); // undefined -> arrow functions DO NOT have their own "this"
+//   }                         // They borrow "this" from the outer scope (window/global).
+// };
+
+// - Tip: Never use arrow functions as top-level object methods if you need "this".
+// - DO use arrow functions INSIDE methods (like inside setTimeout) so they keep the parent method's "this".
+
+
+// 5. CONSTRUCTOR FUNCTIONS (Think: A Cookie Cutter / Blueprint)
+// function User(name) {
+//   this.name = name;
+// }
+
+// const user1 = new User("Rahul");
+// const user2 = new User("Amit");
+
+// - Blueprint to stamp out many similar objects without repeating yourself.
+// - By convention, constructor names always start with a Capital Letter.
+
+
+// 6. WHAT DOES "new" DO? (Think: The Factory Worker)
+// const user = new User("Rahul");
+
+// Putting "new" in front automatically does 4 invisible steps:
+// 1. Creates a brand-new empty object: {}
+// 2. Connects it to User's shared toolbox (User.prototype)
+// 3. Runs User("Rahul") with "this" pointing to that new empty object
+// 4. Automatically returns the finished object to you
+
+// [GOTCHA] What if you forget "new"?
+// const badUser = User("Rahul"); // Returns undefined! (And throws error in strict mode)
+// - Exception: If a constructor manually returns another object, JS returns that instead.
+
+
+// 7. PROTOTYPES (Think: A Shared Family Toolbox)
+// function User(name) {
+//   this.name = name;
+// }
+
+// User.prototype.greet = function () {
+//   console.log("Hello", this.name);
+// };
+
+// const user1 = new User("Rahul");
+// const user2 = new User("Amit");
+
+// user1.greet(); // Hello Rahul
+// user2.greet(); // Hello Amit
+// console.log(user1.greet === user2.greet); // true (exact same function!)
+
+// - Giving 1,000 users their own copy of greet() wastes memory.
+// - Instead, JS puts greet() in ONE shared toolbox (User.prototype).
+// - PROTOTYPE CHAIN: When you call user1.greet():
+//   Step 1: JS checks inside user1 -> not found.
+//   Step 2: JS checks User.prototype -> found! Runs it.
+//   Step 3: If still not found, checks Object.prototype -> then null (stops).
+// - Object.getPrototypeOf(user1) lets you inspect user1's linked toolbox.
+
+
+// 8. OOP – OBJECT-ORIENTED PROGRAMMING (With Code Examples!)
+// OOP organizes code around real-world objects using 4 core principles:
+
+// --- 1. ENCAPSULATION (Think: Medicine Capsule / Locked Safe) ---
+// Keep data + methods together, and lock sensitive fields with "#" so
+// outside code can't accidentally mess them up.
+
+// class BankAccount {
+//   #balance = 0; // Private field (hidden from outside)
+//
+//   deposit(amount) {
+//     if (amount > 0) this.#balance += amount;
+//   }
+//
+//   getBalance() {
+//     return this.#balance;
+//   }
+// }
+//
+// const acc = new BankAccount();
+// acc.deposit(500);
+// console.log(acc.getBalance()); // 500
+// // acc.#balance = 999999;      // Error! Cannot touch private field directly.
+
+
+// --- 2. INHERITANCE (Think: Parent -> Child) ---
+// A child class reuses properties and methods from a parent class.
+
+// class Animal {
+//   eat() {
+//     console.log("Eating...");
+//   }
+// }
+//
+// class Dog extends Animal {
+//   bark() {
+//     console.log("Woof!");
+//   }
+// }
+//
+// const dog = new Dog();
+// dog.eat();  // Borrowed from Animal (no need to rewrite it!)
+// dog.bark(); // Dog's own method
+
+
+// --- 3. POLYMORPHISM (Think: One Button, Different Results) ---
+// Different classes share the SAME method name, but each does it its own way.
+
+// class Dog {
+//   speak() {
+//     console.log("Woof!");
+//   }
+// }
+//
+// class Cat {
+//   speak() {
+//     console.log("Meow!");
+//   }
+// }
+//
+// const pets = [new Dog(), new Cat()];
+// pets.forEach(pet => pet.speak());
+// Output:
+// Woof!
+// Meow!  (Same "speak()" call, different behavior depending on the object!)
+
+
+// --- 4. ABSTRACTION (Think: Driving a Car) ---
+// Show only the simple button to the user; hide the messy internal steps.
+
+// class Car {
+//   #checkBattery() { console.log("Battery OK"); }    // Hidden step
+//   #igniteFuel()   { console.log("Fuel ignited"); }  // Hidden step
+//
+//   start() {
+//     this.#checkBattery();
+//     this.#igniteFuel();
+//     console.log("Car is running!");
+//   }
+// }
+//
+// const myCar = new Car();
+// myCar.start(); // User only calls start() — no need to know engine details!
+
+
+// 9. CLASSES (Think: Cleaner Syntax for Constructors + Prototypes)
+// class User {
+//   constructor(name) {
+//     this.name = name;
+//   }
+//
+//   greet() {
+//     console.log("Hello", this.name);
+//   }
+// }
+
+// const user = new User("Rahul");
+// user.greet(); // Hello Rahul
+
+// - Under the hood, classes do the EXACT same thing as Topics 5 & 7.
+// - constructor() runs automatically when you use "new".
+// - Methods like greet() are automatically placed in User.prototype.
+// - Bonus: Code inside a class automatically runs in "strict mode".
+
+
+// 10. INHERITANCE – EXTENDS & SUPER (Parent & Child Blueprints)
+// class User {
+//   constructor(name) {
+//     this.name = name;
+//   }
+//   greet() {
+//     console.log("Hello", this.name);
+//   }
+// }
+
+// class Admin extends User {
+//   constructor(name, role) {
+//     super(name);      // Step 1: Run parent (User) constructor first
+//     this.role = role; // Step 2: Add extra Admin-only property
+//   }
+//
+//   greet() {
+//     super.greet();    // Optional: call parent's greet() first
+//     console.log("Role:", this.role);
+//   }
+// }
+
+// const admin = new Admin("Rahul", "Manager");
+// admin.greet(); // Hello Rahul  ->  Role: Manager
+
+// - "extends" creates a child class that inherits from the parent.
+// - "super()" calls the parent constructor.
+// - RULE: Always call super() BEFORE using "this" in a child constructor
+//   (build the ground floor before adding the second floor).
+
+
+// 11. STATIC METHODS (Think: Factory Tool, Not Product Feature)
+// class User {
+//   constructor(email) {
+//     this.email = email;
+//   }
+//
+//   // Utility helper that belongs to the User blueprint itself
+//   static isValidEmail(email) {
+//     return email.includes("@");
+//   }
+// }
+
+// console.log(User.isValidEmail("rahul@mail.com")); // true (called on Class)
+// const u = new User("rahul@mail.com");
+// // u.isValidEmail("rahul@mail.com");              // Error! Not on instances.
+
+// - Static methods are great for helper/utility functions related to the class
+//   (just like Math.random() or Array.isArray() in built-in JavaScript).
+// static lets you call a method directly on the Class without creating an object first (it is NOT for privacy).
+
+
+// 12. REAL-WORLD MERN APPLICATION (Why You Actually Need This)
+// - MongoDB / Express / Node: Every document (user, order, product) is an Object.
+// - Mongoose Models use classes & static/instance methods under the hood.
+// - REACT STATE RULE (Super Important!):
+//   React only re-renders the screen when an object's REFERENCE (link) changes.
+//
+//   // BAD (Direct mutation -> same link -> React ignores it, screen won't update!):
+//   user.name = "Amit";
+//   setUser(user);
+//
+//   // GOOD (Shallow copy -> brand-new link -> React updates the screen!):
+//   setUser({ ...user, name: "Amit" });
+//
+//   // GOOD FOR NESTED OBJECTS (Copy outer + inner object):
+//   setUser({
+//     ...user,
+//     address: { ...user.address, city: "Pune" }
+//   });
