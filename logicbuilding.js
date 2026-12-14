@@ -2998,3 +2998,226 @@ KEY TAKEAWAYS
 - Debugging requires understanding WHY, not guessing WHAT the output will be.
 
 */
+
+
+/*
+       MERN EXPERIENCED DEVELOPER – DAY 8
+          DOM, EVENTS & EVENT DELEGATION
+
+1. DOM (DOCUMENT OBJECT MODEL)
+- DOM represents HTML as a tree of objects.
+- Browser creates the DOM from HTML.
+- JavaScript uses DOM to access and modify HTML.
+- DOM is a browser API, not a JavaScript language feature.
+
+HTML:
+<body>
+    <div id="parent">
+        <h1>Hello</h1>
+        <button>Click</button>
+    </div>
+</body>
+
+DOM TREE:
+Document
+  └── HTML
+       └── BODY
+            └── DIV
+                 ├── H1
+                 └── BUTTON
+
+
+2. SELECTING ELEMENTS
+
+document.getElementById("heading");
+// Selects element by ID.
+
+document.querySelector(".box");
+// Returns first matching CSS selector.
+
+document.querySelectorAll(".box");
+// Returns all matching elements in a static NodeList.
+
+document.getElementsByClassName("box");
+// Returns a live HTMLCollection.
+
+document.getElementsByTagName("p");
+// Returns a live HTMLCollection.
+
+IMPORTANT:
+- querySelector() = First matching element.
+- querySelectorAll() = All matching elements.
+- NodeList and HTMLCollection are different.
+
+
+3. CHANGING CONTENT AND STYLES
+
+element.textContent = "Hello";
+// Changes text content.
+
+element.innerHTML = "<span>Hello</span>";
+// Changes HTML content.
+
+element.innerText = "Hello";
+// Changes rendered text.
+
+element.style.color = "red";
+// Changes inline CSS.
+
+element.classList.add("active");
+// Adds class.
+
+element.classList.remove("active");
+// Removes class.
+
+element.classList.toggle("active");
+// Adds or removes class.
+
+element.classList.contains("active");
+// Checks whether class exists.
+
+IMPORTANT:
+- textContent treats content as text.
+- innerHTML parses HTML.
+- Never insert untrusted user input directly using innerHTML.It can introduce XSS vulnerabilities.
+
+
+4. DOM MANIPULATION
+
+const div = document.createElement("div");
+// Creates a new element.
+
+div.textContent = "Hello";
+// Adds text.
+
+document.body.appendChild(div);
+// Adds element to DOM.
+
+parent.insertBefore(div, heading);
+// Inserts before another element.
+
+div.remove();
+// Removes element.
+
+oldElement.replaceWith(newElement);
+// Replaces an element.
+
+IMPORTANT:
+DOM manipulation means creating, modifying,inserting and removing HTML elements.
+
+
+5. DOM TRAVERSAL
+
+element.parentElement;
+// Gets parent element.
+
+element.children;
+// Gets child elements (HTMLCollection).
+
+element.firstElementChild;
+// Gets first child element.
+
+element.lastElementChild;
+// Gets last child element.
+
+element.nextElementSibling;
+// Gets next sibling element.
+
+element.previousElementSibling;
+// Gets previous sibling element.
+
+element.closest(".container");
+// Finds nearest matching ancestor, including itself.
+
+
+6. EVENTS
+
+An event is an action detected by the browser.
+
+Examples:
+- click
+- input
+- change
+- submit
+- keydown
+- mouseover
+- DOMContentLoaded
+
+Events allow JavaScript to respond to user actions.
+
+
+7. EVENT LISTENERS
+
+const button = document.querySelector("#btn");
+
+button.addEventListener("click", function() {
+    console.log("Clicked");
+});
+
+// addEventListener() attaches an event handler.
+// Multiple listeners can be attached to an element.
+// Prefer it over inline HTML event handlers.
+
+
+// Removing event listener:
+
+function handleClick() {
+    console.log("Clicked");
+}
+
+button.addEventListener("click", handleClick);
+button.removeEventListener("click", handleClick);
+
+// Same function reference is required for removal.
+
+
+8. EVENT OBJECT
+---------------
+
+button.addEventListener("click", function(event) {
+
+    console.log(event);
+    // Complete event information.
+
+    console.log(event.type);
+    // Event type: click.
+
+    console.log(event.target);
+    // Actual element where event originated.
+
+    console.log(event.currentTarget);
+    // Element whose listener is currently executing.
+
+});
+
+IMPORTANT:
+target = Actual event origin.
+currentTarget = Element handling the event.
+
+
+9. EVENT BUBBLING
+
+- Event travels from target towards ancestors.
+- Default behaviour for most commonly used events.
+
+HTML:
+<div id="parent">
+    <button id="child">Click</button>
+</div>
+
+parent.addEventListener("click", () => {
+    console.log("Parent");
+});
+
+child.addEventListener("click", () => {
+    console.log("Child");
+});
+
+// Clicking child:
+
+// OUTPUT:
+// Child
+// Parent
+
+FLOW:
+Child → Parent → Body → HTML → Document
