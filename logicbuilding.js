@@ -3221,3 +3221,235 @@ child.addEventListener("click", () => {
 
 FLOW:
 Child → Parent → Body → HTML → Document
+
+10. EVENT CAPTURING
+
+- Event travels from outer ancestors towards target.
+- Enabled using the third addEventListener argument: true.
+
+parent.addEventListener("click", () => {
+    console.log("Parent");
+}, true);
+
+// Capturing: Parent → Child
+// Bubbling: Child → Parent
+
+
+11. EVENT PROPAGATION
+
+Event propagation describes how events travel through the DOM during capturing, target and bubbling phases.
+
+event.preventDefault();
+// Prevents default browser behaviour.
+// Example: Prevent form submission or link navigation.
+
+event.stopPropagation();
+// Stops further propagation to ancestors.
+// Does not stop the current callback from executing.
+
+event.stopImmediatePropagation();
+// Also prevents other listeners on the same element
+// from executing after it is called.
+
+IMPORTANT:
+preventDefault() and stopPropagation() are different.
+
+
+12. EVENT DELEGATION
+
+- Instead of attaching listeners to every child,
+  attach one listener to their common parent.
+- Uses event bubbling.
+- Useful for dynamically added elements.
+
+WITHOUT DELEGATION:
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        console.log("Clicked");
+    });
+});
+
+WITH DELEGATION:
+
+const parent = document.querySelector("#parent");
+
+parent.addEventListener("click", (event) => {
+
+    if (event.target.closest(".btn")) {
+        console.log("Button clicked");
+    }
+
+});
+
+BENEFITS:
+- Fewer event listeners.
+- Centralized event handling.
+- Handles dynamically added children.
+- Useful for lists, tables and e-commerce products.
+
+
+13. matches() VS closest()
+
+event.target.matches(".btn");
+// Checks whether the element itself matches .btn.
+
+event.target.closest(".btn");
+// Finds nearest matching ancestor, including itself.
+
+IMPORTANT:
+Use closest() when nested elements are involved.
+
+Example:
+
+<button class="btn">
+    <span>Click</span>
+</button>
+
+// Clicking span:
+// target = span.
+
+// matches(".btn") = false.
+// closest(".btn") = button.
+
+
+14. DYNAMIC ELEMENTS
+
+const list = document.querySelector("#list");
+
+list.addEventListener("click", (event) => {
+
+    if (event.target.matches("li")) {
+        console.log(event.target.textContent);
+    }
+
+});
+
+// Dynamically adding another li will still work.
+// Why?
+// Its click bubbles up to the existing parent listener.
+
+IMPORTANT:
+Direct listeners attached to replaced DOM elements can be lost when innerHTML replaces those elements.
+// Delegated listener on the unchanged parent survives.
+
+
+15. THIS IN EVENT LISTENERS
+
+// Normal function:
+
+button.addEventListener("click", function() {
+    console.log(this);
+});
+
+// this refers to the element on which the listener
+// is registered.
+
+// Arrow function:
+
+button.addEventListener("click", () => {
+    console.log(this);
+});
+
+// Arrow function has no own this.
+// It inherits this from its lexical scope.
+
+// Alternative:
+button.addEventListener("click", (event) => {
+    console.log(event.currentTarget);
+});
+
+
+16. DOMCONTENTLOADED
+
+document.addEventListener("DOMContentLoaded", () => {
+    console.log("HTML completely parsed");
+});
+
+// Fires after HTML parsing and DOM construction.
+// Does not wait for all images and other resources.
+
+IMPORTANT:
+Useful when JavaScript needs to access HTML elements
+after the DOM has been constructed.
+
+
+17. PRACTICAL DEBUGGING LESSONS
+
+// ERROR 1:
+products.addEventListener("click", handler);
+// ReferenceError if products is not declared.
+
+// FIX:
+const products = document.querySelector("#products");
+
+// ERROR 2:
+if (event.target.classList.contains("add")) {
+    console.log("Added");
+}
+
+// Clicking a nested span will not satisfy this condition.
+
+// FIX:
+if (event.target.closest(".add")) {
+    console.log("Added");
+}
+
+// ERROR 3:
+// stopPropagation() does not terminate the current
+// event callback. Remaining statements still execute.
+
+
+                  INTERVIEW QUICK REVISION
+
+1. What is DOM?
+   Browser representation of HTML as objects.
+
+2. What is event bubbling?
+   Event travels from child to parent.
+
+3. What is event capturing?
+   Event travels from parent to child.
+
+4. What is event delegation?
+   One parent listener handles child events.
+
+5. Why does event delegation work?
+   Because of event bubbling.
+
+6. target vs currentTarget?
+   Origin element vs listener element.
+
+7. matches() vs closest()?
+   Checks itself vs finds nearest matching ancestor.
+
+8. preventDefault() vs stopPropagation()?
+   Stops default behaviour vs stops propagation.
+
+9. Does stopPropagation() stop current callback?
+   No.
+
+10. Why use closest()?
+    To handle clicks on nested elements.
+
+11. Why use addEventListener()?
+    Flexible event handling without inline handlers.
+
+12. What is DOMContentLoaded?
+    Event fired after HTML parsing and DOM construction.
+
+KEY TAKEAWAYS
+
+- DOM connects JavaScript with HTML.
+- Events allow interaction with web pages.
+- Bubbling travels upward.
+- Capturing travels downward.
+- Delegation uses bubbling.
+- target identifies the event origin.
+- currentTarget identifies the listener element.
+- closest() handles nested elements.
+- stopPropagation() stops further propagation.
+- Arrow functions inherit this.
+- DOMContentLoaded helps safely access parsed HTML.
+
+*/
