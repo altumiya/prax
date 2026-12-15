@@ -3453,3 +3453,144 @@ KEY TAKEAWAYS
 - DOMContentLoaded helps safely access parsed HTML.
 
 */
+
+// MERN EXPERIENCED DEVELOPER – DAY 9
+// MODERN JAVASCRIPT (ES6+)
+
+// 1. ES6
+// ES6 = ECMAScript 6 (2015).
+// Introduced modern features for cleaner, readable and maintainable JS.
+
+// 2. ARRAY DESTRUCTURING
+const numbers = [10, 20, 30, 40];
+
+const [a, , b, ...rest] = numbers;
+
+// a = 10 (index 0)
+// Skip 20 (index 1)
+// b = 30 (index 2)
+// rest = [40] (remaining elements)
+
+// 3. OBJECT DESTRUCTURING
+const user = {
+    name: "Altaf",
+    age: 30,
+    address: { city: "Mumbai" }
+};
+
+const {
+    name: username,
+    age = 25,
+    address: { city }
+} = user;
+
+// username = "Altaf" (renamed local variable)
+// age = 30 (default applies only to undefined)
+// city = "Mumbai" (nested destructuring)
+
+// 4. DESTRUCTURING DEFAULT VALUES
+const { country = "India" } = {};
+
+// Default applies when property is missing or undefined. Default does NOT apply to null, 0, false or "".
+
+// 5. FUNCTION PARAMETER DESTRUCTURING
+function displayUser({ name, age }) {
+    console.log(name, age);
+}
+
+displayUser({ name: "Altaf", age: 30 });
+
+// Extract object properties directly from function arguments.
+
+// 6. SPREAD OPERATOR (...)
+// Expands array elements or object properties.
+
+// Array copy
+const arr1 = [1, 2, 3];
+const arr2 = [...arr1];
+
+// Array merging
+const merged = [...arr1, 4, 5];
+
+// Object copy
+const userCopy = { ...user };
+
+// Object merging
+const updatedUser = { ...user, age: 31 };
+
+// Later properties overwrite earlier properties.
+
+// 7. SHALLOW COPY
+const original = {
+    name: "Altaf",
+    address: { city: "Mumbai" }
+};
+
+const copy = { ...original };
+
+copy.name = "Rahul";
+copy.address.city = "Delhi";
+
+// original.name = "Altaf"
+// original.address.city = "Delhi"
+
+// Primitive values are copied independently.
+// Nested objects share references.
+// Spread creates a shallow copy, NOT a deep copy.
+
+// 8. REST OPERATOR (...)
+// Collects remaining values into an array or object.
+
+const [first, ...remaining] = [10, 20, 30];
+
+// first = 10
+// remaining = [20, 30]
+
+// Object rest
+const { name, ...otherDetails } = user;
+
+// otherDetails = remaining object properties.
+
+// Function rest parameters
+function add(...numbers) {
+    return numbers.reduce((a, b) => a + b, 0);
+}
+
+// add(10, 20, 30) = 60
+
+// Rest collects remaining arguments into an actual array. Rest must be the last function parameter.
+
+// 9. SPREAD VS REST
+// Spread = Expands values.
+// Rest = Collects remaining values.
+// Same ... syntax, different purposes depending on usage.
+
+// 10. TEMPLATE LITERALS
+// Use backticks (`) instead of quotes.
+// ${} inserts variables and evaluates JS expressions.
+
+const name = "Altaf";
+const age = 30;
+
+const message = `Hello ${name}, age: ${age + 5}`;
+
+// Output: Hello Altaf, age: 35
+
+// Supports:
+// Variable interpolation
+// Calculations and expressions
+// Conditional expressions
+// Multiline strings
+
+// IMPORTANT INTERVIEW TAKEAWAYS
+
+// 1. Array destructuring is position-based.
+// 2. Object destructuring is property-name-based.
+// 3. Renaming creates a new local variable.
+// 4. Default destructuring values apply to undefined.
+// 5. Spread expands values.
+// 6. Rest collects remaining values.
+// 7. Spread creates shallow copies.
+// 8. Nested objects can share references.
+// 9. Template literals evaluate expressions inside ${}.
+// 10. These features are widely used in React and Node.js.
