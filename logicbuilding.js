@@ -3454,143 +3454,300 @@ KEY TAKEAWAYS
 
 */
 
-// MERN EXPERIENCED DEVELOPER – DAY 9
-// MODERN JAVASCRIPT (ES6+)
+// DAY 9 – ES6+, JAVASCRIPT MODULES & ERROR HANDLING
 
-// 1. ES6
-// ES6 = ECMAScript 6 (2015).
-// Introduced modern features for cleaner, readable and maintainable JS.
+// PART 1: ES6+ FEATURES
+
+
+// 1. ES6 INTRODUCTION
+
+// ES6 (ECMAScript 2015) introduced modern JavaScript features.
+// WHY: Cleaner, shorter, reusable and easier-to-maintain code.
+
+// Important features:
+// let, const, arrow functions, destructuring, spread,
+// rest, template literals, default parameters, modules,
+// promises, classes, optional chaining, etc.
 
 // 2. ARRAY DESTRUCTURING
-const numbers = [10, 20, 30, 40];
 
-const [a, , b, ...rest] = numbers;
+// WHAT: Extract array values into variables by position.
+// WHY: Avoid accessing elements individually.
 
-// a = 10 (index 0)
-// Skip 20 (index 1)
-// b = 30 (index 2)
-// rest = [40] (remaining elements)
+const colors = ["red", "green", "blue"];
+
+const [first, second, third] = colors;
+
+// first = red, second = green, third = blue
+
+// SKIP VALUES:
+const [a, , c] = colors;
+
+// DEFAULT VALUE:
+const [x, y, z, w = "black"] = colors;
+
+// REST:
+const [one, ...remaining] = colors;
+
+// SWAP VARIABLES:
+let p = 10, q = 20;
+[p, q] = [q, p];
+
+// IMPORTANT: Array destructuring is position-based.
 
 // 3. OBJECT DESTRUCTURING
+
+// WHAT: Extract object properties into variables.
+// WHY: Avoid repeatedly accessing object properties.
+
 const user = {
-    name: "Altaf",
-    age: 30,
-    address: { city: "Mumbai" }
+  name: "Altaf",
+  age: 30,
+  city: "Mumbai"
 };
 
-const {
-    name: username,
-    age = 25,
-    address: { city }
-} = user;
+const { name, age } = user;
 
-// username = "Altaf" (renamed local variable)
-// age = 30 (default applies only to undefined)
-// city = "Mumbai" (nested destructuring)
+// RENAME VARIABLE:
+const { name: username } = user;
 
-// 4. DESTRUCTURING DEFAULT VALUES
-const { country = "India" } = {};
+// Does not rename the original object property.
 
-// Default applies when property is missing or undefined. Default does NOT apply to null, 0, false or "".
+// DEFAULT VALUE:
+const { country = "India" } = user;
 
-// 5. FUNCTION PARAMETER DESTRUCTURING
+// NESTED DESTRUCTURING:
+const person = {
+  address: {
+    city: "Mumbai"
+  }
+};
+
+const { address: { city } } = person;
+
+// REST:
+const { name: userName, ...otherDetails } = user;
+
+// FUNCTION PARAMETER DESTRUCTURING:
 function displayUser({ name, age }) {
-    console.log(name, age);
+  console.log(name, age);
 }
 
-displayUser({ name: "Altaf", age: 30 });
+displayUser(user);
 
-// Extract object properties directly from function arguments.
+// IMPORTANT:
+// Object destructuring is property-name-based.
+// Defaults apply when value is undefined, not null.
 
-// 6. SPREAD OPERATOR (...)
-// Expands array elements or object properties.
+// 4. DESTRUCTURING IMPORTANT TRAPS
 
-// Array copy
-const arr1 = [1, 2, 3];
-const arr2 = [...arr1];
+// Default values apply only to undefined.
 
-// Array merging
-const merged = [...arr1, 4, 5];
+const { a: value1 = 10 } = { a: undefined }; // 10
+const { a: value2 = 10 } = { a: null };      // null
+const { a: value3 = 10 } = { a: 0 };         // 0
+const { a: value4 = 10 } = { a: false };     // false
 
-// Object copy
+// Destructuring null or undefined directly throws an error.
+
+const { name: n } = undefined; // TypeError
+
+// DEFAULT FUNCTION PARAMETERS:
+function greet(name = "Guest") {
+  console.log(name);
+}
+
+greet();          // Guest
+greet(undefined); // Guest
+greet(null);      // null
+
+// Assignment destructuring requires parentheses:
+let firstName, lastName;
+({ firstName, lastName } = {
+  firstName: "A",
+  lastName: "B"
+});
+
+// 5. SPREAD OPERATOR (...)
+
+// WHAT: Expands an iterable or object's properties.
+// WHY: Copy, merge and pass values easily.
+
+// ARRAY COPY:
+const original = [1, 2, 3];
+const copied = [...original];
+
+// ARRAY MERGE:
+const merged = [...original, 4, 5];
+
+// OBJECT COPY:
 const userCopy = { ...user };
 
-// Object merging
+// OBJECT MERGE:
 const updatedUser = { ...user, age: 31 };
 
 // Later properties overwrite earlier properties.
 
-// 7. SHALLOW COPY
-const original = {
-    name: "Altaf",
-    address: { city: "Mumbai" }
-};
-
-const copy = { ...original };
-
-copy.name = "Rahul";
-copy.address.city = "Delhi";
-
-// original.name = "Altaf"
-// original.address.city = "Delhi"
-
-// Primitive values are copied independently.
-// Nested objects share references.
-// Spread creates a shallow copy, NOT a deep copy.
-
-// 8. REST OPERATOR (...)
-// Collects remaining values into an array or object.
-
-const [first, ...remaining] = [10, 20, 30];
-
-// first = 10
-// remaining = [20, 30]
-
-// Object rest
-const { name, ...otherDetails } = user;
-
-// otherDetails = remaining object properties.
-
-// Function rest parameters
-function add(...numbers) {
-    return numbers.reduce((a, b) => a + b, 0);
+// FUNCTION ARGUMENTS:
+function add(a, b) {
+  return a + b;
 }
 
-// add(10, 20, 30) = 60
+const numbers = [10, 20];
+add(...numbers);
 
-// Rest collects remaining arguments into an actual array. Rest must be the last function parameter.
+// SHALLOW COPY:
+// Top-level values are copied.
+// Nested objects still share references.
 
-// 9. SPREAD VS REST
-// Spread = Expands values.
-// Rest = Collects remaining values.
-// Same ... syntax, different purposes depending on usage.
+const originalUser = {
+  name: "Altaf",
+  address: { city: "Mumbai" }
+};
 
-// 10. TEMPLATE LITERALS
-// Use backticks (`) instead of quotes.
-// ${} inserts variables and evaluates JS expressions.
+const copiedUser = { ...originalUser };
 
+copiedUser.name = "Ali";
+// originalUser.name remains "Altaf".
+
+copiedUser.address.city = "Delhi";
+// originalUser.address.city also becomes "Delhi".
+
+// IMPORTANT:
+// Spread does not create a deep copy.
+
+// 6. REST OPERATOR (...)
+
+// WHAT: Collects multiple values into an array or object.
+// WHY: Handle remaining values easily.
+
+// ARRAY REST:
+const [firstValue, ...restValues] = [10, 20, 30];
+
+// restValues = [20, 30]
+
+// OBJECT REST:
+const { age: userAge, ...restUser } = user;
+
+// FUNCTION REST:
+function total(...values) {
+  return values.reduce((sum, value) => sum + value, 0);
+}
+
+total(10, 20, 30); // 60
+
+// IMPORTANT:
+// Rest must be the last parameter.
+// Spread expands; rest collects.
+
+// 7. TEMPLATE LITERALS
+
+// WHAT: Strings written using backticks.
+// WHY: Easy interpolation and multiline strings.
+
+const userName = "Altaf";
+const message = `Hello ${userName}`;
+
+// EXPRESSIONS:
+const result = `Total: ${10 + 20}`;
+
+// MULTILINE:
+const details = `
+Name: ${userName}
+Age: 30
+`;
+
+// CONDITIONAL:
+const status = `Status: ${true ? "Active" : "Inactive"}`;
+
+// IMPORTANT:
+// Use ${} to insert variables or expressions.
+
+// 8. DEFAULT PARAMETERS
+
+// WHAT: Provide default values to function parameters.
+// WHY: Avoid undefined when arguments are missing.
+
+function welcome(name = "Guest") {
+  return `Welcome ${name}`;
+}
+
+welcome();          // Welcome Guest
+welcome("Altaf");   // Welcome Altaf
+welcome(undefined); // Welcome Guest
+welcome(null);      // Welcome null
+
+// Defaults also support expressions and functions.
+// Parameters are evaluated from left to right.
+
+// || VS DEFAULT PARAMETERS:
+// || replaces all falsy values.
+// Default parameters apply only to undefined.
+
+// 9. OPTIONAL CHAINING (?.)
+
+// WHAT: Safely access nested properties.
+// WHY: Prevent errors when a value is null or undefined.
+
+const customer = {
+  address: {
+    city: "Mumbai"
+  }
+};
+
+customer.address?.city;  // Mumbai
+customer.contact?.phone; // undefined
+
+// ALSO WORKS WITH ARRAYS AND FUNCTION CALLS.
+
+// IMPORTANT:
+// Checks only null and undefined.
+// Does not check all falsy values.
+
+// 10. NULLISH COALESCING (??)
+
+// WHAT: Provides fallback only for null or undefined.
+
+const count = 0;
+
+count || 10; // 10
+count ?? 10; // 0
+
+// || checks all falsy values:
+// false, 0, "", null, undefined, NaN.
+
+// ?? checks only null and undefined.
+
+// COMBINATION:
+const cityName = customer.address?.city ?? "Unknown";
+
+// IMPORTANT:
+// Cannot directly mix ?? with || or && without parentheses.
+
+// 11. ENHANCED OBJECT LITERALS
+
+// PROPERTY SHORTHAND:
 const name = "Altaf";
 const age = 30;
 
-const message = `Hello ${name}, age: ${age + 5}`;
+const personData = { name, age };
 
-// Output: Hello Altaf, age: 35
+// Same as:
+// { name: name, age: age }
 
-// Supports:
-// Variable interpolation
-// Calculations and expressions
-// Conditional expressions
-// Multiline strings
+// METHOD SHORTHAND:
+const employee = {
+  greet() {
+    return "Hello";
+  }
+};
 
-// IMPORTANT INTERVIEW TAKEAWAYS
+// COMPUTED PROPERTY:
+const key = "email";
 
-// 1. Array destructuring is position-based.
-// 2. Object destructuring is property-name-based.
-// 3. Renaming creates a new local variable.
-// 4. Default destructuring values apply to undefined.
-// 5. Spread expands values.
-// 6. Rest collects remaining values.
-// 7. Spread creates shallow copies.
-// 8. Nested objects can share references.
-// 9. Template literals evaluate expressions inside ${}.
-// 10. These features are widely used in React and Node.js.
+const details = {
+  [key]: "test@gmail.com"
+};
+
+// Creates property dynamically:
+// { email: "test@gmail.com" }
