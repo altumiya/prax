@@ -4036,3 +4036,98 @@ async function getUsers() {
 // fetch() does not reject automatically for HTTP errors
 // such as 404 or 500.
 // Check response.ok when necessary.
+
+// PART 4: NODE.JS / EXPRESS ERROR HANDLING
+
+// 27. EXPRESS ERROR HANDLING
+
+// CONTROLLER:
+
+app.get("/users", async (req, res, next) => {
+  try {
+    const users = await getUsers();
+    res.json(users);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// next(error):
+// Passes the error to Express error middleware.
+// Prevents the controller from needing to handle every error response itself.
+
+// 28. CENTRALIZED ERROR MIDDLEWARE
+
+app.use((err, req, res, next) => {
+  res.status(500).json({
+    message: err.message
+  });
+});
+
+// FOUR ARGUMENTS:
+// err  = Error object.
+// req  = Request.
+// res  = Response.
+// next = Pass control to next middleware.
+
+// IMPORTANT:
+// Error middleware must have all four arguments.
+// Register it after routes.
+
+// FLOW:
+// Request
+//    ↓
+// Controller
+//    ↓
+// Error occurs
+//    ↓
+// next(error)
+//    ↓
+// Error middleware
+//    ↓
+// HTTP error response
+
+// 29. WHY CENTRALIZED ERROR HANDLING?
+
+// 1. Avoid repeated error-handling code.
+// 2. Keep controllers clean.
+// 3. Maintain consistent error responses.
+// 4. Handle errors from one central location.
+// 5. Easier debugging and maintenance.
+
+// IMPORTANT:
+// Use appropriate HTTP status codes.
+// Do not expose sensitive internal error details.
+
+// Express 4:
+// Async route errors commonly need explicit next(error) or an async error-handling wrapper.
+
+// Express 5:
+// Automatically forwards rejected Promises from async route handlers to error middleware.
+
+// DAY 9 – INTERVIEW QUICK REVISION
+
+// 1. Array destructuring is position-based.
+// 2. Object destructuring is property-name-based.
+// 3. Renaming in destructuring changes the local variable.
+// 4. Defaults apply to undefined, not null.
+// 5. Spread expands values; rest collects values.
+// 6. Spread creates shallow copies, not deep copies.
+// 7. Template literals use backticks and ${}.
+// 8. Default parameters apply to missing/undefined arguments.
+// 9. ?. checks null and undefined.
+// 10. ?? provides fallback only for null/undefined.
+// 11. CommonJS uses require/module.exports.
+// 12. ESM uses import/export.
+// 13. Named imports use {}; default imports do not.
+// 14. Only one default export is allowed per module.
+// 15. Dynamic import() returns a Promise.
+// 16. Module variables are not automatically global.
+// 17. throw raises an exception; return exits normally.
+// 18. finally executes during normal or exceptional flow.
+// 19. Outer try-catch cannot catch later setTimeout errors.
+// 20. Promise catch() can recover the Promise chain.
+// 21. await rejection can be handled using try-catch.
+// 22. Express next(error) forwards errors.
+// 23. Express error middleware uses (err, req, res, next).
+// 24. Centralized error handling avoids repetition.
