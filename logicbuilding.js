@@ -3751,3 +3751,117 @@ const details = {
 
 // Creates property dynamically:
 // { email: "test@gmail.com" }
+
+// PART 2: JAVASCRIPT MODULES
+
+// 12. MODULES INTRODUCTION
+
+// WHAT: Divide code into separate reusable files.
+// WHY:
+// 1. Code organization.
+// 2. Reusability.
+// 3. Maintainability.
+// 4. Avoid global variable pollution.
+
+// 13. COMMONJS
+
+// Traditionally used in Node.js.
+
+// EXPORT:
+module.exports = {
+  add,
+  subtract
+};
+
+// IMPORT:
+const math = require("./math");
+
+// OR:
+const { add } = require("./math");
+
+// IMPORTANT:
+// require() is traditionally synchronous.
+// module.exports exports values from a module.
+
+// 14. ES MODULES (ESM)
+
+// Modern JavaScript module system.
+// Commonly used in React and supported by Node.js.
+
+// NAMED EXPORT:
+export const add = (a, b) => a + b;
+
+// NAMED IMPORT:
+import { add } from "./math.js";
+
+// DEFAULT EXPORT:
+export default function multiply(a, b) {
+  return a * b;
+}
+
+// DEFAULT IMPORT:
+import multiply from "./math.js";
+
+// IMPORTANT:
+// Named export requires {} and matching exported name.
+// Default export does not require {}.
+// Only one default export per module.
+// Multiple named exports are allowed.
+
+// 15. COMMONJS VS ES MODULES
+
+// COMMONJS:
+// require()
+// module.exports
+// Traditionally synchronous loading.
+// Common in Node.js.
+
+// ES MODULES:
+// import
+// export
+// Static imports are resolved before module execution.
+// Dynamic import() returns a Promise.
+// Common in modern JavaScript and React.
+
+// Node.js can support both systems.
+
+// package.json:
+// "type": "module"
+// Makes .js files use ESM in that package scope.
+
+// 16. STATIC VS DYNAMIC IMPORT
+
+// STATIC IMPORT:
+import { add } from "./math.js";
+
+// Must be at module top level.
+// Resolved before module execution.
+
+// DYNAMIC IMPORT:
+const module = await import("./math.js");
+
+// Returns a Promise.
+// Can be used conditionally or inside functions.
+// Useful for lazy loading.
+
+// REACT LAZY LOADING:
+const Page = React.lazy(() => import("./Page"));
+
+// 17. MODULE SCOPE
+
+// Variables inside a module are scoped to that module.
+// They are not automatically global.
+// Export values when other files need them.
+
+// 18. CIRCULAR DEPENDENCIES
+
+// File A imports B.
+// File B imports A.
+
+// WHY PROBLEMATIC:
+// A module may access another module before initialization.
+// Can lead to incomplete exports or initialization errors.
+
+// SOLUTION:
+// Avoid unnecessary circular dependencies.
+// Move shared logic into a separate module.
