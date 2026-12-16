@@ -3865,3 +3865,174 @@ const Page = React.lazy(() => import("./Page"));
 // SOLUTION:
 // Avoid unnecessary circular dependencies.
 // Move shared logic into a separate module.
+
+// PART 3: ERROR HANDLING
+
+
+// 19. TYPES OF ERRORS
+
+// SyntaxError:
+// Invalid JavaScript syntax.
+
+// ReferenceError:
+// Accessing a variable that is not available.
+
+// TypeError:
+// Performing an invalid operation on a value.
+
+// RangeError:
+// Value outside the allowed range.
+
+// URIError:
+// Incorrect URI handling.
+
+// Custom Error:
+// Application-specific error.
+
+
+// 20. TRY, CATCH AND FINALLY
+
+try {
+  throw new Error("Something went wrong");
+} catch (error) {
+  console.log(error.message);
+} finally {
+  console.log("Finished");
+}
+
+// try:
+// Contains code that may produce an error.
+
+// catch:
+// Handles the thrown error.
+
+// finally:
+// Executes whether an error occurs or not.
+
+// 21. THROW VS RETURN
+
+// return:
+// Exits the current function normally.
+
+// throw:
+// Raises an exception.
+// Stops the current execution path.
+// Transfers control to the nearest matching catch.
+
+// Example:
+function checkAge(age) {
+  if (age < 18) {
+    throw new Error("Not allowed");
+  }
+
+  return "Allowed";
+}
+
+
+// 22. CUSTOM ERROR CLASSES
+
+class LoginError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "LoginError";
+  }
+}
+
+throw new LoginError("Invalid credentials");
+
+// WHY:
+// Create meaningful application-specific errors.
+// Helps identify different error types.
+
+// 23. ERROR PROPAGATION
+
+function first() {
+  second();
+}
+
+function second() {
+  throw new Error("Failed");
+}
+
+try {
+  first();
+} catch (error) {
+  console.log(error.message);
+}
+
+// Error travels up the call stack.
+// Nearest matching catch handles it.
+// Without a handler, it becomes an uncaught error.
+
+// 24. SYNCHRONOUS VS ASYNCHRONOUS ERRORS
+
+// SYNCHRONOUS:
+try {
+  throw new Error("Failed");
+} catch (error) {
+  console.log(error.message);
+}
+
+// ASYNCHRONOUS:
+try {
+  setTimeout(() => {
+    throw new Error("Failed");
+  }, 1000);
+} catch (error) {
+  console.log(error.message);
+}
+
+// Outer catch cannot catch the later callback error.
+
+// CORRECT:
+setTimeout(() => {
+  try {
+    throw new Error("Failed");
+  } catch (error) {
+    console.log(error.message);
+  }
+}, 1000);
+
+// Handle the error inside the asynchronous callback.
+
+// 25. PROMISE ERROR HANDLING
+
+fetch("/api/users")
+  .then(response => response.json())
+  .catch(error => {
+    console.log(error.message);
+    return [];
+  })
+  .finally(() => {
+    console.log("Request finished");
+  });
+
+// then(): Handles fulfilled Promise.
+// catch(): Handles rejected Promise.
+// finally(): Runs after settlement.
+
+// IMPORTANT:
+// Returning a normal value from catch() recovers the chain.
+// The next then() receives that returned value.
+
+// 26. ASYNC/AWAIT ERROR HANDLING
+
+async function getUsers() {
+  try {
+    const response = await fetch("/api/users");
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
+// await pauses the async function until Promise settles.
+// Rejected Promise behaves like a thrown error.
+// try-catch handles the rejection.
+
+// IMPORTANT:
+// fetch() does not reject automatically for HTTP errors
+// such as 404 or 500.
+// Check response.ok when necessary.
