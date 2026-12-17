@@ -4319,3 +4319,208 @@ class User extends React.Component {
 // IMPORTANT:
 // Calling setState() unconditionally inside
 // componentDidUpdate() can cause an infinite loop.
+
+
+// 6. FUNCTIONAL COMPONENT LIFECYCLE USING useEffect()
+
+// useEffect() handles side effects and their cleanup.
+
+// A. MOUNTING:
+
+useEffect(() => {
+  console.log("Mounted");
+}, []);
+
+// Empty dependency array:
+// Effect runs after initial mount.
+// Cleanup runs when component unmounts.
+
+
+// B. UPDATING:
+
+useEffect(() => {
+  console.log("Count changed");
+}, [count]);
+
+// Runs after initial mount.
+// Runs again when count changes.
+
+
+// C. EVERY COMMITTED RENDER:
+
+useEffect(() => {
+  console.log("Rendered");
+});
+
+// No dependency array:
+// Runs after every committed render.
+
+
+// D. UNMOUNTING:
+
+useEffect(() => {
+  return () => {
+    console.log("Component Unmounted");
+  };
+}, []);
+
+// Cleanup executes when component unmounts.
+
+
+// IMPORTANT COMPARISON:
+//
+// Class Component          Functional Component
+// ------------------------------------------------
+// componentDidMount()      useEffect(..., [])
+// componentDidUpdate()     Dependency-based useEffect()
+// componentWillUnmount()   useEffect() cleanup
+//
+// These are conceptual equivalents, not exact replacements.
+// useEffect is a general mechanism for managing effects.
+
+
+// 7. CLEANUP FUNCTION
+
+// WHAT?
+// Cleanup releases resources created by an effect.
+
+// WHY?
+// Prevents memory/resource leaks and unwanted background work.
+
+// EXAMPLE:
+
+useEffect(() => {
+  const timer = setInterval(() => {
+    console.log("Running...");
+  }, 1000);
+
+  return () => {
+    clearInterval(timer);
+    console.log("Timer Cleared");
+  };
+}, []);
+
+// Cleanup executes:
+// 1. Before the effect runs again (if dependencies change).
+// 2. When the component unmounts.
+
+// COMMON CLEANUP TASKS:
+// - clearInterval() / clearTimeout()
+// - Remove event listeners.
+// - Cancel subscriptions.
+// - Abort ongoing requests when appropriate.
+
+
+// 8. PARENT-CHILD LIFECYCLE EXECUTION
+
+// During normal mounting:
+
+// 1. Parent renders.
+// 2. Child renders.
+// 3. Child effect executes.
+// 4. Parent effect executes.
+
+// EXAMPLE:
+
+function Parent() {
+  console.log("Parent Render");
+
+  useEffect(() => {
+    console.log("Parent Mounted");
+  }, []);
+
+  return <Child />;
+}
+
+function Child() {
+  console.log("Child Render");
+
+  useEffect(() => {
+    console.log("Child Mounted");
+  }, []);
+
+  return <h1>Hello</h1>;
+}
+
+// EXPECTED OUTPUT (Strict Mode disabled):
+
+// Parent Render
+// Child Render
+// Child Mounted
+// Parent Mounted
+
+// IMPORTANT:
+// Rendering happens Parent → Child.
+// Passive effect setup happens Child → Parent.
+
+// Do not rely on relative cleanup ordering between different components as an application contract.
+
+
+// 9. WHAT TRIGGERS A RE-RENDER?
+
+// Main triggers:
+
+// 1. State changes.
+// 2. Parent renders.
+// 3. Consumed Context value changes.
+
+// EXAMPLE:
+
+function Parent() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <button onClick={() => setCount(count + 1)}>
+        Increase
+      </button>
+
+      <Child name="React" />
+    </>
+  );
+}
+
+function Child({ name }) {
+  console.log("Child Rendered");
+
+  return <h1>{name}</h1>;
+}
+
+// When count changes:
+// Parent re-renders.
+// Child normally re-renders too.
+
+// Even though Child's name prop remains unchanged.
+
+// IMPORTANT:
+// A component can re-render without actual DOM changes.
+
+
+// 10. React.memo()
+
+// WHAT?
+// React.memo() memoizes a component based on its props.
+
+// WHY?
+// Helps skip unnecessary child renders when props
+// remain unchanged.
+
+// EXAMPLE:
+
+const Child = React.memo(function Child({ name }) {
+  console.log("Child Rendered");
+
+  return <h1>{name}</h1>;
+});
+
+// Parent re-renders:
+// - React compares previous and next props.
+// - If props are unchanged, Child can skip rendering.
+// - If props change, Child normally re-renders.
+
+// IMPORTANT:
+// React.memo uses shallow comparison by default.
+// Objects and functions are compared by reference.
+// Own state and consumed Context changes can still
+// trigger a component re-render.
+
