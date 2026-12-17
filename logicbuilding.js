@@ -4131,3 +4131,191 @@ app.use((err, req, res, next) => {
 // 22. Express next(error) forwards errors.
 // 23. Express error middleware uses (err, req, res, next).
 // 24. Centralized error handling avoids repetition.
+
+/*
+
+DAY 10 – REACT ARCHITECTURE & COMPONENT LIFECYCLE
+
+1. COMPONENT-BASED ARCHITECTURE
+
+// WHAT?
+// React divides UI into small, reusable components.
+
+// WHY?
+// - Reusability: Use components multiple times.
+// - Maintainability: Easier to modify individual components.
+// - Scalability: Easier to manage large applications.
+// - Readability: Smaller, organized code.
+
+// EXAMPLE:
+
+function App() {
+  return (
+    <>
+      <Navbar />
+      <ProductList />
+      <Footer />
+    </>
+  );
+}
+
+function Navbar() {
+  return <h2>My Store</h2>;
+}
+
+function ProductList() {
+  return <h2>Products</h2>;
+}
+
+function Footer() {
+  return <h2>Footer</h2>;
+}
+
+// HIERARCHY:
+//
+//       App
+//        |
+//   -------------
+//   |     |     |
+// Navbar Product Footer
+//         List
+//
+// Parent components compose child components. Each component can maintain its own state.
+
+// 2. HOW REACT ARCHITECTURE WORKS
+
+// User Interaction
+//       |
+//       v
+// State / Props / Context Change
+//       |
+//       v
+// React schedules rendering
+//       |
+//       v
+// Component renders (calculates UI)
+//       |
+//       v
+// Reconciliation (determines required changes)
+//       |
+//       v
+// Commit (applies necessary DOM changes)
+//       |
+//       v
+// Browser displays updated UI
+
+// IMPORTANT:
+// Components describe what UI should look like. React manages rendering and DOM updates.
+// Reconciliation determines what needs updating.
+
+// 3. FUNCTIONAL VS CLASS COMPONENTS
+
+// FUNCTIONAL COMPONENT:
+// - Defined using JavaScript functions.
+// - Uses Hooks for state and effect management.
+// - Preferred approach in modern React.
+
+import { useState, useEffect } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      {count}
+    </button>
+  );
+}
+
+// CLASS COMPONENT:
+// - Defined using ES6 classes.
+// - Extends React.Component.
+// - Uses this.state and this.setState().
+// - Uses lifecycle methods.
+
+class Counter extends React.Component {
+  state = { count: 0 };
+
+  render() {
+    return (
+      <button
+        onClick={() =>
+          this.setState({ count: this.state.count + 1 })
+        }
+      >
+        {this.state.count}
+      </button>
+    );
+  }
+}
+
+// DIFFERENCES:
+//
+// Functional          Class
+// ------------------------------------------------
+// Function             ES6 class
+// Hooks                Lifecycle methods
+// useState()           this.state
+// State setter         this.setState()
+// No this required     Uses this
+//
+// IMPORTANT:
+// Hooks cannot be called inside class components. Functional components are preferred in modern React.
+
+// 4. COMPONENT LIFECYCLE
+
+// Every component goes through three main phases:
+
+// 1. MOUNTING
+//    Component is created and inserted into the DOM.
+
+// 2. UPDATING
+//    Component re-renders due to relevant state,props or Context changes.
+
+// 3. UNMOUNTING
+//    Component is removed from the DOM.
+
+// FLOW:
+// Mounting → Updating → Updating → Unmounting
+
+// 5. CLASS COMPONENT LIFECYCLE METHODS
+
+// MOUNTING:
+// componentDidMount() runs after initial mounting.
+
+// Common use:
+// - Initial API requests.
+// - Starting timers.
+// - Setting up subscriptions.
+
+class User extends React.Component {
+
+  componentDidMount() {
+    console.log("Component Mounted");
+  }
+
+  componentDidUpdate() {
+    console.log("Component Updated");
+  }
+
+  componentWillUnmount() {
+    console.log("Component Unmounted");
+  }
+
+  render() {
+    return <h1>User Profile</h1>;
+  }
+}
+
+// componentDidMount():
+// Runs after initial mounting only.
+
+// componentDidUpdate():
+// Runs after subsequent updates, not initial mounting.
+
+// componentWillUnmount():
+// Runs before the component is removed.
+
+// IMPORTANT:
+// Calling setState() unconditionally inside
+// componentDidUpdate() can cause an infinite loop.
