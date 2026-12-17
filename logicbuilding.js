@@ -4649,3 +4649,140 @@ setCount(prev => prev + 3);
 // IMPORTANT:
 // Rendering does not mean the browser DOM must change.
 // React may calculate the same output and commit no DOM changes.
+
+// 16. Object.is() AND STATE COMPARISON
+
+// React uses Object.is() to compare state values when deciding whether an update can be skipped.
+
+// EXAMPLE:
+
+const [count, setCount] = useState(5);
+
+setCount(5);
+
+// Old state = 5
+// New state = 5
+// Object.is(5, 5) = true.
+
+// React can skip the update.
+// React may still call the component before
+// determining that it can bail out.
+
+// DIFFERENT VALUE:
+
+setCount(10);
+
+// Object.is(5, 10) = false.
+// React schedules an update.
+
+// IMPORTANT:
+// Object.is() compares values and object references.
+// For objects, two separate objects with identical properties are still different references.
+
+// 17. REACT STRICT MODE
+
+// WHAT?
+// StrictMode is a development tool that helps detect potential problems in React applications.
+
+// EXAMPLE:
+
+import { StrictMode } from "react";
+
+root.render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+
+// STRICT MODE HELPS DETECT:
+// - Impure rendering.
+// - Missing effect cleanup.
+// - Deprecated API usage.
+
+// In development, Strict Mode performs extra checks:
+// - Calls component render functions an extra time.
+// - Runs an extra Effect setup → cleanup → setup cycle.
+
+// EXAMPLE:
+
+useEffect(() => {
+  console.log("Effect");
+
+  return () => {
+    console.log("Cleanup");
+  };
+}, []);
+
+// SIMPLIFIED DEVELOPMENT OUTPUT:
+
+// Effect
+// Cleanup
+// Effect
+
+// Component rendering is also checked separately.
+
+// IMPORTANT:
+// - These extra checks are development-only.
+// - They do not happen in production.
+// - Strict Mode does not mean React is rendering incorrectly.
+
+
+// 18. STRICT MODE VS React.memo()
+
+// STRICT MODE:
+// Helps identify potential problems during development.
+// Performs additional checks.
+
+// React.memo():
+// Helps skip unnecessary component renders when props remain unchanged.
+
+// They serve completely different purposes.
+
+// 19. IMPORTANT INTERVIEW QUESTIONS
+
+// Q1. What triggers a React component re-render?
+// State updates, parent rendering and consumed Context changes.
+
+// Q2. Does every re-render update the DOM?
+// No. React may calculate the same UI and commit no DOM changes.
+
+// Q3. Why use React.memo()?
+// To skip unnecessary rendering when props remain unchanged.
+
+// Q4. Can React.memo prevent own state updates?
+// No. Own state and Context changes can still trigger renders.
+
+// Q5. Why use functional state updates?
+// To calculate the next state using the previous queued state.
+
+// Q6. What is batching?
+// Grouping state updates to reduce unnecessary renders.
+
+// Q7. What is reconciliation?
+// Determining the necessary UI changes between renders.
+
+// Q8. Why use cleanup functions?
+// To release resources and prevent unwanted background work.
+
+// Q9. What is Strict Mode?
+// A development tool that helps identify potential problems.
+
+// Q10. Does componentDidUpdate run during initial mounting?
+// No. It runs after subsequent updates.
+
+// Q11. Can Hooks be used in class components?
+// No. Hooks are for function components and custom Hooks.
+
+// Q12. What is the difference between useMemo and useCallback?
+// useMemo memoizes values.
+// useCallback memoizes function references.
+
+// WHAT: Mounting creates and inserts the component into the DOM,
+updating re-renders on state/prop/parent changes,
+and unmounting cleans up and removes it from the DOM.
+
+// WHY: Knowing when each phase runs prevents stale closures, infinite re-render loops,
+and memory leaks from uncleaned timers or subscriptions.
+// HOW: Use useEffect(..., []) for mount setup/unmount cleanup,
+useEffect(..., [deps]) for update synchronization, and return a cleanup function to tear down resources.
+*/
