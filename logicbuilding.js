@@ -4524,3 +4524,128 @@ const Child = React.memo(function Child({ name }) {
 // Own state and consumed Context changes can still
 // trigger a component re-render.
 
+// 11. React.memo vs useMemo vs useCallback
+
+// React.memo():
+// Memoizes component rendering based on props.
+
+const MemoChild = React.memo(Child);
+
+// useMemo():
+// Memoizes a calculated value.
+
+const result = useMemo(() => {
+  return expensiveCalculation(count);
+}, [count]);
+
+// useCallback():
+// Memoizes a function reference.
+
+const handleClick = useCallback(() => {
+  console.log("Clicked");
+}, []);
+
+// REMEMBER:
+// React.memo     → Component
+// useMemo        → Value
+// useCallback    → Function
+
+// 12. STATE UPDATES AND AUTOMATIC BATCHING
+
+// WHAT?
+// Batching groups multiple state updates to reduce renders.
+
+// React 18+ supports automatic batching in:
+// - Event handlers.
+// - Promises.
+// - setTimeout.
+// - Native event handlers.
+
+// EXAMPLE:
+
+function App() {
+  const [count, setCount] = useState(0);
+  const [name, setName] = useState("");
+
+  function handleClick() {
+    setCount(1);
+    setName("Altaf");
+  }
+
+  return (
+    <button onClick={handleClick}>
+      Update
+    </button>
+  );
+}
+
+// Both updates are generally batched into one render rather than causing separate renders.
+
+// 13. STATE SNAPSHOT VS FUNCTIONAL UPDATES
+
+// PROBLEM:
+
+function handleClick() {
+  setCount(count + 1);
+  setCount(count + 1);
+  setCount(count + 1);
+}
+
+// If count starts at 0:
+// All three calls use the same state snapshot (0).
+// Final result = 1.
+//
+// SOLUTION:
+
+function handleClick() {
+  setCount(prev => prev + 1);
+  setCount(prev => prev + 1);
+  setCount(prev => prev + 1);
+}
+
+// React processes updater functions in queue order:
+
+// 0 → 1 → 2 → 3
+
+// Final result = 3.
+
+// IMPORTANT:
+// setCount(count + 1) uses current state snapshot.
+// setCount(prev => prev + 1) uses previous queued state.
+
+// 14. MIXED STATE UPDATE QUEUE
+
+// EXAMPLE:
+
+// Initial count = 0
+
+setCount(count + 5);
+setCount(prev => prev + 2);
+setCount(prev => prev + 3);
+
+// UPDATE QUEUE:
+
+// First: Replace state with 5.
+// Second: 5 + 2 = 7.
+// Third: 7 + 3 = 10.
+
+// FINAL COUNT = 10.
+
+// IMPORTANT:
+// Value updates replace the queued state.
+// Functional updates calculate from previous queued state.
+
+// 15. RENDERING VS RECONCILIATION VS COMMITTING
+
+// RENDERING:
+// React calls the component to calculate its next UI.
+
+// RECONCILIATION:
+// React compares the previous and next UI representations to determine necessary changes.
+
+// COMMITTING:
+// React applies necessary changes to the actual DOM.
+
+// IMPORTANT:
+// Rendering does not mean the browser DOM must change.
+// React may calculate the same output and commit no DOM changes.
