@@ -5210,3 +5210,300 @@ function App() {
 // IMPORTANT:
 // Fiber is not another name for Virtual DOM.
 
+/*
+9. KEYS IN REACT
+
+// WHAT:
+// Keys help React identify list elements.
+
+// WHY:
+// To track which items are added, removed or changed.
+
+// EXAMPLE:
+
+function Users() {
+  const users = [
+    { id: 1, name: "Altaf" },
+    { id: 2, name: "Ahmed" },
+    { id: 3, name: "John" }
+  ];
+
+  return (
+    <>
+      {users.map(user => (
+        <h1 key={user.id}>{user.name}</h1>
+      ))}
+    </>
+  );
+}
+
+// IMPORTANT:
+// 1. Keys should be unique among siblings.
+// 2. Prefer stable database IDs.
+// 3. Keys are not passed as normal props.
+// 4. Keys help React maintain element identity.
+
+// INDEX AS KEY:
+
+users.map((user, index) => (
+  <h1 key={index}>{user.name}</h1>
+));
+
+// WHY CAN IT CAUSE PROBLEMS?
+// When items are inserted, deleted or reordered,
+// React may associate existing component state with the wrong item.
+
+// Index keys are acceptable for static lists that never change order or length.
+
+// CHANGING A KEY:
+// React treats it as a different component identity.
+// Old component unmounts.
+// New component mounts.
+// Previous state is reset.
+
+/*
+10. REACT RENDERING OPTIMISATION
+
+// A. REACT.MEMO
+// Memoises component rendering.
+// Can skip rendering when props are unchanged.
+
+// EXAMPLE:
+
+const Child = React.memo(function Child({ name }) {
+  console.log("Child rendered");
+
+  return <h1>{name}</h1>;
+});
+
+// Useful when child rendering is expensive or when avoiding unnecessary renders matters.
+
+
+// B. USEMEMO
+// Memoises a calculated value.
+// Recalculates when dependencies change.
+
+// EXAMPLE:
+
+const filteredUsers = useMemo(() => {
+  return users.filter(user => user.active);
+}, [users]);
+
+// WHY:
+// Avoids repeating expensive calculations when dependencies have not changed.
+
+// IMPORTANT:
+// useMemo is a performance optimisation.
+// Do not use it for every calculation.
+
+
+// C. USECALLBACK
+// Memoises a function reference.
+// Returns the same function between renders while dependencies remain unchanged.
+
+// EXAMPLE:
+
+const handleClick = useCallback(() => {
+  console.log("Clicked");
+}, []);
+
+// WHY:
+// Useful when passing callbacks to memoised children or when stable function identity is required.
+
+
+// D. REACT.LAZY
+// Loads a component on demand using dynamic import.
+
+// EXAMPLE:
+
+const Dashboard = React.lazy(
+  () => import("./Dashboard")
+);
+
+// E. SUSPENSE
+// Displays fallback UI while lazy component loads.
+
+// EXAMPLE:
+
+<Suspense fallback={<p>Loading...</p>}>
+  <Dashboard />
+</Suspense>
+
+
+// F. CODE SPLITTING
+// Divides JavaScript into smaller bundles.
+// Allows code to load when needed.
+// Reduces initial JavaScript loading cost.
+
+// G. PAGINATION
+// Displays records in smaller batches.
+// Avoids loading and displaying thousands of records simultaneously.
+
+// H. VIRTUALISATION
+// Renders only visible list items.
+// Useful for very large lists.
+
+// I. DEBOUNCING
+// Delays execution until the user stops triggering an event for a specified time.
+// Useful for search inputs and API requests.
+
+// OPTIMISATION COMPARISON:
+
+// React.memo = Component rendering optimisation.
+// useMemo = Calculated value memoisation.
+// useCallback = Function reference memoisation.
+// React.lazy = Component lazy loading.
+// Code splitting = Dividing JavaScript into bundles.
+// Pagination = Loading records in smaller batches.
+// Virtualisation = Rendering visible list items only.
+// Debouncing = Reducing frequent function execution.
+
+/*
+11. PRACTICAL INTERVIEW DEBUGGING
+
+// QUESTION 1: WHY DOES REACT.MEMO FAIL HERE?
+
+const Child = React.memo(({ user }) => {
+  return <h1>{user.name}</h1>;
+});
+
+function Parent() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <button onClick={() => setCount(count + 1)}>
+        {count}
+      </button>
+
+      <Child user={{ name: "Altaf" }} />
+    </>
+  );
+}
+
+// ANSWER:
+// Parent creates a new object on every render.
+// New object has a different reference.
+// React.memo shallow comparison detects changed props.
+// Child re-renders.
+
+// SOLUTION:
+
+function Parent() {
+  const [count, setCount] = useState(0);
+
+  const user = useMemo(() => {
+    return { name: "Altaf" };
+  }, []);
+
+  return (
+    <>
+      <button onClick={() => setCount(count + 1)}>
+        {count}
+      </button>
+
+      <Child user={user} />
+    </>
+  );
+}
+
+// Now user reference remains stable.
+// React.memo can skip Child's unnecessary render.
+
+// QUESTION 2: WHY DOES THIS INCREASE COUNT BY ONLY 1?
+
+setCount(count + 1);
+setCount(count + 1);
+setCount(count + 1);
+
+// ANSWER:
+// All updates use the same current render state.
+
+// SOLUTION:
+
+setCount(prev => prev + 1);
+setCount(prev => prev + 1);
+setCount(prev => prev + 1);
+
+// Final increase = 3.
+
+
+// QUESTION 3: WHY CAN INDEX KEYS CAUSE PROBLEMS?
+
+// ANSWER:
+// After deleting an item, indexes shift.
+// React can associate existing component state
+// with the wrong list item.
+
+// SOLUTION:
+// Use stable unique IDs.
+
+/*
+
+12. IMPORTANT INTERVIEW QUICK REVISION
+
+// Props:
+// Pass data from parent to child.
+
+// State:
+// Data managed inside a component.
+
+// Lifting state up:
+// Moving shared state to the closest common parent.
+
+// Batching:
+// Grouping state updates to reduce rendering work.
+
+// Functional update:
+// Uses previous queued state.
+
+// Re-render:
+// Recalculates component output.
+
+// React.memo:
+// Can skip rendering when props are unchanged.
+
+// Reconciliation:
+// Compares previous and new element trees.
+
+// Virtual DOM:
+// In-memory representation of UI elements.
+
+// Real DOM:
+// Actual browser DOM.
+
+// Fiber:
+// React's internal rendering and reconciliation architecture.
+
+// Render phase:
+// Calculates changes and builds work-in-progress tree.
+
+// Commit phase:
+// Applies necessary DOM changes.
+
+// Keys:
+// Help React identify list elements.
+
+// useMemo:
+// Caches calculated values.
+
+// useCallback:
+// Caches function references.
+
+// React.lazy:
+// Loads components on demand.
+
+// Code splitting:
+// Divides JavaScript into smaller bundles.
+
+// Pagination:
+// Displays records in smaller batches.
+
+// Virtualisation:
+// Renders only visible items.
+
+// Debouncing:
+// Delays execution until triggering activity stops.
+
+*/
+
