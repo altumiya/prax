@@ -4786,3 +4786,225 @@ and memory leaks from uncleaned timers or subscriptions.
 // HOW: Use useEffect(..., []) for mount setup/unmount cleanup,
 useEffect(..., [deps]) for update synchronization, and return a cleanup function to tear down resources.
 */
+
+/*
+          MERN EXPERIENCED DEVELOPER – DAY 11
+       REACT PROPS, STATE, RENDERING & OPTIMISATION
+
+1. PROPS IN REACT
+
+// WHAT:
+// Props (properties) pass data from parent to child components.
+
+// WHY:
+// Allow components to communicate and reuse data.
+
+// HOW:
+// Parent passes values as attributes.
+// Child receives them through props.
+
+// EXAMPLE:
+
+function Parent() {
+  return <Child name="Altaf" age={30} />;
+}
+
+function Child(props) {
+  return (
+    <h1>
+      {props.name} - {props.age}
+    </h1>
+  );
+}
+
+// OUTPUT:
+// Altaf - 30
+
+// DESTRUCTURING PROPS:
+
+function Child({ name, age }) {
+  return <h1>{name} - {age}</h1>;
+}
+
+// props.name and { name } access the same property.
+// Destructuring is shorter and cleaner.
+
+// IMPORTANT:
+// 1. Props are read-only from the child's perspective.
+// 2. Parent can pass updated props.
+// 3. Functions, objects, arrays and values can be passed.
+// 4. Child can communicate with parent using callback props.
+
+// PASSING FUNCTION AS PROP:
+
+function Parent() {
+  const [count, setCount] = useState(0);
+
+  function updateCount() {
+    setCount(prev => prev + 1);
+  }
+
+  return <Child onUpdate={updateCount} />;
+}
+
+function Child({ onUpdate }) {
+  return <button onClick={onUpdate}>Update</button>;
+}
+
+// Child calls parent's function.
+// Parent updates its own state.
+// Child does not directly modify parent state.
+
+/*
+
+2. STATE IN REACT
+
+// WHAT:
+// State is data managed inside a component.
+// State can change over time.
+
+// WHY:
+// To manage dynamic data and update the UI.
+
+// HOW:
+// useState() creates state and provides a setter function.
+
+// EXAMPLE:
+
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <h1>{count}</h1>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increase
+      </button>
+    </>
+  );
+}
+
+// count = current state value.
+// setCount = function used to request state update.
+// 0 = initial state.
+
+// IMPORTANT:
+// 1. Never directly mutate state.
+// 2. Use setter functions to update state.
+// 3. State updates schedule rendering.
+// 4. State belongs to a component instance.
+// 5. React uses Object.is() to compare state values.
+
+// DIRECT MUTATION (WRONG):
+
+// count = count + 1;
+
+// This does not notify React about a state update.
+
+// CORRECT:
+
+// setCount(count + 1);
+
+/*
+
+3. PROPS VS STATE
+
+// PROPS:
+// - Passed from parent to child.
+// - Read-only for receiving component.
+// - Used for communication.
+// - Can receive updated values from parent.
+
+// STATE:
+// - Managed inside a component.
+// - Updated through setter functions.
+// - Used for dynamic component data.
+
+// EXAMPLE:
+
+function Parent() {
+  const [name, setName] = useState("Altaf");
+
+  return <Child username={name} />;
+}
+
+function Child({ username }) {
+  return <h1>{username}</h1>;
+}
+
+// name = Parent's state.
+// username = Child's prop.
+
+// When Parent updates name, Child receives new props.
+
+// LIFTING STATE UP:
+// Moving shared state to the closest common parent.
+// Allows sibling components to share and coordinate data.
+
+/*
+4. STATE UPDATES AND BATCHING
+
+// WHAT:
+// Batching groups multiple state updates together.
+
+// WHY:
+// Reduces unnecessary rendering work.
+
+// VALUE-BASED UPDATES:
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+    setCount(count + 1);
+    setCount(count + 1);
+  }
+
+  return <button onClick={handleClick}>{count}</button>;
+}
+
+// EXPECTED FINAL COUNT: 1
+
+// WHY:
+// All three calls use the same count value
+// captured from the current render.
+
+// FUNCTIONAL STATE UPDATES:
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(prev => prev + 1);
+    setCount(prev => prev + 1);
+    setCount(prev => prev + 1);
+  }
+
+  return <button onClick={handleClick}>{count}</button>;
+}
+
+// FINAL COUNT: 3
+
+// WHY:
+// Each updater receives the previous queued state value.
+
+// DIFFERENCE:
+
+// setCount(count + 1)
+// Uses the state value from the current render.
+
+// setCount(prev => prev + 1)
+// Uses the previous queued state value.
+
+// WHEN TO USE FUNCTIONAL UPDATES:
+// 1. Next state depends on previous state.
+// 2. Multiple updates happen together.
+// 3. Avoiding stale state in callbacks.
+
+// AUTOMATIC BATCHING:
+// React 18 introduced automatic batching with createRoot().
+// Updates inside React events, promises, timeouts and native event handlers can be batched.
