@@ -5008,3 +5008,205 @@ function Counter() {
 // AUTOMATIC BATCHING:
 // React 18 introduced automatic batching with createRoot().
 // Updates inside React events, promises, timeouts and native event handlers can be batched.
+
+/*
+
+5. WHY COMPONENTS RE-RENDER
+
+// Common reasons:
+// 1. Component's own state changes.
+// 2. Parent component re-renders.
+// 3. Consumed Context value changes.
+// 4. External store subscription reports an update.
+
+// EXAMPLE:
+
+function Parent() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <button onClick={() => setCount(count + 1)}>
+        Update Parent
+      </button>
+
+      <Child />
+    </>
+  );
+}
+
+function Child() {
+  console.log("Child rendered");
+
+  return <h1>Child Component</h1>;
+}
+
+// When Parent re-renders, Child normally re-renders too.
+// This happens even though Child receives no props.
+
+// REACT.MEMO:
+
+const Child = React.memo(function Child() {
+  console.log("Child rendered");
+
+  return <h1>Child Component</h1>;
+});
+
+// React.memo can skip rendering when props are unchanged.
+// It uses shallow comparison of props.
+
+// IMPORTANT:
+// React.memo does not prevent re-renders caused by:
+// 1. Child's own state updates.
+// 2. Consumed Context value changes.
+// 3. Other relevant external store updates.
+
+// React.memo is an optimisation, not a guarantee.
+
+/*
+6. RECONCILIATION
+
+// WHAT:
+// Reconciliation is the process of comparing previous and new element trees to determine necessary UI changes.
+
+// WHY:
+// To update the UI without unnecessarily recreating the entire DOM.
+
+// EXAMPLE 1: DIFFERENT ELEMENT TYPES
+
+// PREVIOUS:
+<div>Hello</div>
+
+// NEW:
+<span>Hello</span>
+
+// React replaces the old div with a new span.
+
+// EXAMPLE 2: SAME ELEMENT TYPE
+
+// PREVIOUS:
+<h1>Hello</h1>
+
+// NEW:
+<h1>Welcome</h1>
+
+// React can preserve the existing h1 DOM element and update its text.
+
+// EXAMPLE 3: DIFFERENT COMPONENT TYPES
+
+// PREVIOUS:
+<Profile />
+
+// NEW:
+<Dashboard />
+
+// At the same position, React treats these as
+// different component identities.
+// Old component unmounts.
+// New component mounts.
+// Previous component state is reset.
+
+// THREE IMPORTANT TERMS:
+
+// RENDERING:
+// Calls components to calculate their output.
+
+// RECONCILIATION:
+// Compares previous and new element trees.
+
+// COMMIT:
+// Applies necessary changes to the actual DOM.
+
+// IMPORTANT:
+// Rendering does not always mean DOM updates.
+// React can render and determine that no DOM change is necessary.
+
+/*
+
+7. VIRTUAL DOM VS REAL DOM
+
+// REAL DOM:
+// Browser's representation of an HTML document.
+// Actual DOM nodes displayed by the browser.
+// Can be manipulated using JavaScript.
+
+// EXAMPLE:
+
+document.getElementById("title").innerText = "Hello";
+
+// VIRTUAL DOM:
+// Common term for React's in-memory representation
+// of UI elements.
+
+// EXAMPLE:
+
+function App() {
+  return <h1>Hello World</h1>;
+}
+
+// React creates an element description representing the requested UI.
+
+// DIFFERENCE:
+
+// VIRTUAL DOM:
+// - In-memory UI representation.
+// - Managed by React.
+// - Used during rendering and reconciliation.
+
+// REAL DOM:
+// - Actual browser DOM.
+// - Displays the UI.
+// - Updated during commit.
+
+// IMPORTANT:
+// Virtual DOM is not automatically faster than direct DOM manipulation.
+// React provides declarative UI management and
+// determines necessary DOM updates.
+
+/*
+8. REACT FIBER
+
+// WHAT:
+// Fiber is React's internal reconciliation architecture.
+// Introduced in React 16.
+
+// WHY:
+// Older rendering architecture made long rendering work
+// difficult to interrupt.
+
+// Fiber provides:
+// 1. Scheduling rendering work.
+// 2. Prioritising updates.
+// 3. Pausing and resuming rendering.
+// 4. Supporting concurrent rendering.
+
+// WHAT IS A FIBER NODE?
+// An internal JavaScript object representing a unit of work associated with a React element or component.
+
+// It stores information such as:
+// - Component type.
+// - Props and state.
+// - Parent, child and sibling relationships.
+// - Pending work.
+
+// TWO IMPORTANT PHASES:
+
+// RENDER PHASE:
+// - Calculates UI changes.
+// - Builds work-in-progress Fiber tree.
+// - Can be interrupted or restarted.
+// - Does not apply DOM changes.
+
+// COMMIT PHASE:
+// - Applies necessary DOM changes.
+// - Runs relevant commit operations.
+// - Cannot be interrupted midway.
+
+// FIBER VS VIRTUAL DOM:
+
+// Virtual DOM = Describes the UI.
+// Fiber = Manages rendering and reconciliation work.
+
+// IMPORTANT:
+// Fiber is not another name for Virtual DOM.
+
