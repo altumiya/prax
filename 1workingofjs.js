@@ -198,18 +198,15 @@ switch (day) {
     console.log("Invalid day");
 }
 
-
-// ============================================================
 // PART 5: CONSOLE, DATE & DEBUGGING UTILITIES
-// ============================================================
 
 const now = new Date();
-console.log(now.toString());
-console.log(now.toDateString());
-console.log(now.toLocaleString());
+console.log(now.toString()); //Thu Dec 31 2026 12:27:28 GMT+0000 (Coordinated Universal Time)
+console.log(now.toDateString()); //Thu Dec 31 2026
+console.log(now.toLocaleString()); // 12/31/2026, 12:27:28 PM
 
 const dateExample = new Date(2023, 0, 23, 5, 7);
-console.log(dateExample.toLocaleString());
+console.log(dateExample.toLocaleString()); // 1/23/2023, 5:07:00 AM
 // For new Date(year, monthIndex, ...), monthIndex is 0-based.
 
 console.table(
@@ -218,21 +215,18 @@ console.table(
     { id: 102, name: "Priya", department: "Design" }
   ],
   ["name", "department"]
-);
+);  // give in table format 
 
-console.count("click");
-console.count("click");
-console.countReset("click");
-console.count("click");
+console.count("click"); //1
+console.count("click"); //2 
+console.countReset("click"); //0
+console.count("click"); //1
 
 console.time("basicTimer");
 for (let i = 0; i < 1000; i++) {}
-console.timeEnd("basicTimer");
+console.timeEnd("basicTimer"); // basicTimer: 0.022ms
 
-
-// ============================================================
 // PART 6: CONDITIONS & LOOPS
-// ============================================================
 
 const loopNumber = 7;
 if (loopNumber > 10) {
@@ -275,10 +269,7 @@ for (let i = 1; i <= 3; i++) {
   }
 }
 
-
-// ============================================================
 // PART 7: ARRAYS
-// ============================================================
 
 const fruits = ["apple", "banana", "cherry"];
 console.log(fruits.length); // 3
@@ -293,27 +284,27 @@ console.log(fruits.indexOf("banana")); // first index or -1
 console.log(fruits.includes("banana")); // true/false
 
 // slice does not modify the original array:
-console.log(fruits.slice(1, 3));
+console.log(fruits.slice(1, 3));  // [ 'banana', 'cherry' ]
 
 // splice modifies the original array:
 const spliceExample = [1, 2, 3, 4, 5];
 spliceExample.splice(2, 2, 99, 100); // start, deleteCount, replacements
-console.log("Splice:", spliceExample);
+console.log("Splice:", spliceExample); // Splice: [ 1, 2, 99, 100, 5 ]
 
 const arrayA = [1, 2, 3];
 const arrayB = [4, 5, 6];
 const mergedArray = [...arrayA, ...arrayB];
-console.log("Merged:", mergedArray);
-console.log("Concat:", arrayA.concat(arrayB));
+console.log("Merged:", mergedArray);  // Merged: [ 1, 2, 3, 4, 5, 6 ]
+console.log("Concat:", arrayA.concat(arrayB)); // Concat: [ 1, 2, 3, 4, 5, 6 ]
 
-console.log("Nested flat:", [1, 2, [3, [4, 5]]].flat(Infinity));
-console.log("Array from string:", Array.from("Altaf"));
-console.log("Array.isArray:", Array.isArray("Altaf"));
-console.log("Array.of:", Array.of(100, 200, 300));
+console.log("Nested flat:", [1, 2, [3, [4, 5]]].flat(Infinity)); // Nested flat: [ 1, 2, 3, 4, 5 ]
+console.log("Array from string:", Array.from("Altaf")); //Array from string: [ 'A', 'l', 't', 'a', 'f' ]
+console.log("Array.isArray:", Array.isArray("Altaf")); // Array.isArray: true
+console.log("Array.of:", Array.of(100, 200, 300)); // Array.of: [ 100, 200, 300 ]
 
 // Array destructuring:
 const [firstFruit, , thirdFruit] = ["apple", "banana", "cherry"];
-console.log(firstFruit, thirdFruit);
+console.log(firstFruit, thirdFruit); // apple , cherry 
 
 // Arrays are copied by reference by assignment:
 let arrayReferenceA = [1, 2, 3];
@@ -334,6 +325,28 @@ numbers.forEach((value, index) => {
   console.log("forEach:", index, value);
 });
 
+
+// Array iteration methods:
+const numbers = [1, 2, 3, 4, 5];
+
+numbers.forEach((value, index) => {
+  console.log("forEach:", index, value);
+});
+
+
+// Array iteration methods:
+const numbers = [1, 2, 3, 4, 5];
+
+numbers.forEach((value, index) => {
+  console.log("forEach:", index, value); // iterate value and index
+});
+
+const filtered = numbers.filter(value => value > 3);
+const mapped = numbers.map(value => value * 10);
+
+const filtered = numbers.filter(value => value > 3);
+const mapped = numbers.map(value => value * 10);
+
 const filtered = numbers.filter(value => value > 3);
 const mapped = numbers.map(value => value * 10);
 const found = numbers.find(value => value > 3);
@@ -341,9 +354,16 @@ const hasEven = numbers.some(value => value % 2 === 0);
 const allPositive = numbers.every(value => value > 0);
 
 console.log({ filtered, mapped, found, hasEven, allPositive });
+/* {
+  filtered: [ 4, 5 ],
+  mapped: [ 10, 20, 30, 40, 50 ],
+  found: 4,
+  hasEven: true,
+  allPositive: true
+} */
 
 const sum = numbers.reduce((accumulator, current) => accumulator + current, 0);
-console.log("Reduce sum:", sum);
+console.log("Reduce sum:", sum); // 15
 
 const cart = [
   { itemName: "Soap", price: 400 },
@@ -361,7 +381,7 @@ for (const item of repeatedData) {
   if (seen.has(item)) repeated.add(item);
   else seen.add(item);
 }
-console.log("Repeated values:", [...repeated]);
+console.log("Repeated values:", [...repeated]); //[2..3] ... gice new array not set
 
 // Find a repeated pair with XOR only works for exactly one unpaired number:
 const xorData = [2, 3, 4, 2, 3];
