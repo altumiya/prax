@@ -1,8 +1,5 @@
-// ============================================================
 // JAVASCRIPT — STEP-BY-STEP MASTER NOTES
-// A single reference file combining the basic concepts practiced
-// across this repository. Read from top to bottom.
-// ============================================================
+// A single reference file combining the basic concepts practiced across this repository. Read from top to bottom.
 
 // HISTORY OF console.log()
 
@@ -13,9 +10,7 @@
 // Today, console.log() is widely supported in browsers and Node.js.
 // It is part of the Console API, not the core JavaScript language.
 
-// ============================================================
 // PART 1: JAVASCRIPT EXECUTION CONTEXT & CALL STACK
-// ============================================================
 
 let val1 = 10;
 let val2 = 5;
@@ -78,9 +73,7 @@ function safeRecursion() {
 // RangeError: Maximum call stack size exceeded
 
 
-// ============================================================
 // PART 2: VALUES, TYPES & VARIABLES
-// ============================================================
 
 let primitiveString = "Altaf";
 let primitiveNumber = 31;
@@ -124,10 +117,7 @@ let letExample = 20;
 // ReferenceError: variable is missing or inaccessible.
 // TypeError: variable exists, but the attempted operation is invalid for its type.
 
-
-// ============================================================
 // PART 3: STACK, HEAP, COPYING & SHALLOW/DEEP COPIES
-// ============================================================
 
 // Stack: commonly used for primitive values and references.
 // Heap: commonly used for object and array storage.
@@ -154,20 +144,18 @@ const shallowCopy = { ...original };
 shallowCopy.name = "Ahmed";              // independent top-level primitive
 shallowCopy.address.city = "Pune";       // shared nested object
 console.log("Shallow copy result:", original.address.city); // Pune
+console.log(shallowCopy.name) // Ahmed
 
 const deepCopy = structuredClone(original);
 deepCopy.address.city = "Delhi";
 deepCopy.skills.push("Python");
 console.log("Deep copy result:", original.address.city); // Pune
+console.log(deepCopy.skills) // [ 'JavaScript', 'TypeScript', 'Python' ]
 
 // JSON.parse(JSON.stringify(obj)) can copy simple objects, but loses
-// functions, undefined values, symbols and special types. structuredClone()
-// is the safer native deep-copy tool when supported.
+// functions, undefined values, symbols and special types. structuredClone() is the safer native deep-copy tool when supported.
 
-
-// ============================================================
 // PART 4: OPERATORS, COERCION & SWITCH
-// ============================================================
 
 console.log("Type coercion:", "100" + 50); // "10050" — string concatenation
 console.log("Type coercion:", "100" - 50); // 50 — numeric conversion
